@@ -279,5 +279,10 @@ document.getElementById('f').addEventListener('submit', e => {
   document.getElementById('done').style.display = 'block';
 });
 </script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/recruit-lp?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
 </body>
 </html>

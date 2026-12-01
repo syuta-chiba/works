@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shopify × LINE公式アカウント 連携の動作見本｜サンプルストア</title>
+<style>
+:root{
+  --base:#10261f;
+  --base-2:#183a2f;
+  --accent:#06c755;
+  --accent-dark:#05a847;
+  --ink:#1b2320;
+  --mute:#5c6a65;
+  --line:#dde4e1;
+  --bg:#f5f8f6;
+  --card:#ffffff;
+  --chat:#8eaad3;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden;font-feature-settings:"palt"}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.notice{background:#fff3c4;color:#5a4600;font-size:12px;line-height:1.5;padding:7px 14px;text-align:center;border-bottom:1px solid #ecd98a}
+header.top{background:var(--base);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.top nav{display:none;gap:22px;font-size:14px;opacity:.9}
+.top nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-outline{border:2px solid var(--base);color:var(--base);min-height:46px}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:12px}
+h1,h2,h3{line-height:1.3;letter-spacing:.01em}
+h2{font-size:26px;font-weight:800;margin-bottom:10px}
+.lead{color:var(--mute);font-size:15px}
+section{padding:56px 0}
+section.alt{background:#fff}
+.sec-head{margin-bottom:28px}
+.sec-head .lead{max-width:640px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--base) 0%,var(--base-2) 100%);color:#fff;padding:52px 0 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(6,199,85,.28),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;gap:36px;position:relative}
+.hero h1{font-size:34px;font-weight:900;margin:0 0 18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{font-size:16px;opacity:.9;margin-bottom:26px}
+.hero .cta{display:flex;flex-direction:column;gap:12px}
+.hero .cta .btn{width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:900;color:var(--accent);line-height:1.1}
+.stat span{font-size:12px;opacity:.85}
+.flow{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
+.flow svg{width:100%;height:auto}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.flow .pulse{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card p{font-size:14px;color:var(--mute)}
+.num{width:30px;height:30px;border-radius:50%;background:var(--base);color:#fff;font-size:14px;font-weight:800;display:inline-grid;place-items:center;flex:none}
+.ico{width:34px;height:34px;border-radius:9px;background:#e6f8ee;display:grid;place-items:center;flex:none}
+
+/* demo */
+.demo-grid{display:grid;gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel-h{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-h small{font-weight:600;color:var(--mute);font-size:12px}
+.steps{list-style:none}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps .t{font-weight:700;font-size:15px}
+.steps .d{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.steps .num{transition:background .2s}
+.steps li.done .num{background:var(--accent)}
+.steps li.done .num::before{content:"✓"}
+.steps li.done .num span{display:none}
+.run{min-height:44px;padding:0 18px;border-radius:999px;background:var(--base);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,opacity .15s}
+.run:hover{background:var(--base-2)}
+.run:disabled{opacity:.45;cursor:default}
+.settings{padding:14px 18px;display:grid;gap:12px}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.setting label.l{font-weight:700}
+.setting .sub{display:block;font-size:12px;color:var(--mute);font-weight:400}
+select{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+.switch{position:relative;width:52px;height:30px;flex:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#cfd8d3;border-radius:999px;transition:background .2s}
+.switch i::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked + i{background:var(--accent)}
+.switch input:checked + i::after{transform:translateX(22px)}
+.reset{font-size:13px;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 6px}
+
+/* phone */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:100%;max-width:360px;background:#111;border-radius:40px;padding:12px;box-shadow:0 30px 60px -20px rgba(16,38,31,.45)}
+.screen{background:var(--chat);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;height:640px}
+.line-h{background:#fff;padding:14px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e5e5e5;flex:none}
+.line-h .av{width:34px;height:34px;border-radius:50%;background:var(--base);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.line-h b{font-size:14px}
+.line-h small{display:block;font-size:11px;color:var(--mute)}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.day{align-self:center;background:rgba(0,0,0,.25);color:#fff;font-size:11px;padding:2px 10px;border-radius:999px}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:92%;animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .av{width:28px;height:28px;border-radius:50%;background:var(--base);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+.bubble{background:#fff;border-radius:16px;border-top-left-radius:4px;padding:10px 12px;font-size:13px;line-height:1.55;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bubble.sys{background:rgba(255,255,255,.75);font-size:12px;color:var(--mute)}
+.fx{background:#fff;border-radius:14px;overflow:hidden;width:240px;box-shadow:0 1px 2px rgba(0,0,0,.1);font-size:12px}
+.fx .hd{height:84px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;letter-spacing:.04em}
+.fx .hd.coupon{background:linear-gradient(135deg,var(--accent),#0a9a5a)}
+.fx .hd.cart{background:linear-gradient(135deg,#f0b44a,#e0863b)}
+.fx .hd.order{background:linear-gradient(135deg,#2f6fb7,#1f4d85)}
+.fx .hd.ship{background:linear-gradient(135deg,#5a4fcf,#3b2f9e)}
+.fx .bd{padding:10px 12px}
+.fx .bd b{display:block;font-size:13px;margin-bottom:4px}
+.fx .bd p{color:var(--mute);line-height:1.5}
+.fx .row{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+.fx .bt{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:700;padding:10px;font-size:13px}
+.tm{font-size:10px;color:#fff;opacity:.85;flex:none;padding-bottom:2px}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.rich{background:#fff;border-top:1px solid #ddd;flex:none}
+.rich .bar{display:flex;justify-content:center;align-items:center;gap:6px;font-size:11px;color:var(--mute);padding:5px}
+.rich .menu{display:grid;grid-template-columns:repeat(3,1fr);background:var(--base);gap:1px;padding:1px}
+.rich .menu button{background:#fff;padding:12px 4px 10px;display:grid;justify-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ink)}
+.rich .menu button:hover{background:#eefaf3}
+.rich.collapsed .menu{display:none}
+
+/* log */
+.log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#0d1a16;color:#cfe7da;padding:14px 16px;min-height:150px;max-height:260px;overflow:auto;border-radius:0 0 var(--radius) var(--radius)}
+.log div{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06);word-break:break-all}
+.log .ev{color:#8fd9ae}.log .skip{color:#f0b44a}.log .ok{color:#fff}
+
+/* placements */
+.place{display:grid;gap:14px}
+.mock{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mock .cap{padding:14px 16px;border-top:1px solid var(--line)}
+.mock .cap b{display:block;font-size:15px}
+.mock .cap span{font-size:13px;color:var(--mute)}
+.store{background:#f1f3f2;height:230px;position:relative;overflow:hidden;padding:12px}
+.store .nav{height:22px;background:#fff;border-radius:6px;margin-bottom:10px;display:flex;align-items:center;gap:6px;padding:0 8px}
+.store .nav i{display:block;height:6px;border-radius:3px;background:#d6dcd9;width:28px}
+.store .nav i:first-child{width:46px;background:var(--base)}
+.store .prod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.store .prod i{display:block;height:74px;background:#fff;border-radius:8px;border:1px solid #e3e7e5}
+.pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78%;background:#fff;border-radius:14px;box-shadow:0 18px 40px -10px rgba(0,0,0,.35);padding:16px;text-align:center}
+.pop b{display:block;font-size:14px;margin:6px 0 2px}
+.pop p{font-size:11px;color:var(--mute);margin-bottom:10px}
+.lbtn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.bnr{position:absolute;left:0;right:0;bottom:0;background:var(--base);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.thanks{position:absolute;left:12px;right:12px;top:44px;bottom:12px;background:#fff;border-radius:10px;padding:16px;text-align:center}
+.thanks b{display:block;font-size:14px}
+.thanks p{font-size:11px;color:var(--mute);margin:4px 0 10px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#eef3f0;font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.ok{color:var(--accent-dark);font-weight:800;white-space:nowrap}
+td.ng{color:#b4541c;font-weight:800;white-space:nowrap}
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius)}
+.msgtxt{font-size:13px;color:var(--mute)}
+
+/* timeline */
+.tl{list-style:none;display:grid;gap:0;position:relative}
+.tl li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding-bottom:22px;position:relative}
+.tl li::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .dot{width:22px;height:22px;border-radius:50%;background:var(--accent);border:5px solid #d6f5e3;margin-top:2px}
+.tl .w{font-size:12px;font-weight:800;color:var(--accent-dark);letter-spacing:.06em}
+.tl h3{font-size:16px;margin:2px 0 4px}
+.tl p{font-size:14px;color:var(--mute)}
+.tl .chk{display:inline-block;background:#eef3f0;border-radius:6px;padding:2px 8px;font-size:12px;color:var(--ink);margin-top:6px}
+
+/* questions */
+.q{list-style:none;display:grid;gap:12px}
+.q li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:14px}
+.q li b{display:block;margin-bottom:2px;font-size:15px}
+.q li span{color:var(--mute)}
+.q .qm{width:28px;height:28px;border-radius:8px;background:var(--base);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.compare{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.compare h3{font-size:16px;margin-bottom:10px}
+.compare ul{padding-left:18px;font-size:14px;color:var(--mute)}
+.compare li{margin-bottom:4px}
+footer{background:var(--base);color:#fff;padding:28px 0;font-size:12px;text-align:center;opacity:.9}
+
+@media (min-width:860px){
+  .top nav{display:flex}
+  .hero{padding:84px 0 92px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+  .hero h1{font-size:52px}
+  .hero p.sub{font-size:18px}
+  .hero .cta{flex-direction:row}
+  .hero .cta .btn{width:auto}
+  h2{font-size:34px}
+  section{padding:84px 0}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .demo-grid{grid-template-columns:1fr 380px;align-items:start}
+  .place{grid-template-columns:repeat(3,1fr)}
+  .steps li{grid-template-columns:34px 1fr auto;align-items:center}
+  .steps .d{margin-bottom:0}
+  .q{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">これは制作の試作です。社名・数字・文章・人物はすべて仮のもので、いただく素材に差し替えます。</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>
+      サンプルストア × LINE 連携 見本
+    </div>
+    <nav>
+      <a href="#demo">動くデモ</a>
+      <a href="#place">友だち追加の導線</a>
+      <a href="#scope">作るもの</a>
+      <a href="#plan">進め方</a>
+      <a href="#ask">確認したい点</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">SHOPIFY × LINE公式アカウント　連携の動作見本</span>
+      <h1>友だち追加から<br>発送通知まで、<br><em>LINE に自動で届く。</em></h1>
+      <p class="sub">Shopify の「友だち追加」「カゴ落ち」「注文」「発送」の 4 つの出来事を、LINE のメッセージに変えて届ける仕組みです。下のデモで、お客さま側の LINE 画面がどう動くかを実際に押して確かめられます。</p>
+      <div class="cta">
+        <a class="btn btn-accent" href="#demo">デモを動かしてみる
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#plan">2 週間の進め方を見る</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>自動配信シナリオ</span></div>
+        <div class="stat"><b>3</b><span>友だち追加の導線</span></div>
+        <div class="stat"><b>14<small style="font-size:14px">日</small></b><span>契約から納品まで</span></div>
+      </div>
+    </div>
+
+    <div class="flow" aria-label="Shopify と LINE をつなぐ流れの図">
+      <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#06c755" stop-opacity=".2"/><stop offset="1" stop-color="#06c755"/></linearGradient>
+        </defs>
+        <!-- Shopify box -->
+        <rect x="16" y="40" width="150" height="220" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>
+        <text x="91" y="70" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Shopify ストア</text>
+        <g fill="#fff" font-size="12" opacity=".9">
+          <rect x="32" y="88" width="118" height="30" rx="8" fill="rgba(255,255,255,.1)"/><text x="91" y="108" text-anchor="middle">友だち追加</text>
+          <rect x="32" y="128" width="118" height="30" rx="8" fill="rgba(255,255,255,.1)"/><text x="91" y="148" text-anchor="middle">カートに放置</text>
+          <rect x="32" y="168" width="118" height="30" rx="8" fill="rgba(255,255,255,.1)"/><text x="91" y="188" text-anchor="middle">注文完了</text>
+          <rect x="32" y="208" width="118" height="30" rx="8" fill="rgba(255,255,255,.1)"/><text x="91" y="228" text-anchor="middle">発送完了</text>
+        </g>
+        <!-- middle app -->
+        <rect x="196" y="110" width="88" height="80" rx="14" fill="#06c755"/>
+        <text x="240" y="143" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">連携アプリ</text>
+        <text x="240" y="162" fill="#fff" font-size="11" text-anchor="middle" opacity=".9">ID 紐付け</text>
+        <text x="240" y="177" fill="#fff" font-size="11" text-anchor="middle" opacity=".9">配信ルール</text>
+        <!-- lines -->
+        <g stroke="url(#g1)" stroke-width="2.5" fill="none" class="pulse">
+          <path d="M150 103 C 175 103, 175 150, 196 150"/>
+          <path d="M150 143 C 175 143, 175 150, 196 150"/>
+          <path d="M150 183 C 175 183, 175 150, 196 150"/>
+          <path d="M150 223 C 175 223, 175 150, 196 150"/>
+          <path d="M284 150 C 300 150, 300 150, 316 150"/>
+        </g>
+        <!-- LINE phone -->
+        <rect x="316" y="24" width="148" height="252" rx="22" fill="#111"/>
+        <rect x="326" y="34" width="128" height="232" rx="16" fill="#8eaad3"/>
+        <rect x="326" y="34" width="128" height="30" rx="16" fill="#fff"/>
+        <rect x="326" y="50" width="128" height="14" fill="#fff"/>
+        <circle cx="344" cy="49" r="8" fill="#10261f"/>
+        <text x="358" y="53" fill="#1b2320" font-size="10" font-weight="700">サンプルストア</text>
+        <g>
+          <rect x="334" y="76" width="92" height="34" rx="10" fill="#fff"/>
+          <text x="340" y="90" fill="#1b2320" font-size="8">友だち追加ありがとう</text>
+          <text x="340" y="102" fill="#1b2320" font-size="8">ございます！</text>
+          <rect x="334" y="118" width="100" height="56" rx="10" fill="#fff"/>
+          <rect x="334" y="118" width="100" height="24" rx="10" fill="#06c755"/>
+          <rect x="334" y="132" width="100" height="10" fill="#06c755"/>
+          <text x="384" y="134" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">10% OFF</text>
+          <text x="340" y="156" fill="#1b2320" font-size="8">コード WELCOME10</text>
+          <text x="340" y="167" fill="#5c6a65" font-size="7">7 日間有効</text>
+          <rect x="334" y="182" width="104" height="34" rx="10" fill="#fff"/>
+          <text x="340" y="196" fill="#1b2320" font-size="8">カートに商品が残って</text>
+          <text x="340" y="208" fill="#1b2320" font-size="8">います。</text>
+        </g>
+        <rect x="326" y="236" width="128" height="30" fill="#fff"/>
+        <g fill="#10261f" font-size="7" font-weight="700">
+          <text x="347" y="254" text-anchor="middle">商品</text>
+          <text x="390" y="254" text-anchor="middle">クーポン</text>
+          <text x="433" y="254" text-anchor="middle">注文確認</text>
+        </g>
+        <line x1="369" y1="238" x2="369" y2="264" stroke="#e5e5e5"/>
+        <line x1="412" y1="238" x2="412" y2="264" stroke="#e5e5e5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ご依頼の理解</span>
+      <h2>構築中のストアと、開設済みの LINE をつなぐ</h2>
+      <p class="lead">募集文を読んで、次のように理解しました。ずれがあればご指摘ください。</p>
+    </div>
+    <div class="grid c3">
+      <div class="card">
+        <h3><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06c755" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>現状</h3>
+        <p>Shopify ストアは構築中、LINE 公式アカウントは開設済み。連携アプリは未導入で、選定からの相談も可。</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06c755" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span>目的</h3>
+        <p>購入の後押しとリピート率の向上。友だち追加特典・カゴ落ち配信・注文と発送の通知で、お客さまとの接点を LINE に集める。</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06c755" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>納品物</h3>
+        <p>連携の設定一式、ストア上の導線 3 か所、自動配信 4 シナリオ、リッチメニューの設置、テスト・本番での動作確認、簡易マニュアル。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">動くデモ</span>
+      <h2>お客さまの行動を押すと、LINE に届く</h2>
+      <p class="lead">左の「実行」を押すと、Shopify 側で起きた出来事が連携アプリを通って、右の LINE 画面にメッセージとして届きます。設定を変えると配信内容も変わります。実際の配信は行いません。</p>
+    </div>
+
+    <div class="demo-grid">
+      <div>
+        <div class="panel">
+          <div class="panel-h">お客さまの行動（Shopify 側）<small>順番に押してください</small></div>
+          <ol class="steps" id="steps">
+            <li data-step="1">
+              <span class="num"><span>1</span></span>
+              <div><div class="t">LINE で友だち追加する</div><div class="d">ストアのポップアップから追加。Shopify の顧客 ID と LINE のユーザー ID を紐付け、あいさつとクーポンを配信。</div></div>
+              <button class="run" data-run="1">実行</button>
+            </li>
+            <li data-step="2">
+              <span class="num"><span>2</span></span>
+              <div><div class="t">商品をカートに入れて離脱する</div><div class="d">Tシャツ 3,980 円をカートに入れたまま閉じる。設定した時間が過ぎるとリマインドを配信。</div></div>
+              <button class="run" data-run="2">実行</button>
+            </li>
+            <li data-step="3">
+              <span class="num"><span>3</span></span>
+              <div><div class="t">クーポンを使って注文する</div><div class="d">注文番号 #1024 が作られる。注文完了を LINE に通知。</div></div>
+              <button class="run" data-run="3">実行</button>
+            </li>
+            <li data-step="4">
+              <span class="num"><span>4</span></span>
+              <div><div class="t">Shopify で発送済みにする</div><div class="d">追跡番号を入れて発送処理。追跡リンク付きの発送通知を配信。</div></div>
+              <button class="run" data-run="4">実行</button>
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-h">配信の設定（管理画面のイメージ）<button class="reset" id="reset">最初からやり直す</button></div>
+          <div class="settings">
+            <div class="setting">
+              <label class="l" for="coupon">友だち追加クーポン<span class="sub">あいさつと一緒に配るクーポン</span></label>
+              <select id="coupon">
+                <option value="10">10% OFF（WELCOME10）</option>
+                <option value="500">500 円引き（WELCOME500）</option>
+                <option value="0">配らない</option>
+              </select>
+            </div>
+            <div class="setting">
+              <label class="l" for="cartOn">カゴ落ちリマインド<span class="sub">カートに残したお客さまに配信</span></label>
+              <label class="switch" aria-label="カゴ落ちリマインドのオンオフ"><input type="checkbox" id="cartOn" checked><i></i></label>
+            </div>
+            <div class="setting">
+              <label class="l" for="cartDelay">配信タイミング<span class="sub">カート放置からの経過時間</span></label>
+              <select id="cartDelay">
+                <option value="1 時間後">1 時間後</option>
+                <option value="3 時間後">3 時間後</option>
+                <option value="翌日 10 時">翌日 10 時</option>
+              </select>
+            </div>
+            <div class="setting">
+              <label class="l" for="shipOn">注文・発送の通知<span class="sub">メールに加えて LINE にも送る</span></label>
+              <label class="switch" aria-label="注文・発送通知のオンオフ"><input type="checkbox" id="shipOn" checked><i></i></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-h">連携ログ<small>何が起きて何を送ったか</small></div>
+          <div class="log" id="log"><div class="ok">— 待機中。上の「実行」を押すとここに記録が出ます —</div></div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" aria-label="お客さまの LINE 画面の見本">
+          <div class="screen">
+            <div class="line-h">
+              <span class="av">S</span>
+              <div><b>サンプルストア</b><small>LINE 公式アカウント</small></div>
+            </div>
+            <div class="chat" id="chat">
+              <span class="day">今日</span>
+              <div class="msg"><span class="av">S</span><div class="bubble sys">ここにメッセージが届きます。左の「実行」を押してください。</div></div>
+            </div>
+            <div class="rich" id="rich">
+              <div class="bar"><button id="richToggle" style="min-height:32px;padding:0 10px;font-size:11px;color:#5c6a65">メニュー ▾</button></div>
+              <div class="menu">
+                <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261f" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>商品を見る</button>
+                <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261f" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h18M9 6v12"/></svg>クーポン</button>
+                <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261f" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>配送状況</button>
+                <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261f" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>マイページ</button>
+                <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261f" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>よくある質問</button>
+                <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261f" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>問い合わせ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="place">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">友だち追加の導線</span>
+      <h2>ストアの 3 か所に、追加ボタンを置く</h2>
+      <p class="lead">初回訪問・回遊中・購入直後、それぞれの場面で 1 回ずつ声をかけます。表示の条件（初回だけ、スマホだけ、など）は設定で変えられます。</p>
+    </div>
+    <div class="place">
+      <div class="mock">
+        <div class="store">
+          <div class="nav"><i></i><i></i><i></i><i></i></div>
+          <div class="prod"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pop">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#06c755" style="margin:0 auto"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4-.1.9-.6 2.6-.7 3 0 0 0 .3.2.4.2.1.4 0 .4 0 .6-.1 3.3-2.2 4.3-2.9.6.1 1.2.1 1.8.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+            <b>友だち追加で 10% OFF</b>
+            <p>初回のお買い物に使えるクーポンをお届け</p>
+            <span class="lbtn">LINE で友だち追加</span>
+          </div>
+        </div>
+        <div class="cap"><b>① ポップアップ</b><span>初回訪問から 10 秒後、または離脱の動きで 1 回だけ表示</span></div>
+      </div>
+      <div class="mock">
+        <div class="store">
+          <div class="nav"><i></i><i></i><i></i><i></i></div>
+          <div class="prod"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bnr"><span><b>LINE 登録でクーポン進呈</b><br><span style="opacity:.8">新商品の案内も届きます</span></span><span class="lbtn" style="padding:6px 10px">追加する</span></div>
+        </div>
+        <div class="cap"><b>② 固定バナー</b><span>商品ページ・トップの下部に常時表示。閉じられる</span></div>
+      </div>
+      <div class="mock">
+        <div class="store">
+          <div class="nav"><i></i><i></i><i></i><i></i></div>
+          <div class="thanks">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#06c755" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 4px"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>
+            <b>ご注文ありがとうございます</b>
+            <p>注文番号 #1024 ／ 発送のお知らせを LINE で受け取れます</p>
+            <span class="lbtn">LINE で発送通知を受け取る</span>
+          </div>
+        </div>
+        <div class="cap"><b>③ サンクスページ</b><span>購入直後に「発送通知を LINE で」と案内。登録率が最も高い場所</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">作るもの</span>
+      <h2>納品する設定と、その文面</h2>
+      <p class="lead">文面・クーポン率・タイミングはすべて仮です。設定後に管理画面から変更できます。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th><th>配信される文面の見本</th><th>対応</th></tr></thead>
+        <tbody>
+          <tr><td><b>連携アプリの導入</b></td><td>Shopify アプリをインストールし、LINE 公式アカウントの Messaging API と接続。顧客 ID と LINE ユーザー ID を紐付け</td><td class="msgtxt">—</td><td class="ok">対応</td></tr>
+          <tr><td><b>友だち追加の導線</b></td><td>ポップアップ・固定バナー・サンクスページの 3 か所。表示条件を設定</td><td class="msgtxt">—</td><td class="ok">対応</td></tr>
+          <tr><td><b>あいさつ + クーポン</b></td><td>友だち追加の直後に 1 通。クーポンコードは Shopify のディスカウントと連動</td><td class="msgtxt">友だち追加ありがとうございます！初回限定 10% OFF クーポン「WELCOME10」をお届けします（7 日間有効）。</td><td class="ok">対応</td></tr>
+          <tr><td><b>カゴ落ちリマインド</b></td><td>カートに商品を残したまま 1 時間（変更可）経過で 1 通。注文済みなら送らない</td><td class="msgtxt">カートにお入れの「オーガニックコットンTシャツ」が残っています。在庫がなくなる前にご確認ください。</td><td class="ok">対応</td></tr>
+          <tr><td><b>注文完了通知</b></td><td>注文の作成をきっかけに配信。注文番号・合計・商品名を差し込む</td><td class="msgtxt">ご注文ありがとうございます。注文番号 #1024、合計 4,082 円。発送の準備ができ次第お知らせします。</td><td class="ok">対応</td></tr>
+          <tr><td><b>発送完了通知</b></td><td>Shopify のフルフィルメントをきっかけに配信。追跡番号とリンクを差し込む</td><td class="msgtxt">商品を発送しました。お届け予定は 12 月 4 日、追跡番号は 1234-5678-9012 です。</td><td class="ok">対応</td></tr>
+          <tr><td><b>リッチメニュー</b></td><td>支給いただいた画像を設置し、6 区画にリンクを割り当て</td><td class="msgtxt">商品を見る／クーポン／配送状況／マイページ／よくある質問／問い合わせ</td><td class="ok">設置のみ</td></tr>
+          <tr><td><b>画像のデザイン制作</b></td><td>リッチメニュー・バナーの画像制作</td><td class="msgtxt">—</td><td class="ng">対象外</td></tr>
+          <tr><td><b>動作確認とマニュアル</b></td><td>テスト用の注文で 4 シナリオ全部を確認。文面やタイミングの変え方を A4 数枚にまとめる</td><td class="msgtxt">—</td><td class="ok">対応</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">進め方</span>
+      <h2>2 週間で、小さく確認しながら</h2>
+      <p class="lead">一度に全部作らず、見える部分から順に確認いただきます。各段階の終わりにスクリーンショットと短い報告をお送りします。</p>
+    </div>
+    <div class="grid c2">
+      <ul class="tl">
+        <li><span class="dot"></span><div><span class="w">DAY 1 – 3</span><h3>アプリの選定と接続</h3><p>要件とシナリオ数から連携アプリを 2 つ比較してご提案。決定後にインストールし、LINE 公式アカウントと接続。</p><span class="chk">確認: 接続できた管理画面</span></div></li>
+        <li><span class="dot"></span><div><span class="w">DAY 4 – 6</span><h3>友だち追加の導線 + あいさつ</h3><p>ポップアップ・バナー・サンクスページを設置。あいさつとクーポンの文面を入れ、テスト用のアカウントで追加して確認。</p><span class="chk">確認: 実際に追加して届く</span></div></li>
+      </ul>
+      <ul class="tl">
+        <li><span class="dot"></span><div><span class="w">DAY 7 – 10</span><h3>カゴ落ち・注文・発送の通知</h3><p>テスト商品と決済テストで、カート放置から配信、注文から通知、発送から通知の流れを 1 周確認。</p><span class="chk">確認: 4 シナリオの配信記録</span></div></li>
+        <li><span class="dot"></span><div><span class="w">DAY 11 – 14</span><h3>リッチメニュー・本番・マニュアル</h3><p>支給画像でリッチメニューを設置。本番環境で最終確認し、変更のしかたをまとめた簡易マニュアルを納品。</p><span class="chk">確認: 納品物一式</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">確認したい点</span>
+      <h2>着手前に伺いたいこと</h2>
+      <p class="lead">お見積りと日程を確定するために、次の点を教えてください。</p>
+    </div>
+    <ul class="q">
+      <li><span class="qm">1</span><div><b>連携アプリの月額費用はどちらのご負担ですか</b><span>多くの連携アプリは月額制です。友だち数や配信数でプランが変わるため、想定の友だち数も伺えると選びやすくなります。</span></div></li>
+      <li><span class="qm">2</span><div><b>ストア本体の構築が終わる時期の見込み</b><span>カゴ落ちと発送通知の確認には、商品登録と決済テストができる状態が必要です。並行して進められる部分から着手します。</span></div></li>
+      <li><span class="qm">3</span><div><b>Shopify のプランと決済の設定状況</b><span>テスト注文の方法（Bogus Gateway か、実決済して返金か）が変わるため、現在のプランと決済手段を教えてください。</span></div></li>
+      <li><span class="qm">4</span><div><b>リッチメニューの画像の支給時期と形式</b><span>推奨サイズ（2500×1686 px など）に合わせた画像を 6 区画のリンク先と一緒にいただければ、設置は半日で終わります。</span></div></li>
+    </ul>
+    <div class="compare">
+      <h3>連携アプリの考え方（最終決定は費用の確認後）</h3>
+      <ul>
+        <li>ご要件の ID 紐付け・友だち追加導線・カゴ落ち配信・発送通知を 1 つのアプリで完結できるものを第一候補とします。</li>
+        <li>将来ステップ配信やセグメント配信を増やす予定があるかで、第二候補との比較軸が変わります。</li>
+        <li>比較表（できること・月額・配信数の上限）を Day 2 までにお出しし、決めていただいてから導入します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">サンプルストア（仮） — この画面は連携の動作見本です。配信・送信は行っていません。社名・数字・文面は差し替え前提の仮のものです。</div>
+</footer>
+
+<script>
+(function(){
+  var chat=document.getElementById('chat');
+  var log=document.getElementById('log');
+  var steps=document.getElementById('steps');
+  var done={};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function now(){var d=new Date();function p(n){return (n<10?'0':'')+n}return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+  function hm(){return now().slice(0,5)}
+  function addLog(html,cls){
+    if(log.firstChild&&log.firstChild.textContent.indexOf('待機中')>=0)log.innerHTML='';
+    var d=document.createElement('div');d.className=cls||'';d.innerHTML='<span style="opacity:.6">'+now()+'</span>  '+html;
+    log.appendChild(d);log.scrollTop=log.scrollHeight;
+  }
+  function el(html){var t=document.createElement('div');t.innerHTML=html.trim();return t.firstChild}
+  function scrollChat(){chat.scrollTop=chat.scrollHeight}
+  function typing(cb){
+    var t=el('<div class="msg"><span class="av">S</span><div class="bubble typing"><i></i><i></i><i></i></div></div>');
+    chat.appendChild(t);scrollChat();
+    setTimeout(function(){chat.removeChild(t);cb()},reduce?0:700);
+  }
+  function text(s){chat.appendChild(el('<div class="msg"><span class="av">S</span><div class="bubble">'+s+'</div><span class="tm">'+hm()+'</span></div>'));scrollChat()}
+  function sys(s){chat.appendChild(el('<div class="msg"><span class="av">S</span><div class="bubble sys">'+s+'</div></div>'));scrollChat()}
+  function card(cls,head,title,body,rows,btn){
+    var r='';for(var i=0;i<rows.length;i++)r+='<div class="row"><span>'+rows[i][0]+'</span><b style="display:inline;margin:0">'+rows[i][1]+'</b></div>';
+    chat.appendChild(el('<div class="msg"><span class="av">S</span><div class="fx"><div class="hd '+cls+'">'+head+'</div><div class="bd"><b>'+title+'</b><p>'+body+'</p>'+r+'</div><span class="bt">'+btn+'</span></div><span class="tm">'+hm()+'</span></div>'));scrollChat();
+  }
+  function markDone(n){
+    done[n]=true;
+    var li=steps.querySelector('[data-step="'+n+'"]');li.classList.add('done');
+    li.querySelector('.run').disabled=true;li.querySelector('.run').textContent='実行済み';
+  }
+  var couponSel=document.getElementById('coupon');
+  function couponInfo(){
+    var v=couponSel.value;
+    if(v==='10')return{label:'10% OFF',code:'WELCOME10',amt:398};
+    if(v==='500')return{label:'500円 OFF',code:'WELCOME500',amt:500};
+    return null;
+  }
+  var run={
+    1:function(){
+      addLog('<span class="ev">[Shopify]</span> ポップアップから友だち追加 → LINE ユーザー U1a2b…f9 を取得');
+      addLog('<span class="ev">[連携]</span> 顧客 #30291 と LINE ユーザー を紐付け');
+      typing(function(){
+        text('友だち追加ありがとうございます！<br>サンプルストアの公式 LINE です。新商品やお得なお知らせをお届けします。');
+        var c=couponInfo();
+        if(c){
+          setTimeout(function(){
+            card('coupon',c.label,'初回限定クーポン','次のお買い物でお使いいただけます。',[['コード',c.code],['有効期限','7 日間']],'ストアで使う');
+            addLog('<span class="ev">[LINE]</span> あいさつ + クーポン '+c.code+' を配信 <span class="ok">✓ 到達</span>');
+          },reduce?0:500);
+        }else{
+          addLog('<span class="ev">[LINE]</span> あいさつを配信（クーポン: 配らない設定）<span class="ok">✓ 到達</span>');
+        }
+        markDone(1);
+      });
+    },
+    2:function(){
+      var on=document.getElementById('cartOn').checked;
+      var delay=document.getElementById('cartDelay').value;
+      addLog('<span class="ev">[Shopify]</span> カートに「オーガニックコットンTシャツ ¥3,980」を追加 → チェックアウト未完了のまま離脱');
+      if(!on){addLog('<span class="skip">[連携]</span> カゴ落ちリマインドは OFF のため配信しない');sys('（カゴ落ちリマインドは OFF の設定です。配信されません）');markDone(2);return}
+      addLog('<span class="ev">[連携]</span> 配信を予約: '+delay+'（デモでは数秒で再現）');
+      sys('── '+delay+'（デモのため短縮） ──');
+      setTimeout(function(){
+        typing(function(){
+          text('カートにお入れの商品が残っています。在庫がなくなる前にご確認ください。');
+          card('cart','カートに 1 点','オーガニックコットンTシャツ','サイズ M ／ ホワイト',[['価格','¥3,980'],['送料','¥500']],'カートに戻る');
+          addLog('<span class="ev">[LINE]</span> カゴ落ちリマインドを配信 <span class="ok">✓ 到達</span>（注文済みの場合は自動で中止）');
+          markDone(2);
+        });
+      },reduce?0:900);
+    },
+    3:function(){
+      var c=couponInfo();var sub=3980,ship=500,disc=c?c.amt:0,total=sub+ship-disc;
+      addLog('<span class="ev">[Shopify]</span> 注文 #1024 作成　小計 ¥3,980 ／ 送料 ¥500'+(c?' ／ クーポン '+c.code+' −¥'+disc:'')+' ＝ ¥'+total.toLocaleString());
+      if(done[2]&&document.getElementById('cartOn').checked)addLog('<span class="ev">[連携]</span> 注文を検知 → 以後のカゴ落ち配信を取り消し');
+      if(!document.getElementById('shipOn').checked){addLog('<span class="skip">[連携]</span> 注文・発送通知は OFF のため LINE には送らない（メールのみ）');sys('（注文通知は OFF の設定です。メールのみ送られます）');markDone(3);return}
+      typing(function(){
+        text('ご注文ありがとうございます。発送の準備ができ次第、こちらの LINE でお知らせします。');
+        card('order','注文完了','注文番号 #1024','オーガニックコットンTシャツ ×1',[['お支払い','¥'+total.toLocaleString()],['お届け先','東京都〇〇区…']],'注文内容を見る');
+        addLog('<span class="ev">[LINE]</span> 注文完了通知を配信 <span class="ok">✓ 到達</span>');
+        markDone(3);
+      });
+    },
+    4:function(){
+      addLog('<span class="ev">[Shopify]</span> 注文 #1024 を発送済みに変更　追跡番号 1234-5678-9012（ヤマト運輸）');
+      if(!document.getElementById('shipOn').checked){addLog('<span class="skip">[連携]</span> 注文・発送通知は OFF のため LINE には送らない（メールのみ）');sys('（発送通知は OFF の設定です。メールのみ送られます）');markDone(4);return}
+      typing(function(){
+        text('商品を発送しました。到着まで今しばらくお待ちください。');
+        card('ship','発送完了','お届け予定 12 月 4 日','注文番号 #1024 ／ ヤマト運輸',[['追跡番号','1234-5678-9012']],'配送状況を見る');
+        addLog('<span class="ev">[LINE]</span> 発送完了通知を配信 <span class="ok">✓ 到達</span>');
+        addLog('<span class="ok">— 4 シナリオすべて確認できました —</span>');
+        markDone(4);
+      });
+    }
+  };
+  steps.addEventListener('click',function(e){
+    var b=e.target.closest('[data-run]');if(!b||b.disabled)return;
+    var n=b.getAttribute('data-run');
+    for(var i=1;i<n;i++){if(!done[i]){addLog('<span class="skip">[案内]</span> 先に '+i+' を実行してください');return}}
+    b.disabled=true;b.textContent='処理中…';run[n]();
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    done={};
+    chat.innerHTML='<span class="day">今日</span><div class="msg"><span class="av">S</span><div class="bubble sys">ここにメッセージが届きます。左の「実行」を押してください。</div></div>';
+    log.innerHTML='<div class="ok">— 待機中。上の「実行」を押すとここに記録が出ます —</div>';
+    var lis=steps.querySelectorAll('li');
+    for(var i=0;i<lis.length;i++){lis[i].classList.remove('done');var r=lis[i].querySelector('.run');r.disabled=false;r.textContent='実行'}
+  });
+  var rich=document.getElementById('rich');
+  document.getElementById('richToggle').addEventListener('click',function(){
+    rich.classList.toggle('collapsed');
+    this.textContent=rich.classList.contains('collapsed')?'メニュー ▴':'メニュー ▾';
+  });
+  var menuBtns=rich.querySelectorAll('.menu button');
+  var menuMsg={'商品を見る':'商品一覧ページを開きます（見本）。','クーポン':'お持ちのクーポンは 1 枚です。コード: WELCOME10（7 日間有効）','配送状況':'直近のご注文 #1024 は「発送済み」です。追跡番号 1234-5678-9012','マイページ':'マイページを開きます（見本）。','よくある質問':'よくある質問ページを開きます（見本）。','問い合わせ':'このトークに直接メッセージをお送りください。営業時間内に返信します。'};
+  for(var i=0;i<menuBtns.length;i++){
+    menuBtns[i].addEventListener('click',function(){
+      var k=this.textContent.trim();
+      sys('リッチメニュー「'+k+'」をタップ');
+      typing(function(){text(menuMsg[k]||'（見本）')});
+      addLog('<span class="ev">[LINE]</span> リッチメニュー「'+k+'」がタップされた → 応答メッセージ');
+    });
+  }
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-cca44165c2?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

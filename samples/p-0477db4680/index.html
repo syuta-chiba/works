@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>試作: 顧客一覧の改修（検索・絞り込み・編集）— サンプルワークス管理画面</title>
+<style>
+:root{--ink:#14213d;--ink2:#4a5878;--acc:#0d9488;--acc-d:#0b7a70;--acc-l:#ccfbf1;--bg:#f4f6fb;--line:#dde3ee;--white:#fff;--danger:#c2410c;--ok:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.notice{background:#fff7d6;color:#5c4a00;font-size:12px;line-height:1.5;padding:7px 12px;text-align:center;border-bottom:1px solid #f0e2a0}
+.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:800;display:flex;align-items:center;gap:9px;font-size:15px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:inline-grid;place-items:center}
+.logo small{font-weight:600;color:var(--ink2);font-size:12px}
+.nav{display:none;gap:22px;font-size:14px;font-weight:600}
+.nav a{text-decoration:none;color:var(--ink2)}
+.nav a:hover{color:var(--acc)}
+.hero{padding:36px 0 48px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.eyebrow{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:.12em}
+.hero h1{font-size:clamp(29px,6.4vw,54px);line-height:1.22;font-weight:900;letter-spacing:-.01em;margin-top:10px}
+.hero h1 em{color:var(--acc);font-style:normal}
+.lead{margin-top:16px;color:var(--ink2);font-size:clamp(15px,2vw,18px)}
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;transition:.15s}
+.btn-p{background:var(--acc);color:#fff}
+.btn-p:hover{background:var(--acc-d)}
+.btn-o{border-color:var(--ink);color:var(--ink);background:#fff}
+.btn-o:hover{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+.kpi b{display:block;font-size:clamp(17px,2.2vw,24px);line-height:1.2;letter-spacing:-.01em}
+.kpi span{font-size:12px;color:var(--ink2);display:block;margin-top:4px;line-height:1.4}
+.hero-art{margin-top:34px}
+.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(20,33,61,.14))}
+section{padding:60px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(24px,4.2vw,38px);font-weight:900;line-height:1.3;margin-top:8px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin-top:12px;max-width:720px}
+.app{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 48px rgba(20,33,61,.09);margin-top:28px}
+.app-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#fff;font-size:13px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);display:inline-block;margin-right:5px}
+.url{flex:1;background:rgba(255,255,255,.1);border-radius:6px;padding:4px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app-body{display:grid;grid-template-columns:1fr}
+.pane{padding:16px}
+.pane+.pane{border-top:1px solid var(--line);background:#fafbfe}
+.pane h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pane h3 .cnt{font-size:12px;color:var(--ink2);font-weight:600}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.toolbar .full{grid-column:1/-1}
+input,select,textarea{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-top:12px}
+label.f span{display:block;margin-bottom:4px}
+.err{display:none;color:var(--danger);font-size:12px;margin-top:4px;font-weight:600}
+.bad input{border-color:var(--danger)}
+.bad .err{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th{text-align:left;font-size:12px;color:var(--ink2);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.c-name b{display:block;font-weight:700;line-height:1.35}
+td.c-name small{color:var(--ink2);font-size:12px}
+td.c-fee{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.empty{text-align:center;color:var(--ink2);padding:28px 8px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.6}
+.s-active{background:#dcfce7;color:#166534}.s-trial{background:#fef3c7;color:#92400e}.s-suspended{background:#fee2e2;color:#991b1b}
+.p-Pro{background:var(--acc-l);color:#115e59}.p-Standard{background:#e0e7ff;color:#3730a3}.p-Free{background:#f1f5f9;color:#475569}
+.sbtn{min-height:42px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s}
+.sbtn:hover{border-color:var(--acc);color:var(--acc)}
+.sbtn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.sbtn.acc:hover{background:var(--acc-d);color:#fff}
+.sbtn:disabled{opacity:.5;cursor:default}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink2)}
+.pager .sbtn{min-width:84px}
+.edit-ph{color:var(--ink2);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:18px 14px;margin-top:12px}
+.edit{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.edit.open{display:block}
+.edit-ph.hide{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.radios{display:flex;gap:6px;flex-wrap:wrap}
+.radios label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px}
+.radios input{width:16px;height:16px;min-height:0;accent-color:var(--acc)}
+.radios label:has(input:checked){border-color:var(--acc);background:var(--acc-l)}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions .sbtn{flex:1}
+.block{margin-top:22px}
+.block h4{font-size:14px;font-weight:800;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.console{background:#0f172a;color:#cbd5e1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border-radius:10px;padding:12px;height:150px;overflow:auto;margin-top:8px;line-height:1.6}
+.console .m{font-weight:700}
+.console .GET{color:#7dd3fc}.console .PATCH{color:#fcd34d}.console .POST{color:#86efac}
+.console .st{color:#86efac}.console .t{color:#64748b}
+.console .path{color:#e2e8f0;word-break:break-all}
+.prog{height:8px;background:#e5e9f2;border-radius:999px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.batch-out{font-size:13px;margin-top:8px;color:var(--ink2);min-height:22px}
+.batch-out div{padding:2px 0;border-bottom:1px dashed var(--line)}
+.batch-out .done{color:var(--ok);font-weight:700;border:0}
+.csv{display:none;margin-top:10px}
+.csv.show{display:block}
+.csv pre{background:#0f172a;color:#e2e8f0;font-size:12px;padding:12px;border-radius:10px;overflow:auto;max-height:180px;line-height:1.5}
+.csv p{font-size:12px;color:var(--ink2);margin-top:6px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ink);color:#fff;padding:14px 16px;border-radius:12px;transform:translateY(130%);transition:transform .3s;z-index:9;font-size:14px;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{transform:none}
+.cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--acc-l);color:#115e59}
+.card .tag.gray{background:#f1f5f9;color:#475569}
+.card h3{font-size:19px;font-weight:800;margin-top:10px;line-height:1.4}
+.card ul{margin-top:10px;padding-left:0;list-style:none;font-size:15px;color:var(--ink2)}
+.card li{position:relative;padding-left:20px;margin-top:6px}
+.card li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.card code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1f5f9;padding:1px 6px;border-radius:5px;color:var(--ink)}
+.deliv{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
+.pr{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pr-h{padding:16px 18px;border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#15803d;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.pr-h h3{font-size:18px;font-weight:800;margin-top:8px;line-height:1.4}
+.pr-h .meta{font-size:12px;color:var(--ink2);margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.pr-h .meta b.add{color:#15803d}.pr-h .meta b.del{color:#b91c1c}
+.pr-b{padding:16px 18px;font-size:14px}
+.pr-b h4{font-size:13px;font-weight:800;color:var(--ink2);margin-top:14px;letter-spacing:.04em}
+.pr-b h4:first-child{margin-top:0}
+.pr-b ul{padding-left:18px;margin-top:6px;color:var(--ink)}
+.pr-b li{margin-top:3px}
+.pr-b p{margin-top:6px}
+.tests{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tests h3{font-size:18px;font-weight:800}
+.tests table{font-size:13px;margin-top:10px}
+.tests th,.tests td{padding:8px 6px}
+.tests td.ok{color:var(--ok);font-weight:800;white-space:nowrap}
+.tests .how{color:var(--ink2);font-size:12px}
+.steps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px 64px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px}
+.step h3{font-size:17px;font-weight:800;line-height:1.4}
+.step .d{display:inline-block;font-size:12px;font-weight:800;color:var(--acc);margin-left:8px}
+.step p{font-size:14px;color:var(--ink2);margin-top:6px}
+.qs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.q i{width:40px;height:40px;border-radius:10px;background:var(--acc-l);color:#115e59;display:grid;place-items:center;font-weight:900;font-style:normal;font-size:18px}
+.q h3{font-size:16px;font-weight:800;line-height:1.45}
+.q p{font-size:14px;color:var(--ink2);margin-top:4px}
+.fin{background:var(--ink);color:#fff;padding:56px 0;text-align:center}
+.fin h2{color:#fff}
+.fin p{color:#c7d0e3;margin-top:12px;max-width:620px;margin-inline:auto}
+.fin .btn-p{margin-top:24px}
+footer{padding:22px 0;font-size:12px;color:var(--ink2);text-align:center;border-top:1px solid var(--line)}
+@media(max-width:719px){
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  td{display:block;border:0;padding:0}
+  td.c-name{grid-column:1/-1}
+  td::before{content:attr(data-l);display:block;font-size:11px;color:var(--ink2);line-height:1.3}
+  td.c-name::before,td.c-act::before,td.empty::before{display:none}
+  td.c-act{grid-column:1/-1}
+  td.c-act .sbtn{width:100%}
+  td.empty{grid-column:1/-1}
+}
+@media(min-width:720px){
+  .toolbar{grid-template-columns:2fr 1fr 1fr 1fr auto}
+  .toolbar .full{grid-column:auto}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .qs{grid-template-columns:repeat(2,1fr)}
+  .toast{left:auto;right:24px;bottom:24px;max-width:420px}
+}
+@media(min-width:900px){
+  .nav{display:flex}
+  .hero{padding:56px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero-art{margin-top:0}
+  .cta{flex-direction:row}
+  .app-body{grid-template-columns:1.65fr 1fr}
+  .pane+.pane{border-top:0;border-left:1px solid var(--line)}
+  .deliv{grid-template-columns:1.1fr .9fr;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="notice">これは制作の試作です。社名・数字・文章・人物はすべて仮のもので、いただく素材に差し替えます。</div>
+
+<header class="wrap top">
+  <div class="logo"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></i>サンプルワークス <small>管理画面 ／ 改修の試作</small></div>
+  <nav class="nav"><a href="#demo">動く見本</a><a href="#change">改修の内容</a><a href="#deliv">納品物</a><a href="#flow">進め方</a><a href="#ask">確認したい点</a></nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">既存 SaaS の改修 1 件 ─ 試作</div>
+      <h1>「顧客一覧」に検索・絞り込み・編集を足す。<em>動く状態</em>で納品します。</h1>
+      <p class="lead">対象の画面と API を 1 つに絞り、Next.js の画面と Python の API を実装 → 動作確認 → 変更点の説明まで、プルリクエスト 1 本にまとめます。下の管理画面は仮データで実際に動きます。</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#demo">動く画面を試す</a>
+        <a class="btn btn-o" href="#flow">進め方を見る</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>1 画面 + 1 API</b><span>初回の対象範囲（例）</span></div>
+        <div class="kpi"><b>3 点セット</b><span>コード・確認結果・変更点の説明</span></div>
+        <div class="kpi"><b>5 営業日</b><span>初回の目安（規模で前後）</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="20" width="440" height="300" rx="16" fill="#fff" stroke="#dde3ee"/>
+        <rect x="10" y="20" width="440" height="40" rx="16" fill="#14213d"/>
+        <rect x="10" y="44" width="440" height="16" fill="#14213d"/>
+        <circle cx="34" cy="40" r="5" fill="#fff" opacity=".35"/><circle cx="50" cy="40" r="5" fill="#fff" opacity=".35"/><circle cx="66" cy="40" r="5" fill="#fff" opacity=".35"/>
+        <rect x="90" y="31" width="260" height="18" rx="5" fill="#fff" opacity=".12"/>
+        <rect x="34" y="80" width="200" height="30" rx="8" fill="#f4f6fb" stroke="#dde3ee"/>
+        <circle cx="52" cy="95" r="6" fill="none" stroke="#4a5878" stroke-width="2"/><path d="M56 99l5 5" stroke="#4a5878" stroke-width="2" stroke-linecap="round"/>
+        <rect x="66" y="90" width="90" height="10" rx="3" fill="#dde3ee"/>
+        <rect x="244" y="80" width="86" height="30" rx="8" fill="#f4f6fb" stroke="#dde3ee"/>
+        <rect x="340" y="80" width="86" height="30" rx="8" fill="#f4f6fb" stroke="#dde3ee"/>
+        <g fill="#dde3ee">
+          <rect x="34" y="130" width="392" height="1"/>
+          <rect x="34" y="172" width="392" height="1"/><rect x="34" y="214" width="392" height="1"/><rect x="34" y="256" width="392" height="1"/><rect x="34" y="298" width="392" height="1"/>
+        </g>
+        <g>
+          <rect x="34" y="143" width="130" height="10" rx="3" fill="#14213d"/><rect x="34" y="157" width="80" height="7" rx="3" fill="#dde3ee"/>
+          <rect x="200" y="144" width="54" height="18" rx="9" fill="#ccfbf1"/><rect x="270" y="144" width="54" height="18" rx="9" fill="#dcfce7"/><rect x="352" y="147" width="60" height="10" rx="3" fill="#dde3ee"/>
+        </g>
+        <g>
+          <rect x="34" y="185" width="110" height="10" rx="3" fill="#14213d"/><rect x="34" y="199" width="70" height="7" rx="3" fill="#dde3ee"/>
+          <rect x="200" y="186" width="54" height="18" rx="9" fill="#e0e7ff"/><rect x="270" y="186" width="54" height="18" rx="9" fill="#fef3c7"/><rect x="352" y="189" width="60" height="10" rx="3" fill="#dde3ee"/>
+        </g>
+        <g>
+          <rect x="34" y="227" width="150" height="10" rx="3" fill="#14213d"/><rect x="34" y="241" width="60" height="7" rx="3" fill="#dde3ee"/>
+          <rect x="200" y="228" width="54" height="18" rx="9" fill="#ccfbf1"/><rect x="270" y="228" width="54" height="18" rx="9" fill="#dcfce7"/><rect x="352" y="231" width="60" height="10" rx="3" fill="#dde3ee"/>
+        </g>
+        <g>
+          <rect x="34" y="269" width="120" height="10" rx="3" fill="#14213d"/><rect x="34" y="283" width="90" height="7" rx="3" fill="#dde3ee"/>
+          <rect x="200" y="270" width="54" height="18" rx="9" fill="#f1f5f9"/><rect x="270" y="270" width="54" height="18" rx="9" fill="#fee2e2"/><rect x="352" y="273" width="60" height="10" rx="3" fill="#dde3ee"/>
+        </g>
+        <g transform="translate(300 200)">
+          <rect x="0" y="0" width="210" height="150" rx="14" fill="#fff" stroke="#dde3ee"/>
+          <rect x="16" y="16" width="56" height="18" rx="9" fill="#15803d"/>
+          <rect x="24" y="23" width="40" height="4" rx="2" fill="#fff"/>
+          <rect x="16" y="46" width="170" height="10" rx="3" fill="#14213d"/>
+          <rect x="16" y="64" width="120" height="7" rx="3" fill="#dde3ee"/>
+          <rect x="16" y="88" width="178" height="1" fill="#dde3ee"/>
+          <g font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">
+            <text x="16" y="116" fill="#15803d">+312</text><text x="60" y="116" fill="#b91c1c">−41</text><text x="98" y="116" fill="#4a5878" font-weight="500">5 files</text>
+          </g>
+          <circle cx="176" cy="116" r="14" fill="#0d9488"/>
+          <path d="M169 116l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow">DEMO ─ 仮データで動きます</div>
+    <h2>改修後の「顧客一覧」画面</h2>
+    <p class="sub">検索・絞り込み・並び替え・ページ送り・行の編集・CSV 出力・バッチ実行が動きます。右（スマホでは下）の API ログに、画面の操作が Python 側のどの API 呼び出しになるかを表示します。</p>
+
+    <div class="app">
+      <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="url">app.sample-works.example/admin/customers</span></div>
+      <div class="app-body">
+        <div class="pane">
+          <h3>顧客一覧 <span class="cnt" id="count">14 件中 1〜6 件を表示</span></h3>
+          <form class="toolbar" id="filters" onsubmit="return false">
+            <input class="full" type="search" id="q" placeholder="会社名・担当者で検索" aria-label="検索">
+            <select id="status" aria-label="状態"><option value="">状態: すべて</option><option value="active">有効</option><option value="trial">試用中</option><option value="suspended">停止</option></select>
+            <select id="plan" aria-label="プラン"><option value="">プラン: すべて</option><option>Pro</option><option>Standard</option><option>Free</option></select>
+            <select id="sort" aria-label="並び替え"><option value="last_desc">最終ログインが新しい順</option><option value="name">会社名順</option><option value="fee_desc">月額が高い順</option></select>
+            <button type="button" class="sbtn" id="csvBtn">CSV 出力</button>
+          </form>
+          <div class="csv" id="csv"><pre id="csvPre"></pre><p>表示中の条件で CSV を作る見本です。実装では .csv ファイルをダウンロードします。</p></div>
+          <table>
+            <thead><tr><th>会社名 / 担当者</th><th>プラン</th><th>状態</th><th>最終ログイン</th><th>月額</th><th></th></tr></thead>
+            <tbody id="tbody">
+              <tr><td class="c-name"><b>サンプル建設 株式会社</b><small>佐藤 ／ sato@sample-kensetsu.example</small></td><td data-l="プラン"><span class="badge p-Pro">Pro</span></td><td data-l="状態"><span class="badge s-active">有効</span></td><td data-l="最終ログイン">2026-12-01</td><td class="c-fee" data-l="月額">¥29,800</td><td class="c-act"><button class="sbtn" type="button">編集</button></td></tr>
+              <tr><td class="c-name"><b>サンプル学習塾</b><small>渡辺 ／ watanabe@sample-juku.example</small></td><td data-l="プラン"><span class="badge p-Free">Free</span></td><td data-l="状態"><span class="badge s-trial">試用中</span></td><td data-l="最終ログイン">2026-12-01</td><td class="c-fee" data-l="月額">¥0</td><td class="c-act"><button class="sbtn" type="button">編集</button></td></tr>
+              <tr><td class="c-name"><b>株式会社サンプル物流</b><small>鈴木 ／ suzuki@sample-logi.example</small></td><td data-l="プラン"><span class="badge p-Standard">Standard</span></td><td data-l="状態"><span class="badge s-active">有効</span></td><td data-l="最終ログイン">2026-11-30</td><td class="c-fee" data-l="月額">¥9,800</td><td class="c-act"><button class="sbtn" type="button">編集</button></td></tr>
+              <tr><td class="c-name"><b>株式会社サンプル商事</b><small>加藤 ／ kato@sample-shoji.example</small></td><td data-l="プラン"><span class="badge p-Standard">Standard</span></td><td data-l="状態"><span class="badge s-trial">試用中</span></td><td data-l="最終ログイン">2026-11-30</td><td class="c-fee" data-l="月額">¥9,800</td><td class="c-act"><button class="sbtn" type="button">編集</button></td></tr>
+              <tr><td class="c-name"><b>サンプル歯科クリニック</b><small>高橋 ／ takahashi@sample-dental.example</small></td><td data-l="プラン"><span class="badge p-Free">Free</span></td><td data-l="状態"><span class="badge s-trial">試用中</span></td><td data-l="最終ログイン">2026-11-29</td><td class="c-fee" data-l="月額">¥0</td><td class="c-act"><button class="sbtn" type="button">編集</button></td></tr>
+              <tr><td class="c-name"><b>株式会社サンプル不動産</b><small>田中 ／ tanaka@sample-estate.example</small></td><td data-l="プラン"><span class="badge p-Pro">Pro</span></td><td data-l="状態"><span class="badge s-active">有効</span></td><td data-l="最終ログイン">2026-11-28</td><td class="c-fee" data-l="月額">¥29,800</td><td class="c-act"><button class="sbtn" type="button">編集</button></td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><button class="sbtn" id="prev" type="button">← 前へ</button><span id="pageInfo">1 / 3 ページ</span><button class="sbtn" id="next" type="button">次へ →</button></div>
+        </div>
+
+        <div class="pane">
+          <h3>編集</h3>
+          <div class="edit-ph" id="editPh">一覧の「編集」を押すと、ここにフォームが出ます。保存すると一覧に即反映されます（送信はしない見本です）。</div>
+          <form class="edit" id="editForm" novalidate>
+            <input type="hidden" id="eid">
+            <label class="f" id="fName"><span>会社名（必須）</span><input type="text" id="ename" autocomplete="off"><div class="err">会社名を入力してください</div></label>
+            <label class="f" id="fEmail"><span>担当者メール（必須）</span><input type="email" id="eemail" autocomplete="off"><div class="err">メールアドレスの形式が正しくありません</div></label>
+            <div class="row2">
+              <label class="f"><span>プラン</span><select id="eplan"><option>Pro</option><option>Standard</option><option>Free</option></select></label>
+              <label class="f"><span>月額（円）</span><input type="number" id="efee" min="0" step="100"></label>
+            </div>
+            <div class="f" style="display:block"><span style="display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:4px">状態</span>
+              <div class="radios">
+                <label><input type="radio" name="es" value="active">有効</label>
+                <label><input type="radio" name="es" value="trial">試用中</label>
+                <label><input type="radio" name="es" value="suspended">停止</label>
+              </div>
+            </div>
+            <div class="actions"><button class="sbtn" type="button" id="cancel">キャンセル</button><button class="sbtn acc" type="submit">保存</button></div>
+          </form>
+
+          <div class="block">
+            <h4>試用期限の通知を送る <span style="font-weight:600;font-size:12px">バッチ処理の見本</span></h4>
+            <p style="font-size:13px;color:var(--ink2);margin-top:4px">「試用中」の顧客に期限 3 日前のメールを送る処理を、Python のジョブとして実行する想定です。</p>
+            <button class="sbtn acc" id="runBatch" type="button" style="width:100%;margin-top:10px">実行する</button>
+            <div class="prog"><i id="bar"></i></div>
+            <div class="batch-out" id="batchOut"></div>
+          </div>
+
+          <div class="block">
+            <h4>API ログ <span style="font-weight:600;font-size:12px">画面の操作 → Python 側の呼び出し</span></h4>
+            <div class="console" id="log"><div><span class="t">12:00:00</span> <span class="m GET">GET</span> <span class="path">/api/customers?page=1&amp;sort=last_desc</span> <span class="st">200</span> <span class="t">38ms</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="change">
+  <div class="wrap">
+    <div class="eyebrow">改修 1 件の例</div>
+    <h2>どこを、どう変えるか</h2>
+    <p class="sub">対象を「顧客一覧」画面と、それが呼ぶ API の 2 か所に絞った場合の内容です。実際の対象は契約前に伺って決めます。</p>
+    <div class="cards">
+      <div class="card"><span class="tag gray">現状の課題</span><h3>一覧が全件表示だけで、探して直すのに時間がかかる</h3>
+        <ul><li>担当者が目で探し、1 件ごとに詳細画面を開いて編集している</li><li>条件を変えるとページを読み直し、戻ると条件が消える</li><li>CSV を出すのに DB 担当へ依頼が必要</li></ul></div>
+      <div class="card"><span class="tag">フロント ─ Next.js / React</span><h3>検索条件を URL に持ち、一覧の横で編集</h3>
+        <ul><li>検索・状態・プランを <code>?q=&amp;status=</code> のクエリに保持。戻る・共有で条件が残る</li><li>編集フォームを一覧の横に出し、保存後は再読込なしで反映</li><li>入力エラーはその場に表示。保存中は二重送信を防ぐ</li></ul></div>
+      <div class="card"><span class="tag">バックエンド ─ Python / PostgreSQL</span><h3>一覧 API に条件を追加、更新 API は差分だけ</h3>
+        <ul><li><code>GET /api/customers</code> に q・status・plan・sort・page を追加</li><li>部分一致は <code>ILIKE</code> + インデックスで 1 万件でも 200ms 以内を目標</li><li><code>PATCH /api/customers/{id}</code> は変更項目だけ更新し、誰がいつ変えたかを記録</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="deliv">
+  <div class="wrap">
+    <div class="eyebrow">納品物の見本</div>
+    <h2>プルリクエスト 1 本に、変更・確認結果・注意点をまとめる</h2>
+    <p class="sub">レビューする側が 5 分で全体をつかめるように書きます。コードだけ投げて終わりにしません。</p>
+    <div class="deliv">
+      <div class="pr">
+        <div class="pr-h">
+          <span class="pill"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><circle cx="3" cy="3" r="1.5"/><circle cx="3" cy="9" r="1.5"/><circle cx="9" cy="9" r="1.5"/><path d="M3 4.5v3M9 7.5V5a2 2 0 0 0-2-2H6"/></svg>Open</span>
+          <h3>顧客一覧に検索・絞り込み・インライン編集を追加 <span style="color:var(--ink2);font-weight:600">#128</span></h3>
+          <div class="meta">feature/customers-filter → main ・ 5 files ・ <b class="add">+312</b> <b class="del">−41</b></div>
+        </div>
+        <div class="pr-b">
+          <h4>変更点</h4>
+          <ul>
+            <li>一覧ページ: 検索・状態・プラン・並び替えを追加し、条件を URL クエリに保持</li>
+            <li>編集フォーム: 一覧の横で開閉。保存後に該当行だけ更新</li>
+            <li>API: GET /api/customers に絞り込みパラメータを追加（省略時は従来どおり全件）</li>
+            <li>API: PATCH /api/customers/{id} を追加。更新履歴テーブルに記録</li>
+            <li>マイグレーション: 会社名・担当者の部分一致用インデックス</li>
+          </ul>
+          <h4>影響範囲</h4>
+          <p>顧客一覧画面と /api/customers のみ。他画面からの API 呼び出しは引数なしのため挙動は変わりません（回帰テストで確認済み）。</p>
+          <h4>確認結果</h4>
+          <p>右（下）の表のとおり 5 項目を確認。pytest 24 件すべて通過。</p>
+          <h4>注意点</h4>
+          <p>インデックス追加のマイグレーションを含むため、本番適用はアクセスの少ない時間帯を推奨します。所要は 1 万件で約 2 秒（ローカル計測）。</p>
+        </div>
+      </div>
+      <div class="tests">
+        <h3>動作確認の結果</h3>
+        <table>
+          <thead><tr><th>確認項目</th><th>方法</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td data-l="確認項目">「サンプル建設」で検索すると 1 件に絞られる<div class="how">URL に ?q= が残り、戻るで復元される</div></td><td data-l="方法">ブラウザ / pytest</td><td class="ok" data-l="結果">OK</td></tr>
+            <tr><td data-l="確認項目">状態「停止」+ プラン「Standard」の複合条件</td><td data-l="方法">ブラウザ</td><td class="ok" data-l="結果">OK</td></tr>
+            <tr><td data-l="確認項目">メール形式が不正なとき保存されずエラー表示</td><td data-l="方法">ブラウザ / pytest</td><td class="ok" data-l="結果">OK</td></tr>
+            <tr><td data-l="確認項目">パラメータなしの GET が従来と同じ件数・順序<div class="how">既存画面への回帰確認</div></td><td data-l="方法">pytest</td><td class="ok" data-l="結果">OK</td></tr>
+            <tr><td data-l="確認項目">1 万件のテストデータで検索 200ms 以内</td><td data-l="方法">ローカル計測</td><td class="ok" data-l="結果">OK（平均 84ms）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="flow">
+  <div class="wrap">
+    <div class="eyebrow">進め方</div>
+    <h2>小さく動くものを先に見せ、その上で仕上げる</h2>
+    <p class="sub">初回の改修 1 件を想定した流れです。日数は目安で、対象の規模と環境構築の難しさで前後します。</p>
+    <div class="steps">
+      <div class="step"><h3>対象と確認条件を合意<span class="d">0.5 日</span></h3><p>対象画面・API・実現したい動作・検収条件・環境を伺い、対応範囲と見積・納期を文章で確定します。</p></div>
+      <div class="step"><h3>環境を動かし、既存コードを読む<span class="d">1 日</span></h3><p>ローカルで現状を再現し、関係する画面・API・テーブルの関係を図にして共有。認識違いをここで潰します。</p></div>
+      <div class="step"><h3>実装 ─ 途中で一度見せる<span class="d">2 日</span></h3><p>まず API を動かし、次に画面。半分の時点で動画かスクリーンショットを共有し、方向を確認してから仕上げます。</p></div>
+      <div class="step"><h3>動作確認・PR・説明<span class="d">1 日</span></h3><p>確認項目の表と結果、影響範囲、注意点を PR にまとめて提出。修正依頼には 2 営業日以内に対応します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <div class="eyebrow">確認したい点</div>
+    <h2>見積の前に伺いたいこと</h2>
+    <div class="qs">
+      <div class="q"><i>1</i><div><h3>初回の改修はフロント寄りか、バックエンド寄りか</h3><p>どちらかに寄っていれば、その得意な範囲から着手する組み方にします。</p></div></div>
+      <div class="q"><i>2</i><div><h3>ローカルで動かす環境（Docker 等）の用意はあるか</h3><p>ある場合は手順書の有無、ない場合は環境構築を初回の範囲に含めるかを相談したいです。</p></div></div>
+      <div class="q"><i>3</i><div><h3>テストの方式と、どこまで求めるか</h3><p>pytest / Jest などの既存テストの有無と、PR に含めるべきテストの範囲を確認します。</p></div></div>
+      <div class="q"><i>4</i><div><h3>ブランチ運用とリリースの範囲</h3><p>PR の宛先ブランチ、レビューの流れ、本番反映は御社側で行うかを事前に決めておきたいです。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="wrap">
+    <h2>対象の画面と API を伺えれば、この形で見積を出します</h2>
+    <p>このページは仮データの試作です。実際の改修では御社のコード規約・デザインに合わせて実装し、動作確認のうえ PR で納品します。</p>
+    <a class="btn btn-p" href="#demo">もう一度、動く画面を見る</a>
+  </div>
+</section>
+
+<footer><div class="wrap">サンプルワークス管理画面（仮） ─ 改修の試作ページ。社名・人物・数字はすべて架空です。</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var DATA=[
+    {id:101,name:"サンプル建設 株式会社",person:"佐藤",email:"sato@sample-kensetsu.example",plan:"Pro",status:"active",last:"2026-12-01",fee:29800},
+    {id:102,name:"株式会社サンプル物流",person:"鈴木",email:"suzuki@sample-logi.example",plan:"Standard",status:"active",last:"2026-11-30",fee:9800},
+    {id:103,name:"サンプル歯科クリニック",person:"高橋",email:"takahashi@sample-dental.example",plan:"Free",status:"trial",last:"2026-11-29",fee:0},
+    {id:104,name:"株式会社サンプル不動産",person:"田中",email:"tanaka@sample-estate.example",plan:"Pro",status:"active",last:"2026-11-28",fee:29800},
+    {id:105,name:"サンプル会計事務所",person:"伊藤",email:"ito@sample-kaikei.example",plan:"Standard",status:"suspended",last:"2026-10-02",fee:9800},
+    {id:106,name:"サンプル学習塾",person:"渡辺",email:"watanabe@sample-juku.example",plan:"Free",status:"trial",last:"2026-12-01",fee:0},
+    {id:107,name:"株式会社サンプル製作所",person:"山本",email:"yamamoto@sample-seisaku.example",plan:"Standard",status:"active",last:"2026-11-25",fee:9800},
+    {id:108,name:"サンプル介護サービス",person:"中村",email:"nakamura@sample-kaigo.example",plan:"Pro",status:"active",last:"2026-11-27",fee:29800},
+    {id:109,name:"サンプル印刷 株式会社",person:"小林",email:"kobayashi@sample-print.example",plan:"Free",status:"suspended",last:"2026-09-14",fee:0},
+    {id:110,name:"株式会社サンプル商事",person:"加藤",email:"kato@sample-shoji.example",plan:"Standard",status:"trial",last:"2026-11-30",fee:9800},
+    {id:111,name:"サンプル美容室",person:"吉田",email:"yoshida@sample-salon.example",plan:"Free",status:"active",last:"2026-11-20",fee:0},
+    {id:112,name:"サンプル電機 株式会社",person:"山田",email:"yamada@sample-denki.example",plan:"Pro",status:"active",last:"2026-11-26",fee:29800},
+    {id:113,name:"サンプル農園",person:"佐々木",email:"sasaki@sample-farm.example",plan:"Standard",status:"active",last:"2026-11-18",fee:9800},
+    {id:114,name:"サンプル法律事務所",person:"山口",email:"yamaguchi@sample-law.example",plan:"Standard",status:"suspended",last:"2026-08-30",fee:9800}
+  ];
+  var LABEL={active:"有効",trial:"試用中",suspended:"停止"};
+  var PER=6;
+  var state={q:"",status:"",plan:"",sort:"last_desc",page:1};
+  var $=function(s){return document.querySelector(s)};
+  var tbody=$("#tbody"),count=$("#count"),pageInfo=$("#pageInfo"),prev=$("#prev"),next=$("#next"),logEl=$("#log"),toast=$("#toast"),url=$("#url");
+  var toastTimer;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function yen(n){return "¥"+Number(n).toLocaleString("ja-JP")}
+  function pad(n){return (n<10?"0":"")+n}
+  function now(){var d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
+  function log(method,path,st){
+    var ms=18+Math.floor(Math.random()*60);
+    var div=document.createElement("div");
+    div.innerHTML='<span class="t">'+now()+'</span> <span class="m '+method+'">'+method+'</span> <span class="path">'+esc(path)+'</span> <span class="st">'+st+'</span> <span class="t">'+ms+'ms</span>';
+    logEl.insertBefore(div,logEl.firstChild);
+    while(logEl.children.length>30)logEl.removeChild(logEl.lastChild);
+  }
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add("show");
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3600);
+  }
+  function query(){
+    var p=[];
+    if(state.q.trim())p.push("q="+encodeURIComponent(state.q.trim()));
+    if(state.status)p.push("status="+state.status);
+    if(state.plan)p.push("plan="+state.plan);
+    p.push("sort="+state.sort);p.push("page="+state.page);
+    return "?"+p.join("&");
+  }
+  function filtered(){
+    var q=state.q.trim().toLowerCase();
+    var rows=DATA.filter(function(r){
+      return (!q||(r.name+" "+r.person+" "+r.email).toLowerCase().indexOf(q)>-1)&&(!state.status||r.status===state.status)&&(!state.plan||r.plan===state.plan);
+    });
+    rows.sort(function(a,b){
+      if(state.sort==="name")return a.name.localeCompare(b.name,"ja");
+      if(state.sort==="fee_desc")return b.fee-a.fee||a.name.localeCompare(b.name,"ja");
+      return b.last.localeCompare(a.last)||a.name.localeCompare(b.name,"ja");
+    });
+    return rows;
+  }
+  function rowHtml(r){
+    return '<tr><td class="c-name"><b>'+esc(r.name)+'</b><small>'+esc(r.person)+' ／ '+esc(r.email)+'</small></td>'+
+      '<td data-l="プラン"><span class="badge p-'+r.plan+'">'+r.plan+'</span></td>'+
+      '<td data-l="状態"><span class="badge s-'+r.status+'">'+LABEL[r.status]+'</span></td>'+
+      '<td data-l="最終ログイン">'+r.last+'</td><td class="c-fee" data-l="月額">'+yen(r.fee)+'</td>'+
+      '<td class="c-act"><button class="sbtn" type="button" data-edit="'+r.id+'">編集</button></td></tr>';
+  }
+  function render(withLog){
+    var rows=filtered();
+    var pages=Math.max(1,Math.ceil(rows.length/PER));
+    if(state.page>pages)state.page=pages;
+    var start=(state.page-1)*PER;
+    var slice=rows.slice(start,start+PER);
+    tbody.innerHTML=slice.length?slice.map(rowHtml).join(""):'<tr><td class="empty" colspan="6">条件に合う顧客はいません</td></tr>';
+    count.textContent=rows.length?rows.length+" 件中 "+(start+1)+"〜"+(start+slice.length)+" 件を表示":"0 件";
+    pageInfo.textContent=state.page+" / "+pages+" ページ";
+    prev.disabled=state.page<=1;next.disabled=state.page>=pages;
+    url.textContent="app.sample-works.example/admin/customers"+query();
+    if(withLog)log("GET","/api/customers"+query(),200);
+  }
+
+  var deb;
+  $("#q").addEventListener("input",function(e){state.q=e.target.value;state.page=1;clearTimeout(deb);deb=setTimeout(function(){render(true)},280)});
+  ["status","plan","sort"].forEach(function(k){$("#"+k).addEventListener("change",function(e){state[k]=e.target.value;state.page=1;render(true)})});
+  prev.addEventListener("click",function(){state.page--;render(true)});
+  next.addEventListener("click",function(){state.page++;render(true)});
+
+  var csv=$("#csv"),csvPre=$("#csvPre");
+  $("#csvBtn").addEventListener("click",function(){
+    if(csv.classList.contains("show")){csv.classList.remove("show");return}
+    var rows=filtered();
+    var lines=["id,会社名,担当者,メール,プラン,状態,最終ログイン,月額"].concat(rows.map(function(r){return [r.id,'"'+r.name+'"',r.person,r.email,r.plan,LABEL[r.status],r.last,r.fee].join(",")}));
+    csvPre.textContent=lines.join("\n");
+    csv.classList.add("show");
+    log("GET","/api/customers/export.csv"+query().replace(/&page=\d+/,""),200);
+    showToast("CSV 出力の動作見本です。"+rows.length+" 件を表示中の条件で書き出しました。");
+  });
+
+  var editForm=$("#editForm"),editPh=$("#editPh");
+  function openEdit(id){
+    var r=DATA.filter(function(x){return x.id===id})[0];if(!r)return;
+    $("#eid").value=r.id;$("#ename").value=r.name;$("#eemail").value=r.email;$("#eplan").value=r.plan;$("#efee").value=r.fee;
+    var radios=editForm.querySelectorAll('input[name="es"]');for(var i=0;i<radios.length;i++)radios[i].checked=radios[i].value===r.status;
+    $("#fName").classList.remove("bad");$("#fEmail").classList.remove("bad");
+    editPh.classList.add("hide");editForm.classList.add("open");
+    log("GET","/api/customers/"+r.id,200);
+    if(window.innerWidth<900)editForm.scrollIntoView({behavior:"smooth",block:"start"});
+    $("#ename").focus();
+  }
+  function closeEdit(){editForm.classList.remove("open");editPh.classList.remove("hide")}
+  tbody.addEventListener("click",function(e){var b=e.target.closest("[data-edit]");if(b)openEdit(Number(b.getAttribute("data-edit")))});
+  $("#cancel").addEventListener("click",closeEdit);
+  editForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true;
+    var name=$("#ename").value.trim(),email=$("#eemail").value.trim();
+    $("#fName").classList.toggle("bad",!name);if(!name)ok=false;
+    var okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    $("#fEmail").classList.toggle("bad",!okMail);if(!okMail)ok=false;
+    if(!ok){showToast("入力に誤りがあります。赤い項目を直してください。");return}
+    var id=Number($("#eid").value);
+    var r=DATA.filter(function(x){return x.id===id})[0];
+    var sel=editForm.querySelector('input[name="es"]:checked');
+    r.name=name;r.email=email;r.plan=$("#eplan").value;r.fee=Number($("#efee").value)||0;if(sel)r.status=sel.value;
+    render(false);closeEdit();
+    log("PATCH","/api/customers/"+id,200);
+    showToast("保存の動作見本です。実装では PATCH /api/customers/"+id+" を送り、応答を一覧に反映します。");
+  });
+
+  var running=false;
+  $("#runBatch").addEventListener("click",function(){
+    if(running)return;running=true;
+    var btn=this,bar=$("#bar"),out=$("#batchOut");
+    var targets=DATA.filter(function(r){return r.status==="trial"});
+    btn.disabled=true;btn.textContent="実行中…";out.innerHTML="";bar.style.width="4%";
+    log("POST","/api/jobs/trial-reminder",202);
+    var i=0;
+    var t=setInterval(function(){
+      if(i<targets.length){
+        var d=document.createElement("div");d.textContent=targets[i].name+" ─ "+targets[i].email+" に送信（見本）";out.appendChild(d);
+        i++;bar.style.width=Math.round(i/targets.length*100)+"%";
+      }else{
+        clearInterval(t);
+        var d2=document.createElement("div");d2.className="done";d2.textContent="完了: "+targets.length+" 件に送信、0 件失敗。結果はジョブ履歴に保存します。";out.appendChild(d2);
+        log("GET","/api/jobs/trial-reminder/latest",200);
+        showToast("バッチ実行の動作見本です。実際のメールは送っていません。");
+        btn.disabled=false;btn.textContent="もう一度実行する";running=false;
+      }
+    },550);
+  });
+
+  render(false);
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-0477db4680?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

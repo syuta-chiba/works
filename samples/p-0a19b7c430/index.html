@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>求人サイト 動作見本｜検索・エントリー・CSV（試作）</title>
+<style>
+:root{
+  --navy:#14355e;--navy-d:#0c2444;--navy-l:#e8eef7;
+  --acc:#f26b1d;--acc-d:#d4560f;--acc-l:#fff1e8;
+  --bg:#f4f6f9;--card:#fff;--ink:#1c2533;--mute:#5d6ا879;--mute:#5d6879;--line:#dce2ea;
+  --ok:#1f8a5b;--ok-l:#e6f5ed;--ng:#c6362d;--ng-l:#fdecea;
+  --r:14px;--sh:0 2px 10px rgba(20,53,94,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:var(--navy)}
+h1,h2,h3,h4{line-height:1.3;margin:0;font-feature-settings:"palt"}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.notice{background:#2b2f36;color:#f4f6f9;font-size:12px;line-height:1.5;text-align:center;padding:6px 12px}
+/* header */
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--navy);text-decoration:none;letter-spacing:.02em}
+.logo small{font-weight:600;font-size:11px;color:var(--mute);margin-left:2px}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--ink)}
+.nav a:hover{background:var(--navy-l)}
+@media(min-width:760px){.nav{display:flex}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s,transform .05s;width:100%}
+.btn:active{transform:translateY(1px)}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:var(--acc-d)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-d)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-ghost:hover{background:var(--navy-l)}
+.btn-ghost.on-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost.on-dark:hover{background:rgba(255,255,255,.1)}
+.btn-sm{min-height:42px;padding:8px 16px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:default}
+@media(min-width:600px){.btn{width:auto}}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative;padding-top:48px;padding-bottom:56px;display:grid;gap:36px}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.hero h1{font-size:clamp(30px,8vw,54px);font-weight:900;letter-spacing:.01em;margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:#ffb27a}
+.hero .lead{font-size:16px;line-height:1.9;color:#dbe4f1;max-width:34em}
+.hero .cta{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+.hero .facts li{font-size:13px;color:#c5d2e4}
+.hero .facts b{display:block;font-size:24px;color:#fff;line-height:1.2;font-weight:800}
+.hero .mock{align-self:center}
+@media(min-width:600px){.hero .cta{flex-direction:row}}
+@media(min-width:920px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:72px;padding-bottom:80px}}
+/* section */
+.sec{padding:56px 0}
+.sec.alt{background:#fff}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--acc);letter-spacing:.12em;margin-bottom:12px}
+.kicker::before{content:"";width:22px;height:3px;background:var(--acc);border-radius:2px}
+.sec h2{font-size:clamp(24px,5.6vw,36px);font-weight:900;letter-spacing:.01em;color:var(--navy)}
+.sec .sub{color:var(--mute);margin-top:12px;font-size:15px;max-width:40em}
+.sec-head{margin-bottom:28px}
+@media(min-width:920px){.sec{padding:84px 0}.sec-head{margin-bottom:36px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.howto{display:flex;gap:10px;align-items:flex-start;background:var(--navy-l);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--navy);margin-top:16px;line-height:1.6}
+.howto svg{flex:none;margin-top:2px}
+/* search */
+.search{display:grid;gap:20px}
+.filters{padding:20px}
+.filters h3{font-size:15px;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.filters h3 button{background:none;border:0;color:var(--acc);font-weight:700;font-size:13px;cursor:pointer;padding:4px 6px}
+.fld{margin-bottom:14px}
+.fld label,.fld .lb{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.in{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;outline:none;transition:border .15s}
+.in:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,53,94,.12)}
+select.in{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314355e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.checks{display:grid;gap:6px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;cursor:pointer;background:#fff;font-weight:600;color:var(--ink)}
+.checks input{width:20px;height:20px;accent-color:var(--navy);margin:0}
+.checks label:has(input:checked){border-color:var(--navy);background:var(--navy-l)}
+.results{min-width:0}
+.res-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.res-bar .n{font-size:15px;font-weight:700}
+.res-bar .n b{font-size:26px;color:var(--acc);font-weight:900;margin:0 2px}
+.res-bar .sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.res-bar .sort select{min-height:40px;padding:6px 32px 6px 10px;font-size:14px;width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font-size:12px;font-weight:700;background:var(--navy);color:#fff;border-radius:999px;padding:4px 11px}
+.chip-none{background:#e4e9f0;color:var(--mute)}
+.jobs{display:grid;gap:14px}
+@media(min-width:1100px){.jobs{grid-template-columns:1fr 1fr}}
+.job{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;position:relative;transition:border-color .15s,box-shadow .15s}
+.job.is-sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,107,29,.18)}
+.job-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.job-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef2f7;padding:2px 8px;border-radius:6px;font-weight:700;color:var(--navy)}
+.job-t{font-size:18px;font-weight:800;color:var(--navy);line-height:1.4}
+.job-c{font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tags li{font-size:12px;font-weight:700;background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:6px}
+.job-pay{font-size:15px}
+.job-pay strong{color:var(--acc-d);font-size:17px}
+.job-s{font-size:14px;color:#3b4654;flex:1}
+.job .btn{margin-top:10px;width:100%}
+.badge{position:absolute;top:-10px;right:14px;font-size:11px;font-weight:800;color:#fff;background:var(--ok);padding:3px 10px;border-radius:999px;letter-spacing:.05em}
+.badge.upd{background:var(--navy)}
+.empty{padding:36px 20px;text-align:center;color:var(--mute);font-size:15px}
+.empty b{display:block;color:var(--navy);font-size:18px;margin-bottom:6px}
+@media(min-width:920px){.search{grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}.filters{position:sticky;top:76px}}
+/* entry */
+.entry-grid{display:grid;gap:20px}
+.selbox{padding:16px 18px;border-left:5px solid var(--acc);background:var(--acc-l);border-radius:12px}
+.selbox .lb{font-size:12px;font-weight:800;color:var(--acc-d);letter-spacing:.06em}
+.selbox .t{font-size:18px;font-weight:800;color:var(--navy);margin-top:4px}
+.selbox .m{font-size:13px;color:var(--mute)}
+.selbox a{font-size:13px;font-weight:700}
+.form{padding:22px 20px}
+.form-grid{display:grid;gap:16px}
+@media(min-width:720px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.req{display:inline-block;font-size:11px;color:#fff;background:var(--ng);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:700}
+.field .msg{display:none;font-size:13px;color:var(--ng);margin-top:5px;font-weight:700}
+.field.err .msg{display:block}
+.field.err .in{border-color:var(--ng);background:#fff8f7}
+.field .note{font-size:12px;color:var(--mute);margin-top:5px}
+.ro{background:#f1f4f8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--navy)}
+.radios{display:flex;gap:8px}
+.radios label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;font-size:15px}
+.radios input{accent-color:var(--navy);width:18px;height:18px;margin:0}
+.radios label:has(input:checked){border-color:var(--navy);background:var(--navy-l)}
+.agree{display:flex;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer;line-height:1.6;padding:4px 0}
+.agree input{width:22px;height:22px;flex:none;accent-color:var(--navy);margin:2px 0 0}
+.form .btn{margin-top:6px}
+.sent{padding:28px 22px;text-align:center;border:2px solid var(--ok);background:var(--ok-l);border-radius:var(--r)}
+.sent .ic{width:56px;height:56px;border-radius:50%;background:var(--ok);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+.sent h3{font-size:20px;color:var(--ok);font-weight:900}
+.sent p{font-size:14px;color:#2f4a3c;margin-top:8px}
+.sent .btn{margin-top:18px}
+.inbox{padding:20px}
+.inbox h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inbox h3 .cnt{font-size:12px;background:var(--acc);color:#fff;border-radius:999px;padding:2px 10px}
+.inbox h3 small{font-weight:600;font-size:12px;color:var(--mute)}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--navy);white-space:nowrap}
+.tbl tr.new td{background:#fff8f2}
+.st{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st.todo{background:var(--acc-l);color:var(--acc-d)}
+.st.done{background:#e8ecf2;color:var(--mute)}
+@media(max-width:719px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px;background:#fff}
+  .tbl tr.new{border-color:var(--acc)}
+  .tbl td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;word-break:break-all}
+  .tbl td::before{content:attr(data-l);color:var(--mute);font-size:12px;font-weight:700;flex:none;width:5em}
+}
+@media(min-width:920px){.entry-grid{grid-template-columns:minmax(0,1fr);}}
+/* csv */
+.csv-grid{display:grid;gap:20px}
+@media(min-width:920px){.csv-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.csv{padding:22px 20px}
+.csv h3{font-size:18px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px}
+.csv h3 .ic{width:34px;height:34px;border-radius:9px;background:var(--navy-l);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.csv .d{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.ta{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;white-space:pre;overflow:auto;background:#fbfcfd;resize:vertical;outline:none}
+.ta:focus{border-color:var(--navy)}
+.csv .btns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+@media(min-width:600px){.csv .btns{flex-direction:row;flex-wrap:wrap}}
+.prog{height:8px;background:#e8ecf2;border-radius:999px;overflow:hidden;margin-top:16px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;transition:width .35s}
+.log{margin-top:10px;display:grid;gap:4px}
+.log li{font-size:13px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.log li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.5L10 3.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+.log li.i::before{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='2' fill='%23fff'/%3E%3C/svg%3E") center/12px no-repeat}
+.log li.u::before{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6M6 3l3 3-3 3' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center/12px no-repeat}
+.log li.ng::before{background:var(--ng) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 3.5l5 5M8.5 3.5l-5 5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+.log li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef2f7;padding:0 5px;border-radius:4px;font-size:12px}
+.result{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--ok-l);border:1px solid #bfe3cf;font-weight:700;font-size:15px;color:#17633f;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.result.ng{background:var(--ng-l);border-color:#f3c3bf;color:var(--ng)}
+.exp-label{font-size:13px;font-weight:700;color:var(--ok);margin:14px 0 8px}
+.colmap{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px}
+.colmap li{background:#f4f6f9;border-radius:8px;padding:6px 10px;display:flex;gap:6px;align-items:center;color:var(--mute)}
+.colmap code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--navy);font-size:12px}
+.colmap li::after{content:"";}
+@media(min-width:600px){.colmap{grid-template-columns:repeat(3,1fr)}}
+/* build */
+.arch{display:grid;gap:0;justify-items:center}
+.arch-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.node{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--navy);text-align:center;box-shadow:var(--sh);min-width:0}
+.node small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:2px}
+.node.src{background:var(--bg);border-style:dashed;color:var(--mute)}
+.node.core{background:var(--navy);color:#fff;border-color:var(--navy);padding:18px 22px;font-size:17px;width:100%;max-width:520px}
+.node.core small{color:#c5d2e4;font-size:13px;margin-top:6px;line-height:1.6}
+.node.leaf{flex:1 1 100%;border-top:4px solid var(--acc);padding:16px}
+.node.leaf b{display:block;font-size:16px}
+.node.leaf span{display:block;font-weight:600;font-size:13px;color:#3b4654;margin-top:6px;text-align:left;line-height:1.7}
+.link{height:34px;width:2px;background:var(--line);position:relative}
+.link::after{content:"";position:absolute;left:50%;bottom:0;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateX(-50%) rotate(45deg)}
+.harrow{display:flex;align-items:center;color:var(--mute)}
+@media(min-width:760px){.node.leaf{flex:1 1 0}}
+/* steps */
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{padding:18px 18px 18px 64px;position:relative}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step .when{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.04em}
+.step h3{font-size:17px;font-weight:800;color:var(--navy);margin:2px 0 6px}
+.step p{font-size:14px;color:#3b4654}
+@media(min-width:920px){.steps{grid-template-columns:repeat(4,1fr)}.step{padding:64px 18px 20px 18px}.step::before{left:18px;top:18px}}
+.qs{display:grid;gap:12px}
+.qs li{padding:16px 18px;display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.qs li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc-l);color:var(--acc-d);font-style:normal;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.qs li b{display:block;color:var(--navy)}
+.qs li span{font-size:13px;color:var(--mute)}
+@media(min-width:760px){.qs{grid-template-columns:1fr 1fr}}
+/* footer */
+.ft{background:var(--navy-d);color:#b8c6da;padding:36px 0;font-size:13px;text-align:center}
+.ft b{display:block;color:#fff;font-size:16px;margin-bottom:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div class="notice">これは制作の試作です。社名・数字・文章・人物はすべて仮のもので、いただく素材に差し替えます。</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" id="top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#14355e"/><path d="M8 20V11l7-4 7 4v9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="15" cy="15" r="2.6" fill="#f26b1d"/></svg>
+      サンプル求人ナビ<small>（仮）</small>
+    </a>
+    <nav class="nav" aria-label="ページ内">
+      <a href="#search">検索</a><a href="#entry">エントリー</a><a href="#csv">CSV</a><a href="#build">作るもの</a><a href="#plan">進め方</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>WordPress 求人サイト 動作見本</span>
+      <h1>検索・エントリー・CSV が、<br>この <em>1 ページ</em>で動きます。</h1>
+      <p class="lead">仮の求人 12 件を使って、条件検索の絞り込み、求人 ID を引き継ぐ応募フォーム、CSV の取り込みと書き出しを実際に操作できます。本番ではそれぞれ FE Advanced Search、Contact Form 7 + Flamingo、CSV プラグインで同じ動きを作ります。</p>
+      <div class="cta">
+        <a class="btn btn-acc" href="#search">検索を試す</a>
+        <a class="btn btn-ghost on-dark" href="#csv">CSV の見本を見る</a>
+      </div>
+      <ul class="facts">
+        <li><b>12 件</b>仮の求人データ</li>
+        <li><b>5 項目</b>検索条件</li>
+        <li><b>10 列</b>CSV の入出力</li>
+        <li><b>3 機能</b>検索・応募・CSV</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <svg viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="求人サイトの画面イメージ">
+        <defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter></defs>
+        <rect x="14" y="18" width="400" height="280" rx="14" fill="#fff" filter="url(#sh)"/>
+        <rect x="14" y="18" width="400" height="30" rx="14" fill="#eef2f7"/><rect x="14" y="34" width="400" height="14" fill="#eef2f7"/>
+        <circle cx="34" cy="33" r="4.5" fill="#f26b1d"/><circle cx="48" cy="33" r="4.5" fill="#dce2ea"/><circle cx="62" cy="33" r="4.5" fill="#dce2ea"/>
+        <rect x="120" y="26" width="200" height="14" rx="7" fill="#fff"/>
+        <!-- filters -->
+        <rect x="28" y="62" width="112" height="222" rx="10" fill="#f4f6f9"/>
+        <rect x="38" y="74" width="54" height="7" rx="3.5" fill="#14355e"/>
+        <rect x="38" y="88" width="92" height="22" rx="6" fill="#fff" stroke="#dce2ea"/>
+        <rect x="38" y="120" width="40" height="6" rx="3" fill="#9aa7b8"/>
+        <rect x="38" y="131" width="92" height="22" rx="6" fill="#fff" stroke="#dce2ea"/>
+        <rect x="38" y="163" width="40" height="6" rx="3" fill="#9aa7b8"/>
+        <rect x="38" y="174" width="92" height="20" rx="6" fill="#e8eef7" stroke="#14355e"/><rect x="44" y="180" width="8" height="8" rx="2" fill="#14355e"/><rect x="58" y="182" width="40" height="5" rx="2.5" fill="#14355e"/>
+        <rect x="38" y="200" width="92" height="20" rx="6" fill="#fff" stroke="#dce2ea"/><rect x="44" y="206" width="8" height="8" rx="2" fill="#fff" stroke="#9aa7b8"/><rect x="58" y="208" width="34" height="5" rx="2.5" fill="#9aa7b8"/>
+        <rect x="38" y="246" width="92" height="26" rx="8" fill="#f26b1d"/><rect x="62" y="256" width="44" height="6" rx="3" fill="#fff"/>
+        <!-- results -->
+        <rect x="152" y="62" width="246" height="26" rx="8" fill="#fff" stroke="#dce2ea"/><circle cx="168" cy="75" r="5" fill="none" stroke="#14355e" stroke-width="2"/><path d="M172 79l4 4" stroke="#14355e" stroke-width="2" stroke-linecap="round"/><rect x="184" y="72" width="90" height="6" rx="3" fill="#c5cfdb"/>
+        <text x="152" y="108" font-size="12" font-weight="800" fill="#14355e" font-family="system-ui,sans-serif"><tspan fill="#f26b1d" font-size="18">12</tspan> 件</text>
+        <g>
+          <rect x="152" y="118" width="246" height="50" rx="8" fill="#fff" stroke="#dce2ea"/>
+          <rect x="162" y="128" width="120" height="8" rx="4" fill="#14355e"/><rect x="162" y="142" width="30" height="12" rx="4" fill="#e8eef7"/><rect x="196" y="142" width="30" height="12" rx="4" fill="#e8eef7"/><rect x="230" y="142" width="40" height="12" rx="4" fill="#e8eef7"/>
+          <rect x="322" y="133" width="66" height="22" rx="7" fill="#f26b1d"/>
+        </g>
+        <g>
+          <rect x="152" y="176" width="246" height="50" rx="8" fill="#fff" stroke="#dce2ea"/>
+          <rect x="162" y="186" width="140" height="8" rx="4" fill="#14355e"/><rect x="162" y="200" width="30" height="12" rx="4" fill="#e8eef7"/><rect x="196" y="200" width="36" height="12" rx="4" fill="#e8eef7"/>
+          <rect x="322" y="191" width="66" height="22" rx="7" fill="#f26b1d"/>
+        </g>
+        <g opacity=".6">
+          <rect x="152" y="234" width="246" height="50" rx="8" fill="#fff" stroke="#dce2ea"/>
+          <rect x="162" y="244" width="100" height="8" rx="4" fill="#14355e"/><rect x="162" y="258" width="30" height="12" rx="4" fill="#e8eef7"/><rect x="196" y="258" width="44" height="12" rx="4" fill="#e8eef7"/>
+          <rect x="322" y="249" width="66" height="22" rx="7" fill="#f26b1d"/>
+        </g>
+        <!-- csv card -->
+        <g filter="url(#sh)">
+          <rect x="330" y="250" width="118" height="68" rx="10" fill="#14355e"/>
+          <text x="344" y="272" font-size="11" font-weight="800" fill="#ffb27a" font-family="ui-monospace,monospace">CSV</text>
+          <rect x="344" y="280" width="90" height="4" rx="2" fill="#fff" opacity=".9"/>
+          <rect x="344" y="289" width="70" height="4" rx="2" fill="#fff" opacity=".6"/>
+          <rect x="344" y="298" width="80" height="4" rx="2" fill="#fff" opacity=".6"/>
+          <rect x="344" y="307" width="56" height="4" rx="2" fill="#fff" opacity=".6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 01 検索 -->
+<section class="sec" id="search">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">01 検索</p>
+      <h2>条件を変えると、その場で絞り込まれます</h2>
+      <p class="sub">キーワード、職種、勤務地、雇用形態、月給の 5 条件。本番では FE Advanced Search の検索フォームとして組み、各条件を求人のカスタムフィールドに対応させます。</p>
+    </div>
+    <div class="search">
+      <aside class="card filters" aria-label="検索条件">
+        <h3>検索条件 <button type="button" id="resetBtn">リセット</button></h3>
+        <div class="fld"><label for="f-kw">キーワード</label><input class="in" id="f-kw" type="search" placeholder="例: 事務、未経験、在宅" autocomplete="off"></div>
+        <div class="fld"><label for="f-cat">職種</label>
+          <select class="in" id="f-cat"><option value="">すべて</option><option>営業</option><option>事務</option><option>エンジニア</option><option>製造</option><option>販売</option><option>介護</option></select></div>
+        <div class="fld"><label for="f-area">勤務地</label>
+          <select class="in" id="f-area"><option value="">すべて</option><option>東京</option><option>神奈川</option><option>千葉</option><option>埼玉</option><option>大阪</option></select></div>
+        <div class="fld"><span class="lb">雇用形態</span>
+          <div class="checks">
+            <label><input type="checkbox" name="type" value="正社員">正社員</label>
+            <label><input type="checkbox" name="type" value="契約社員">契約社員</label>
+            <label><input type="checkbox" name="type" value="パート・アルバイト">パート・アルバイト</label>
+          </div></div>
+        <div class="fld"><label for="f-min">月給（下限）</label>
+          <select class="in" id="f-min"><option value="0">指定なし</option><option value="20">20 万円以上</option><option value="25">25 万円以上</option><option value="30">30 万円以上</option><option value="35">35 万円以上</option></select></div>
+        <div class="howto"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#14355e" stroke-width="1.6"/><path d="M8 7v4.5M8 4.5v.5" stroke="#14355e" stroke-width="1.8" stroke-linecap="round"/></svg>条件を変えると下の一覧が即時に変わります。該当がない場合は「該当なし」の表示と条件の見直しを案内します。</div>
+      </aside>
+      <div class="results">
+        <div class="res-bar">
+          <p class="n"><span id="resTotal">12</span> 件中 <b id="resCount">12</b> 件</p>
+          <div class="sort"><label for="f-sort">並び順</label><select class="in" id="f-sort"><option value="date">新着順</option><option value="salary">給与が高い順</option></select></div>
+        </div>
+        <div class="chips" id="chips"><span class="chip chip-none">条件なし</span></div>
+        <div class="jobs" id="jobList">
+          <article class="job card" data-id="JOB-0001" data-cat="営業" data-area="東京" data-type="正社員" data-min="28" data-max="40" data-date="2026-12-01">
+            <div class="job-head"><span class="job-id">JOB-0001</span><time class="job-d" datetime="2026-12-01">12/01 掲載</time></div>
+            <h3 class="job-t">法人営業（既存顧客の担当）</h3><p class="job-c">サンプル商事株式会社</p>
+            <ul class="tags"><li>営業</li><li>東京</li><li>正社員</li></ul>
+            <p class="job-pay"><strong>月給 28〜40 万円</strong></p>
+            <p class="job-s">既存顧客 120 社の担当。新規開拓なし、直行直帰可。年間休日 125 日。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0002" data-cat="事務" data-area="千葉" data-type="契約社員" data-min="21" data-max="25" data-date="2026-11-30">
+            <div class="job-head"><span class="job-id">JOB-0002</span><time class="job-d" datetime="2026-11-30">11/30 掲載</time></div>
+            <h3 class="job-t">一般事務（データ入力・電話対応）</h3><p class="job-c">サンプル物流株式会社</p>
+            <ul class="tags"><li>事務</li><li>千葉</li><li>契約社員</li></ul>
+            <p class="job-pay"><strong>月給 21〜25 万円</strong></p>
+            <p class="job-s">伝票入力と電話の一次対応。残業は月 5 時間以内。未経験の入社が 7 割。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0003" data-cat="エンジニア" data-area="東京" data-type="正社員" data-min="35" data-max="55" data-date="2026-11-29">
+            <div class="job-head"><span class="job-id">JOB-0003</span><time class="job-d" datetime="2026-11-29">11/29 掲載</time></div>
+            <h3 class="job-t">Web エンジニア（PHP・WordPress）</h3><p class="job-c">サンプルテック株式会社</p>
+            <ul class="tags"><li>エンジニア</li><li>東京</li><li>正社員</li></ul>
+            <p class="job-pay"><strong>月給 35〜55 万円</strong></p>
+            <p class="job-s">自社メディア 3 サイトの開発・保守。在宅週 3 日。PHP 実務 2 年以上。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0004" data-cat="製造" data-area="埼玉" data-type="パート・アルバイト" data-min="18" data-max="22" data-date="2026-11-28">
+            <div class="job-head"><span class="job-id">JOB-0004</span><time class="job-d" datetime="2026-11-28">11/28 掲載</time></div>
+            <h3 class="job-t">製造スタッフ（食品ライン・日勤のみ）</h3><p class="job-c">サンプル食品株式会社</p>
+            <ul class="tags"><li>製造</li><li>埼玉</li><li>パート・アルバイト</li></ul>
+            <p class="job-pay"><strong>月給 18〜22 万円</strong>（フルタイム換算）</p>
+            <p class="job-s">8:30〜17:00 の日勤固定。週 4 日から。送迎バスあり。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0005" data-cat="販売" data-area="神奈川" data-type="正社員" data-min="22" data-max="28" data-date="2026-11-27">
+            <div class="job-head"><span class="job-id">JOB-0005</span><time class="job-d" datetime="2026-11-27">11/27 掲載</time></div>
+            <h3 class="job-t">店舗販売スタッフ（アパレル・横浜）</h3><p class="job-c">サンプルリテール株式会社</p>
+            <ul class="tags"><li>販売</li><li>神奈川</li><li>正社員</li></ul>
+            <p class="job-pay"><strong>月給 22〜28 万円</strong></p>
+            <p class="job-s">駅ビル内の店舗。社割 50%。入社 2 年で店長登用の実績 12 名。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0006" data-cat="介護" data-area="大阪" data-type="正社員" data-min="23" data-max="29" data-date="2026-11-26">
+            <div class="job-head"><span class="job-id">JOB-0006</span><time class="job-d" datetime="2026-11-26">11/26 掲載</time></div>
+            <h3 class="job-t">介護職員（デイサービス・無資格可）</h3><p class="job-c">サンプルケア株式会社</p>
+            <ul class="tags"><li>介護</li><li>大阪</li><li>正社員</li></ul>
+            <p class="job-pay"><strong>月給 23〜29 万円</strong></p>
+            <p class="job-s">夜勤なし。資格取得費用は全額会社負担。定員 30 名の施設。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0007" data-cat="営業" data-area="大阪" data-type="契約社員" data-min="25" data-max="32" data-date="2026-11-25">
+            <div class="job-head"><span class="job-id">JOB-0007</span><time class="job-d" datetime="2026-11-25">11/25 掲載</time></div>
+            <h3 class="job-t">インサイドセールス（未経験歓迎）</h3><p class="job-c">サンプルマーケ株式会社</p>
+            <ul class="tags"><li>営業</li><li>大阪</li><li>契約社員</li></ul>
+            <p class="job-pay"><strong>月給 25〜32 万円</strong></p>
+            <p class="job-s">電話とオンライン商談のみ。1 年後に正社員登用あり（直近 8 割）。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0008" data-cat="事務" data-area="東京" data-type="パート・アルバイト" data-min="20" data-max="24" data-date="2026-11-24">
+            <div class="job-head"><span class="job-id">JOB-0008</span><time class="job-d" datetime="2026-11-24">11/24 掲載</time></div>
+            <h3 class="job-t">経理アシスタント（週 4 日・時短可）</h3><p class="job-c">サンプル建設株式会社</p>
+            <ul class="tags"><li>事務</li><li>東京</li><li>パート・アルバイト</li></ul>
+            <p class="job-pay"><strong>月給 20〜24 万円</strong>（フルタイム換算）</p>
+            <p class="job-s">請求書処理と仕訳入力。10:00〜16:00 も可。簿記 3 級歓迎。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0009" data-cat="エンジニア" data-area="神奈川" data-type="正社員" data-min="30" data-max="42" data-date="2026-11-22">
+            <div class="job-head"><span class="job-id">JOB-0009</span><time class="job-d" datetime="2026-11-22">11/22 掲載</time></div>
+            <h3 class="job-t">社内 SE（情シス・ヘルプデスク）</h3><p class="job-c">サンプル不動産株式会社</p>
+            <ul class="tags"><li>エンジニア</li><li>神奈川</li><li>正社員</li></ul>
+            <p class="job-pay"><strong>月給 30〜42 万円</strong></p>
+            <p class="job-s">社員 200 名の PC・ネットワーク管理と業務改善。残業月 10 時間程度。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0010" data-cat="製造" data-area="埼玉" data-type="正社員" data-min="24" data-max="33" data-date="2026-11-20">
+            <div class="job-head"><span class="job-id">JOB-0010</span><time class="job-d" datetime="2026-11-20">11/20 掲載</time></div>
+            <h3 class="job-t">品質管理（金属部品の検査）</h3><p class="job-c">サンプル精機株式会社</p>
+            <ul class="tags"><li>製造</li><li>埼玉</li><li>正社員</li></ul>
+            <p class="job-pay"><strong>月給 24〜33 万円</strong></p>
+            <p class="job-s">測定機器を使った検査と報告書作成。土日祝休み。研修 3 か月。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0011" data-cat="販売" data-area="千葉" data-type="契約社員" data-min="23" data-max="30" data-date="2026-11-18">
+            <div class="job-head"><span class="job-id">JOB-0011</span><time class="job-d" datetime="2026-11-18">11/18 掲載</time></div>
+            <h3 class="job-t">携帯ショップ販売（研修 2 週間あり）</h3><p class="job-c">サンプル通信株式会社</p>
+            <ul class="tags"><li>販売</li><li>千葉</li><li>契約社員</li></ul>
+            <p class="job-pay"><strong>月給 23〜30 万円</strong></p>
+            <p class="job-s">接客と料金プランの案内。インセンティブ月平均 3 万円。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+          <article class="job card" data-id="JOB-0012" data-cat="介護" data-area="東京" data-type="パート・アルバイト" data-min="19" data-max="26" data-date="2026-11-15">
+            <div class="job-head"><span class="job-id">JOB-0012</span><time class="job-d" datetime="2026-11-15">11/15 掲載</time></div>
+            <h3 class="job-t">訪問介護ヘルパー（週 3 日から）</h3><p class="job-c">サンプルケア株式会社</p>
+            <ul class="tags"><li>介護</li><li>東京</li><li>パート・アルバイト</li></ul>
+            <p class="job-pay"><strong>月給 19〜26 万円</strong>（フルタイム換算）</p>
+            <p class="job-s">初任者研修以上。直行直帰。移動は電動自転車を貸与。</p>
+            <a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>
+          </article>
+        </div>
+        <div class="card empty" id="noRes" hidden><b>該当する求人がありません</b>条件を減らすか、キーワードを変えてお試しください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 エントリー -->
+<section class="sec alt" id="entry">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">02 エントリー</p>
+      <h2>求人 ID を引き継いで、応募を受け付けます</h2>
+      <p class="sub">一覧の「この求人にエントリー」を押すと、求人 ID と件名がフォームに入ります。本番では Contact Form 7 で送信し、Flamingo に全件保存。管理画面から一覧・CSV 出力ができます。</p>
+    </div>
+    <div class="entry-grid">
+      <div class="selbox" id="selBox">
+        <p class="lb">応募する求人</p>
+        <p class="t" id="selTitle">一覧から求人を選んでください</p>
+        <p class="m" id="selMeta">「この求人にエントリー」を押すと、ここに求人が入ります。</p>
+        <a href="#search">別の求人を選ぶ</a>
+      </div>
+      <form class="card form" id="entryForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="selId">求人 ID（自動で入ります）</label><input class="in ro" id="selId" name="job_id" value="未選択" readonly tabindex="-1"><p class="note">hidden 項目として送信され、受信一覧とメールに残ります。</p></div>
+          <div class="field"><label for="e-name">お名前<span class="req">必須</span></label><input class="in" id="e-name" type="text" autocomplete="name" placeholder="例: 山田 花子"><p class="msg"></p></div>
+          <div class="field"><label for="e-kana">ふりがな</label><input class="in" id="e-kana" type="text" placeholder="例: やまだ はなこ"></div>
+          <div class="field"><label for="e-mail">メールアドレス<span class="req">必須</span></label><input class="in" id="e-mail" type="email" autocomplete="email" inputmode="email" placeholder="例: hanako@example.com"><p class="msg"></p></div>
+          <div class="field"><label for="e-tel">電話番号<span class="req">必須</span></label><input class="in" id="e-tel" type="tel" autocomplete="tel" inputmode="numeric" placeholder="例: 09012345678"><p class="msg"></p></div>
+          <div class="field"><span class="lb" style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">希望する連絡方法</span>
+            <div class="radios"><label><input type="radio" name="contact" value="メール" checked>メール</label><label><input type="radio" name="contact" value="電話">電話</label></div></div>
+          <div class="field full"><label for="e-msg">自己 PR・質問（任意）</label><textarea class="in" id="e-msg" rows="4" placeholder="経験や、面接で確認したいことなど"></textarea></div>
+          <div class="field full"><label class="agree" for="e-agree"><input type="checkbox" id="e-agree">個人情報の取り扱いに同意します（本番では規約ページへのリンクを置きます）</label><p class="msg"></p></div>
+          <div class="field full"><button type="submit" class="btn btn-acc" style="width:100%">この内容で応募する</button><p class="note" style="text-align:center;margin-top:8px">送信の動作見本です。実際にはどこにも送信されません。</p></div>
+        </div>
+      </form>
+      <div class="sent" id="sentBox" hidden>
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>送信の動作見本です</h3>
+        <p>本番ではここで Contact Form 7 が応募者と担当者にメールを送り、Flamingo に保存します。下の受信一覧に 1 行追加されました。</p>
+        <button type="button" class="btn btn-ghost" id="againBtn">もう一度入力する</button>
+      </div>
+      <div class="card inbox">
+        <h3>受信一覧 <span class="cnt" id="entryCount">3</span><small>Flamingo の管理画面の見本</small></h3>
+        <table class="tbl">
+          <thead><tr><th>受信日時</th><th>求人 ID</th><th>お名前</th><th>メール</th><th>状態</th></tr></thead>
+          <tbody id="entryRows">
+            <tr><td data-l="受信日時">2026-12-01 10:12</td><td class="id" data-l="求人 ID">JOB-0003</td><td data-l="お名前">山田 花子（仮）</td><td data-l="メール">hanako@example.com</td><td data-l="状態"><span class="st todo">未対応</span></td></tr>
+            <tr><td data-l="受信日時">2026-11-30 18:40</td><td class="id" data-l="求人 ID">JOB-0001</td><td data-l="お名前">佐藤 太郎（仮）</td><td data-l="メール">taro@example.com</td><td data-l="状態"><span class="st done">対応済</span></td></tr>
+            <tr><td data-l="受信日時">2026-11-29 09:05</td><td class="id" data-l="求人 ID">JOB-0006</td><td data-l="お名前">鈴木 一郎（仮）</td><td data-l="メール">ichiro@example.com</td><td data-l="状態"><span class="st todo">未対応</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CSV -->
+<section class="sec" id="csv">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">03 CSV インポート・エクスポート</p>
+      <h2>求人の一括登録と書き出しを、管理画面から</h2>
+      <p class="sub">同じ ID は更新、新しい ID は追加。列の不足や数値の誤りは行ごとに知らせます。本番では Really Simple CSV Importer / WP Import Export Lite でカスタムフィールドまで出入りできるかを最初に検証し、足りない部分は PHP で補います。</p>
+    </div>
+    <div class="csv-grid">
+      <div class="card csv">
+        <h3><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5.5 7.5L9 11l3.5-3.5" fill="none" stroke="#14355e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v3h12v-3" fill="none" stroke="#14355e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>インポート（取り込み）</h3>
+        <p class="d">下は取り込む CSV の見本です。2 件が新規、1 件（JOB-0001）が既存の更新になっています。書き換えて試せます。</p>
+        <label class="sr" for="impText">取り込む CSV</label>
+        <textarea class="ta" id="impText" spellcheck="false">id,title,company,category,area,type,salary_min,salary_max,date,summary
+JOB-0013,ルート配送ドライバー（中型・固定ルート）,サンプル物流株式会社,ドライバー,千葉,正社員,26,34,2026-12-02,固定ルート 1 日 12 件。残業は月 10 時間程度。
+JOB-0014,人事労務スタッフ（在宅週 2 日）,サンプル商事株式会社,事務,東京,正社員,27,36,2026-12-02,給与計算と入退社手続き。社員 300 名規模。
+JOB-0001,法人営業（既存顧客の担当）,サンプル商事株式会社,営業,東京,正社員,30,42,2026-12-02,既存顧客 150 社の担当。新規開拓なし、直行直帰可。</textarea>
+        <ul class="colmap" aria-label="列の対応">
+          <li><code>id</code>求人 ID</li><li><code>title</code>タイトル</li><li><code>company</code>企業名</li><li><code>category</code>職種</li><li><code>area</code>勤務地</li><li><code>type</code>雇用形態</li><li><code>salary_min</code>月給下限</li><li><code>salary_max</code>月給上限</li><li><code>date</code>掲載日</li><li><code>summary</code>概要</li>
+        </ul>
+        <div class="btns"><button type="button" class="btn btn-navy" id="impBtn">取り込みを実行</button></div>
+        <div class="prog" id="impProg" hidden><i></i></div>
+        <ul class="log" id="impLog"></ul>
+        <div class="result" id="impRes" hidden><span id="impResText"></span><a class="btn btn-sm btn-ghost" href="#search" style="width:auto">一覧で確認</a></div>
+      </div>
+      <div class="card csv">
+        <h3><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11V2M5.5 5.5L9 2l3.5 3.5" fill="none" stroke="#14355e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12v3h12v-3" fill="none" stroke="#14355e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>エクスポート（書き出し）</h3>
+        <p class="d">いま一覧にある求人、または受信一覧の応募を CSV に書き出します。取り込みと同じ列構成なので、書き出して直して取り込み直す運用ができます。</p>
+        <div class="btns">
+          <button type="button" class="btn btn-navy" id="expJobs">求人 CSV を書き出す</button>
+          <button type="button" class="btn btn-ghost" id="expEntries">応募 CSV を書き出す</button>
+        </div>
+        <div id="expBox" hidden>
+          <p class="exp-label" id="expLabel"></p>
+          <label class="sr" for="expText">書き出した CSV</label>
+          <textarea class="ta" id="expText" readonly spellcheck="false"></textarea>
+          <div class="btns"><a class="btn btn-sm btn-ghost" id="expDl" href="#" hidden>ファイルとして保存（UTF-8 BOM 付き・Excel で開けます）</a></div>
+        </div>
+        <div class="howto"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#14355e" stroke-width="1.6"/><path d="M8 7v4.5M8 4.5v.5" stroke="#14355e" stroke-width="1.8" stroke-linecap="round"/></svg>文字コードは Excel で文字化けしない UTF-8（BOM 付き）を標準にし、Shift_JIS が必要なら切り替えられるようにします。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 作るもの -->
+<section class="sec alt" id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">04 作るもの</p>
+      <h2>WordPress の中の組み立て</h2>
+      <p class="sub">支給いただく HTML / CSS をテーマ化し、求人をカスタム投稿タイプで持ちます。3 つの機能はすべてこの求人データにつながります。</p>
+    </div>
+    <div class="arch">
+      <div class="arch-row" style="align-items:center">
+        <div class="node src">支給 HTML / CSS<small>確定済みデザイン</small></div>
+        <span class="harrow" aria-hidden="true"><svg width="28" height="16" viewBox="0 0 28 16"><path d="M2 8h22M18 2l6 6-6 6" fill="none" stroke="#9aa7b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="node">WordPress テーマ化<small>一覧・詳細・応募・完了の 4 テンプレート</small></div>
+      </div>
+      <span class="link" aria-hidden="true"></span>
+      <div class="node core">求人（カスタム投稿タイプ）<small>カスタムフィールド: 職種・勤務地・雇用形態・月給の下限と上限・掲載日・概要 など仕様書どおり。職種と勤務地はタクソノミーにして検索と一覧の両方で使う</small></div>
+      <span class="link" aria-hidden="true"></span>
+      <div class="arch-row">
+        <div class="node leaf"><b>検索</b><small>FE Advanced Search</small><span>・検索フォームを支給 HTML の見た目に合わせる<br>・各条件をフィールドとタクソノミーに対応<br>・件数表示、該当なし、ページ送り</span></div>
+        <div class="node leaf"><b>エントリー</b><small>Contact Form 7 + Flamingo</small><span>・詳細ページから求人 ID と件名を引き継ぐ<br>・応募者と担当者への自動メール<br>・Flamingo に保存、管理画面で一覧と CSV 出力</span></div>
+        <div class="node leaf"><b>CSV</b><small>Really Simple CSV Importer / WP Import Export Lite</small><span>・列とフィールドの対応表を先に確定<br>・同じ ID は更新、新規は追加<br>・プラグインで足りない所は PHP で補う</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 進め方 -->
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">05 進め方</p>
+      <h2>一覧と検索が動く段階で、まず見ていただきます</h2>
+      <p class="sub">納期 12 月 19 日に向けた区切りの例です。仕様書の規模を確認したうえで日程を確定します。</p>
+    </div>
+    <ol class="steps">
+      <li class="card step"><p class="when">着手 〜 12/8</p><h3>土台と検索</h3><p>テーマ化、求人の投稿タイプとフィールド、FE Advanced Search の検索と一覧。テスト環境で確認いただく。</p></li>
+      <li class="card step"><p class="when">〜 12/12</p><h3>エントリー</h3><p>Contact Form 7 のフォームと求人 ID の引き継ぎ、メール文面、Flamingo の保存。送信テストを一緒に。</p></li>
+      <li class="card step"><p class="when">〜 12/16</p><h3>CSV と調整</h3><p>インポート・エクスポートの検証と補完。実データに近い CSV で往復テスト。指摘の修正。</p></li>
+      <li class="card step"><p class="when">12/19</p><h3>本番反映</h3><p>本番サーバーへ移行、動作確認、更新手順の簡単な手引きをお渡しして納品。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 06 確認したい点 -->
+<section class="sec alt" id="ask">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">06 最初に確認したい点</p>
+      <h2>見積もりと日程を正確にするために</h2>
+    </div>
+    <ul class="qs">
+      <li class="card"><i>1</i><div><b>仕様書の規模感</b><span>求人の想定件数、検索項目の数、エントリーフォームの項目数。件数が多い場合はページ送りと検索の速さの設計が変わります。</span></div></li>
+      <li class="card"><i>2</i><div><b>WordPress とテスト環境</b><span>WordPress は導入済みか。本番とは別にテスト用の環境（サブドメインなど）を用意できるか。</span></div></li>
+      <li class="card"><i>3</i><div><b>CSV の列と運用</b><span>CSV を作る側のツール（Excel か別システムか）、文字コード、更新の頻度。同じ求人を上書きする運用があるか。</span></div></li>
+      <li class="card"><i>4</i><div><b>応募データの扱い</b><span>応募通知を受け取る宛先、Flamingo 以外に転送先（スプレッドシートや ATS）が必要か、保存期間の決まり。</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <b>サンプル求人ナビ（仮）</b>
+    このページは求人サイト構築の動作見本です。社名・求人・人物・数字はすべて仮のものです。
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function pad(n){return (n<10?'0':'')+n;}
+  var COLS=['id','title','company','category','area','type','salary_min','salary_max','date','summary'];
+
+  /* ---------- 検索 ---------- */
+  var list=$('#jobList'), countEl=$('#resCount'), totalEl=$('#resTotal'), chipsEl=$('#chips'), emptyEl=$('#noRes');
+  var f={kw:$('#f-kw'),cat:$('#f-cat'),area:$('#f-area'),min:$('#f-min'),sort:$('#f-sort')};
+  function types(){return $$('input[name="type"]:checked').map(function(c){return c.value;});}
+  function cards(){return $$('.job',list);}
+  function jobData(c){return {id:c.getAttribute('data-id'),title:$('.job-t',c).textContent,company:$('.job-c',c).textContent,cat:c.getAttribute('data-cat'),area:c.getAttribute('data-area'),type:c.getAttribute('data-type'),min:+c.getAttribute('data-min'),max:+c.getAttribute('data-max'),date:c.getAttribute('data-date'),summary:$('.job-s',c).textContent};}
+  function fmtDate(d){var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(d);return m?m[1]+'/'+m[2]+' 掲載':d;}
+
+  function applyFilter(){
+    var kwRaw=f.kw.value.trim(),kw=kwRaw.toLowerCase(),cat=f.cat.value,area=f.area.value,min=+f.min.value||0,ts=types();
+    var all=cards(),shown=0;
+    all.forEach(function(c){
+      var d=jobData(c);
+      var ok=(!kw||(d.title+' '+d.company+' '+d.summary+' '+d.cat+' '+d.area+' '+d.type).toLowerCase().indexOf(kw)>-1)
+        &&(!cat||d.cat===cat)&&(!area||d.area===area)&&(!min||d.min>=min)&&(!ts.length||ts.indexOf(d.type)>-1);
+      c.hidden=!ok; if(ok) shown++;
+    });
+    var mode=f.sort.value;
+    all.slice().sort(function(a,b){var A=jobData(a),B=jobData(b);
+      if(mode==='salary'&&B.max!==A.max) return B.max-A.max;
+      return B.date>A.date?1:(B.date<A.date?-1:(A.id>B.id?1:-1));
+    }).forEach(function(c){list.appendChild(c);});
+    countEl.textContent=shown; totalEl.textContent=all.length; emptyEl.hidden=shown>0;
+    var chips=[]; if(kwRaw) chips.push('「'+kwRaw+'」'); if(cat) chips.push(cat); if(area) chips.push(area); ts.forEach(function(t){chips.push(t);}); if(min) chips.push('月給 '+min+' 万円以上');
+    chipsEl.innerHTML=chips.length?chips.map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join(''):'<span class="chip chip-none">条件なし</span>';
+  }
+  function rebuildOptions(){
+    [['cat','cat'],['area','area']].forEach(function(p){
+      var s=f[p[0]],cur=s.value,vals=[];
+      cards().forEach(function(c){var v=c.getAttribute('data-'+p[1]);if(vals.indexOf(v)<0) vals.push(v);});
+      s.innerHTML='<option value="">すべて</option>'+vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join('');
+      s.value=cur; if(s.value!==cur) s.value='';
+    });
+  }
+  ['input','change'].forEach(function(ev){
+    f.kw.addEventListener(ev,applyFilter);
+  });
+  [f.cat,f.area,f.min,f.sort].forEach(function(el){el.addEventListener('change',applyFilter);});
+  $$('input[name="type"]').forEach(function(c){c.addEventListener('change',applyFilter);});
+  $('#resetBtn').addEventListener('click',function(){f.kw.value='';f.cat.value='';f.area.value='';f.min.value='0';f.sort.value='date';$$('input[name="type"]').forEach(function(c){c.checked=false;});applyFilter();});
+
+  /* ---------- エントリー ---------- */
+  var sel=null, selId=$('#selId');
+  function pickJob(c,quiet){
+    var d=jobData(c); sel=d;
+    selId.value=d.id; selId.setAttribute('value',d.id);
+    $('#selTitle').textContent=d.title;
+    $('#selMeta').textContent=d.company+'　'+d.area+'　'+d.type+'　月給 '+d.min+'〜'+d.max+' 万円';
+    cards().forEach(function(x){x.classList.toggle('is-sel',x===c);});
+    if(quiet) return;
+    $('#sentBox').hidden=true; $('#entryForm').hidden=false;
+    $('#entry').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){try{$('#e-name').focus({preventScroll:true});}catch(e){}},600);
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.job-btn'):null; if(!b) return;
+    e.preventDefault(); pickJob(b.closest('.job'));
+  });
+
+  var form=$('#entryForm');
+  function bad(id,msg){var fd=$('#'+id).closest('.field');fd.classList.add('err');$('.msg',fd).textContent=msg;}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    $$('.field',form).forEach(function(fd){fd.classList.remove('err');});
+    var ok=true,name=$('#e-name').value.trim(),mail=$('#e-mail').value.trim(),tel=$('#e-tel').value.replace(/[‐－ー\s]/g,'-').trim();
+    if(!name){bad('e-name','お名前を入力してください');ok=false;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){bad('e-mail','メールアドレスの形式を確認してください');ok=false;}
+    if(!/^[0-9\-]{10,13}$/.test(tel)||tel.replace(/-/g,'').length<10){bad('e-tel','電話番号は半角数字 10〜11 桁で入力してください');ok=false;}
+    if(!$('#e-agree').checked){bad('e-agree','同意にチェックしてください');ok=false;}
+    if(!sel){$('#selBox').scrollIntoView({behavior:'smooth',block:'center'});$('#selMeta').textContent='先に一覧から求人を選んでください。';$('#selBox').style.borderLeftColor='#c6362d';return;}
+    if(!ok){var first=$('.field.err',form);first.scrollIntoView({behavior:'smooth',block:'center'});var inp=$('.in',first);if(inp) inp.focus({preventScroll:true});return;}
+    var n=new Date(),ts=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())+' '+pad(n.getHours())+':'+pad(n.getMinutes());
+    addEntryRow({ts:ts,id:sel.id,name:name,mail:mail,status:'未対応'},true);
+    form.hidden=true; var sb=$('#sentBox'); sb.hidden=false; sb.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('#againBtn').addEventListener('click',function(){form.reset();form.hidden=false;$('#sentBox').hidden=true;if(sel) selId.value=sel.id;$('#e-name').focus({preventScroll:true});form.scrollIntoView({behavior:'smooth',block:'start'});});
+  function addEntryRow(r,isNew){
+    var tr=document.createElement('tr'); if(isNew) tr.className='new';
+    tr.innerHTML='<td data-l="受信日時">'+esc(r.ts)+'</td><td class="id" data-l="求人 ID">'+esc(r.id)+'</td><td data-l="お名前">'+esc(r.name)+'</td><td data-l="メール">'+esc(r.mail)+'</td><td data-l="状態"><span class="st '+(r.status==='対応済'?'done':'todo')+'">'+esc(r.status)+'</span></td>';
+    var tb=$('#entryRows'); tb.insertBefore(tr,tb.firstChild);
+    $('#entryCount').textContent=tb.children.length;
+  }
+
+  /* ---------- CSV ---------- */
+  function parseCSV(text){
+    var rows=[],row=[],cell='',q=false,i,ch;
+    text=text.replace(/^\uFEFF/,'');
+    for(i=0;i<text.length;i++){ch=text[i];
+      if(q){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=ch; }
+      else if(ch==='"') q=true;
+      else if(ch===','){row.push(cell);cell='';}
+      else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&text[i+1]==='\n') i++; row.push(cell);rows.push(row);row=[];cell=''; }
+      else cell+=ch;
+    }
+    if(cell!==''||row.length){row.push(cell);rows.push(row);}
+    return rows.filter(function(r){return r.join('').trim()!=='';});
+  }
+  function csvCell(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  function buildCard(d){
+    var a=document.createElement('article'); a.className='job card';
+    a.setAttribute('data-id',d.id);a.setAttribute('data-cat',d.category);a.setAttribute('data-area',d.area);a.setAttribute('data-type',d.type);
+    a.setAttribute('data-min',d.salary_min);a.setAttribute('data-max',d.salary_max);a.setAttribute('data-date',d.date);
+    a.innerHTML='<div class="job-head"><span class="job-id">'+esc(d.id)+'</span><time class="job-d" datetime="'+esc(d.date)+'">'+esc(fmtDate(d.date))+'</time></div>'
+      +'<h3 class="job-t">'+esc(d.title)+'</h3><p class="job-c">'+esc(d.company)+'</p>'
+      +'<ul class="tags"><li>'+esc(d.category)+'</li><li>'+esc(d.area)+'</li><li>'+esc(d.type)+'</li></ul>'
+      +'<p class="job-pay"><strong>月給 '+esc(d.salary_min)+'〜'+esc(d.salary_max)+' 万円</strong></p>'
+      +'<p class="job-s">'+esc(d.summary)+'</p><a class="btn btn-acc job-btn" href="#entry">この求人にエントリー</a>';
+    return a;
+  }
+  function setBadge(card,text,cls){var b=$('.badge',card);if(!b){b=document.createElement('span');b.className='badge';card.appendChild(b);}b.textContent=text;b.className='badge'+(cls?' '+cls:'');}
+
+  var impBtn=$('#impBtn'),impLog=$('#impLog'),impProg=$('#impProg'),impRes=$('#impRes');
+  function logLine(cls,html){var li=document.createElement('li');if(cls) li.className=cls;li.innerHTML=html;impLog.appendChild(li);}
+  impBtn.addEventListener('click',function(){
+    impLog.innerHTML=''; impRes.hidden=true; impProg.hidden=false; $('i',impProg).style.width='0';
+    impBtn.disabled=true;
+    var rows=parseCSV($('#impText').value), steps=[], added=0, updated=0, errors=0;
+    var finish=function(ngText){
+      impBtn.disabled=false;
+      if(ngText){impRes.className='result ng';$('#impResText').textContent=ngText;impRes.hidden=false;return;}
+      impRes.className='result';$('#impResText').textContent=added+' 件追加・'+updated+' 件更新・'+errors+' 件エラー';impRes.hidden=false;
+    };
+    if(rows.length<2){logLine('ng','先頭行に見出し、2 行目以降にデータが必要です');$('i',impProg).style.width='100%';finish('取り込めませんでした');return;}
+    var head=rows[0].map(function(h){return h.trim().toLowerCase();});
+    var missing=COLS.filter(function(c){return head.indexOf(c)<0;});
+    steps.push(function(){logLine('i','CSV を読み込みました（見出し 1 行 + データ '+(rows.length-1)+' 行）');});
+    if(missing.length){
+      steps.push(function(){logLine('ng','必要な列が見つかりません: <code>'+esc(missing.join(', '))+'</code>　見出し行を確認してください');});
+      steps.push(function(){finish('列が不足しているため取り込みを中止しました');});
+    }else{
+      steps.push(function(){logLine('','列の対応を確認: '+COLS.length+' 列すべて一致（<code>id</code> → 求人 ID、<code>title</code> → タイトル …）');});
+      rows.slice(1).forEach(function(r,idx){
+        steps.push(function(){
+          var d={}; COLS.forEach(function(c){d[c]=(r[head.indexOf(c)]||'').trim();});
+          var line=idx+2, problems=[];
+          if(!/^JOB-\d{4}$/.test(d.id)) problems.push('id は JOB-0000 の形式');
+          if(!d.title) problems.push('title が空');
+          if(!/^\d+$/.test(d.salary_min)||!/^\d+$/.test(d.salary_max)) problems.push('salary_min / salary_max は数字');
+          else if(+d.salary_min>+d.salary_max) problems.push('salary_min が salary_max より大きい');
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) problems.push('date は YYYY-MM-DD');
+          if(problems.length){errors++;logLine('ng',line+' 行目 <code>'+esc(d.id||'(id なし)')+'</code> をスキップ: '+esc(problems.join('、')));return;}
+          var exist=cards().filter(function(c){return c.getAttribute('data-id')===d.id;})[0];
+          if(exist){var fresh=buildCard(d);list.replaceChild(fresh,exist);setBadge(fresh,'更新','upd');updated++;logLine('u',line+' 行目 <code>'+esc(d.id)+'</code> を更新（'+esc(d.title)+'）');if(sel&&sel.id===d.id) pickJob(fresh,true);}
+          else{var nc=buildCard(d);list.appendChild(nc);setBadge(nc,'新規');added++;logLine('',line+' 行目 <code>'+esc(d.id)+'</code> を追加（'+esc(d.title)+'）');}
+        });
+      });
+      steps.push(function(){rebuildOptions();applyFilter();logLine('i','検索の選択肢（職種・勤務地）を更新し、一覧を再表示しました');finish();});
+    }
+    var i=0,total=steps.length;
+    (function run(){ if(i>=total) return; steps[i](); i++; $('i',impProg).style.width=Math.round(i/total*100)+'%'; setTimeout(run,i===total?0:380); })();
+  });
+
+  var dl=$('#expDl');
+  function showExport(csv,name,label,n){
+    $('#expText').value=csv; $('#expLabel').textContent=label+'（'+n+' 件・'+(csv.split('\n').length)+' 行）を書き出しました';
+    if(window.Blob&&window.URL&&URL.createObjectURL){
+      try{ if(dl.href&&dl.href.indexOf('blob:')===0) URL.revokeObjectURL(dl.href); var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}); dl.href=URL.createObjectURL(blob); dl.download=name; dl.hidden=false; }catch(e){dl.hidden=true;}
+    }
+    $('#expBox').hidden=false;
+  }
+  var today=(function(){var n=new Date();return n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate());})();
+  $('#expJobs').addEventListener('click',function(){
+    var cs=cards(),rows=[COLS.join(',')];
+    cs.forEach(function(c){var d=jobData(c);rows.push([d.id,d.title,d.company,d.cat,d.area,d.type,d.min,d.max,d.date,d.summary].map(csvCell).join(','));});
+    showExport(rows.join('\n'),'jobs_'+today+'.csv','求人 CSV',cs.length);
+  });
+  $('#expEntries').addEventListener('click',function(){
+    var trs=$$('#entryRows tr'),rows=['received_at,job_id,name,email,status'];
+    trs.forEach(function(tr){rows.push($$('td',tr).map(function(td){return csvCell(td.textContent.trim());}).join(','));});
+    showExport(rows.join('\n'),'entries_'+today+'.csv','応募 CSV',trs.length);
+  });
+
+  /* ---------- 初期化 ---------- */
+  rebuildOptions(); applyFilter();
+  var firstVisible=cards().filter(function(c){return !c.hidden;})[0];
+  if(firstVisible) pickJob(firstVisible,true);
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-0a19b7c430?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

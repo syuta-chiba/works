@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプルピラティス｜朝7時から通える少人数ピラティススタジオ（試作）</title>
+<style>
+:root{
+  --base:#1f5f5b;
+  --base-dark:#154542;
+  --base-light:#e4efed;
+  --accent:#e8894a;
+  --accent-dark:#c86f33;
+  --ink:#1d2423;
+  --muted:#5d6a68;
+  --bg:#f7f5f0;
+  --white:#ffffff;
+  --line:#d9e2e0;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","Meiryo",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;
+  -webkit-text-size-adjust:100%;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+svg{display:block;max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent-dark);margin-bottom:10px}
+h2{font-size:28px;line-height:1.35;font-weight:800;letter-spacing:.01em;margin-bottom:14px}
+.lead{color:var(--muted);font-size:15px;max-width:620px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;
+  border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;
+  width:100%;
+}
+.btn:active{transform:scale(.98)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(232,137,74,.3)}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-ghost{background:transparent;color:var(--base);border-color:var(--base)}
+.btn-ghost:hover{background:var(--base-light)}
+
+/* 試作の帯 */
+.notice{
+  background:#2b2f2e;color:#e9ecec;font-size:12px;line-height:1.6;
+  padding:7px 14px;text-align:center;letter-spacing:.02em;
+}
+
+/* ヘッダー */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--base)}
+.logo svg{width:30px;height:30px}
+.nav-links{display:none;gap:28px;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--base)}
+.nav .btn{width:auto;min-height:42px;padding:0 18px;font-size:14px;box-shadow:none}
+
+/* ファーストビュー */
+.hero{position:relative;overflow:hidden;padding:48px 0 56px;background:var(--base);color:#fff}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:36px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{font-size:34px;line-height:1.3;font-weight:800;margin:18px 0 16px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#ffd9bf}
+.hero p{font-size:15px;color:rgba(255,255,255,.88);max-width:520px}
+.hero-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 28px}
+.hero-nums div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 8px;text-align:center}
+.hero-nums b{display:block;font-size:24px;line-height:1.1;font-weight:800}
+.hero-nums b small{font-size:13px;margin-left:2px}
+.hero-nums span{font-size:11px;color:rgba(255,255,255,.8)}
+.hero-cta{display:grid;gap:12px}
+.hero-cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.hero-cta .btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-note{font-size:12px;color:rgba(255,255,255,.75);margin-top:10px}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:420px;height:auto}
+
+/* 強み */
+.cards{display:grid;gap:16px;margin-top:32px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--base-light);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.4}
+.card p{font-size:14px;color:var(--muted)}
+.card .num{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.08em;margin-bottom:6px}
+
+/* レッスン */
+.lessons{background:var(--white)}
+.lesson-list{display:grid;gap:14px;margin-top:32px}
+.lesson{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--bg)}
+.lesson .time{background:var(--base);color:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.2;padding:10px 4px}
+.lesson .time b{font-size:17px}
+.lesson .time span{font-size:10px;font-weight:600;opacity:.85;margin-top:3px}
+.lesson h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.lesson p{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12px;font-weight:700;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--base)}
+
+/* 声 */
+.voices{display:grid;gap:16px;margin-top:32px}
+.voice{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;position:relative}
+.voice .q{position:absolute;top:14px;right:18px;font-size:48px;line-height:1;color:var(--base-light);font-weight:800;font-family:Georgia,serif}
+.voice p{font-size:14px;margin-bottom:16px}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px;flex-shrink:0}
+.who small{display:block;font-size:12px;color:var(--muted)}
+.who b{font-size:14px}
+.stars{display:flex;gap:2px;margin-bottom:12px}
+.stars svg{width:16px;height:16px}
+
+/* 料金 */
+.price{background:var(--base-dark);color:#fff}
+.price h2,.price .lead{color:#fff}
+.price .lead{color:rgba(255,255,255,.8)}
+.price .eyebrow{color:#ffcfae}
+.plans{display:grid;gap:16px;margin-top:32px}
+.plan{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:28px 24px;position:relative}
+.plan.rec{outline:3px solid var(--accent);outline-offset:0}
+.plan .badge{position:absolute;top:-14px;left:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:18px;font-weight:800}
+.plan .yen{font-size:36px;font-weight:800;line-height:1.1;margin:10px 0 4px;color:var(--base)}
+.plan .yen small{font-size:14px;font-weight:700;color:var(--muted)}
+.plan .per{font-size:13px;color:var(--muted);margin-bottom:16px}
+.plan ul{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+.plan li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.plan li svg{width:18px;height:18px;flex-shrink:0;margin-top:4px}
+.plan .btn{margin-top:20px}
+.trial{margin-top:24px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:var(--radius);padding:20px 22px;font-size:14px}
+.trial b{color:#ffd9bf;font-size:18px}
+
+/* 流れ */
+.steps{display:grid;gap:0;margin-top:32px;position:relative}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:28px;position:relative}
+.step:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--base);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.step h3{font-size:17px;font-weight:800;margin-top:8px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+
+/* FAQ */
+.faq{background:var(--white)}
+.faq-list{margin-top:28px;display:grid;gap:10px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 48px 18px 20px;font-weight:700;font-size:15px;position:relative;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:2px solid var(--base);border-bottom:2px solid var(--base);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 20px 18px;font-size:14px;color:var(--muted)}
+
+/* フォーム */
+.contact .wrap{display:grid;gap:32px}
+.form{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field label i{font-style:normal;font-size:11px;color:#fff;background:var(--accent);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.field input,.field select,.field textarea{
+  width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;
+  background:var(--bg);color:var(--ink);font-family:inherit;
+}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--base);background:#fff;box-shadow:0 0 0 3px var(--base-light)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:14px;font-weight:600;background:var(--bg);cursor:pointer;margin:0}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--base)}
+.chips label:has(input:checked){border-color:var(--base);background:var(--base-light)}
+.form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.result{display:none;margin-top:16px;background:var(--base-light);border:1px solid var(--base);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--base-dark)}
+.result.show{display:block}
+.result b{display:block;font-size:15px;margin-bottom:4px}
+.info{display:grid;gap:18px}
+.info-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.info-item .ic{width:44px;height:44px;border-radius:12px;background:var(--base-light);display:flex;align-items:center;justify-content:center}
+.info-item .ic svg{width:24px;height:24px}
+.info-item b{display:block;font-size:14px}
+.info-item span{font-size:14px;color:var(--muted)}
+.map{margin-top:6px;border-radius:var(--radius);border:1px solid var(--line);background:var(--white);overflow:hidden}
+.map svg{width:100%;height:auto}
+
+footer{background:var(--base-dark);color:rgba(255,255,255,.8);padding:36px 0;font-size:13px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer .fl{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+footer .copy{margin-top:16px;font-size:12px;color:rgba(255,255,255,.55)}
+
+/* 固定CTA（スマホ） */
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,245,240,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.fixed-cta .btn{min-height:52px}
+body{padding-bottom:84px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* PC */
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .fixed-cta{display:none}
+  section{padding:96px 0}
+  h2{font-size:40px}
+  .lead{font-size:17px}
+  .btn{width:auto}
+  .nav{height:76px}
+  .nav-links{display:flex}
+  .hero{padding:88px 0 96px}
+  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:48px}
+  .hero h1{font-size:56px;margin:22px 0 20px}
+  .hero p{font-size:17px}
+  .hero-nums{max-width:460px;gap:14px}
+  .hero-nums b{font-size:30px}
+  .hero-nums span{font-size:12px}
+  .hero-cta{grid-template-columns:auto auto;justify-content:start}
+  .hero-art svg{max-width:520px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card{padding:34px 30px}
+  .lesson-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .lesson{grid-template-columns:1fr;padding:26px}
+  .lesson .time{flex-direction:row;gap:8px;justify-content:flex-start;width:fit-content;padding:8px 14px;margin-bottom:14px}
+  .lesson .time span{margin:0}
+  .voices{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+  .plan .btn{width:100%}
+  .trial{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .step{grid-template-columns:1fr;padding-bottom:0}
+  .step:not(:last-child)::before{left:44px;right:-24px;top:21px;bottom:auto;width:auto;height:2px}
+  .contact .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start;gap:48px}
+  .form{padding:40px}
+  .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .form .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">これは制作の試作です。社名・数字・文章・人物はすべて仮のもので、いただく素材に差し替えます。</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="サンプルピラティス">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f5f5b"/><path d="M9 20c3-7 11-7 14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="11" r="2.6" fill="#e8894a"/></svg>
+      サンプルピラティス
+    </a>
+    <nav class="nav-links" aria-label="ページ内">
+      <a href="#feature">特徴</a><a href="#lesson">レッスン</a><a href="#voice">お客様の声</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-accent" href="#contact">体験を予約</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ファーストビュー -->
+<section class="hero">
+  <svg class="hero-bg" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="1240" cy="120" r="320" fill="#ffffff" opacity=".05"/>
+    <circle cx="160" cy="640" r="260" fill="#ffffff" opacity=".05"/>
+    <circle cx="1120" cy="560" r="120" fill="#e8894a" opacity=".12"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="hero-tag"><i></i>千葉駅 東口 徒歩 3 分・朝 7 時オープン</span>
+      <h1>仕事の前に、<br>体を<em>整える 50 分。</em></h1>
+      <p>最大 6 名の少人数ピラティス。マシンとマットを組み合わせ、姿勢・肩こり・腰の重さに 1 回ごとに手をかけます。運動が久しぶりの方が 7 割です。</p>
+      <div class="hero-nums">
+        <div><b>6<small>名</small></b><span>1 クラス最大</span></div>
+        <div><b>7<small>:00</small></b><span>平日の最初の枚</span></div>
+        <div><b>50<small>分</small></b><span>1 レッスン</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#contact">初回体験 1,000 円で予約する</a>
+        <a class="btn btn-ghost" href="#lesson">レッスン内容を見る</a>
+      </div>
+      <p class="hero-note">体験は手ぶらで OK。ウェア・タオル・お水を無料でご用意します。</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 440">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/></linearGradient>
+        </defs>
+        <rect x="20" y="20" width="480" height="400" rx="36" fill="url(#g1)" stroke="#ffffff" stroke-opacity=".25"/>
+        <!-- 窓の光 -->
+        <rect x="320" y="56" width="140" height="150" rx="14" fill="#ffffff" opacity=".12"/>
+        <rect x="336" y="72" width="52" height="118" rx="6" fill="#ffd9bf" opacity=".35"/>
+        <rect x="396" y="72" width="48" height="118" rx="6" fill="#ffd9bf" opacity=".25"/>
+        <!-- 床のライン -->
+        <line x1="40" y1="350" x2="480" y2="350" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+        <!-- マット -->
+        <rect x="90" y="332" width="340" height="18" rx="9" fill="#e8894a"/>
+        <!-- 人（ブリッジのポーズ） -->
+        <circle cx="118" cy="262" r="24" fill="#fff"/>
+        <path d="M140 300 C 190 230, 300 230, 350 300" stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M150 300 L 150 332" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+        <path d="M345 300 L 345 332" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+        <path d="M240 236 L 240 196" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".9"/>
+        <!-- 呼吸を示す円 -->
+        <circle cx="430" cy="270" r="30" fill="none" stroke="#ffd9bf" stroke-width="3" opacity=".9"/>
+        <circle cx="430" cy="270" r="48" fill="none" stroke="#ffd9bf" stroke-width="2" opacity=".5"/>
+        <circle cx="430" cy="270" r="66" fill="none" stroke="#ffd9bf" stroke-width="1.5" opacity=".25"/>
+        <!-- 時計 -->
+        <circle cx="90" cy="100" r="40" fill="#ffffff" opacity=".14"/>
+        <circle cx="90" cy="100" r="40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        <line x1="90" y1="100" x2="90" y2="72" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="90" y1="100" x2="112" y2="112" stroke="#e8894a" stroke-width="3" stroke-linecap="round"/>
+        <text x="150" y="108" fill="#fff" font-size="22" font-weight="700" font-family="sans-serif" opacity=".9">7:00 AM</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 強み -->
+<section id="feature">
+  <div class="wrap">
+    <span class="eyebrow">FEATURE</span>
+    <h2>続けられる理由は、<br>3 つあります。</h2>
+    <p class="lead">「通いやすい時間」「見てもらえる人数」「無理のない内容」。この 3 つがそろって、はじめて習慣になります。</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="#1f5f5b" stroke-width="2.2"/><path d="M14 8v6l4 3" stroke="#e8894a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="num">01</div>
+        <h3>朝 7 時から夜 21 時まで、1 日 12 枚</h3>
+        <p>出勤前、昼休み、仕事帰り。どの時間帯にも 50 分の枚があります。予約は前日 21 時まで、キャンセルは 3 時間前まで無料です。</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="#1f5f5b"/><circle cx="19" cy="11" r="3.2" fill="#e8894a"/><path d="M3 23c1-5 4-7 7-7s6 2 7 7" fill="none" stroke="#1f5f5b" stroke-width="2.2" stroke-linecap="round"/><path d="M17 22c.6-3 2.5-5 5-5s3.5 2 3.5 5" fill="none" stroke="#e8894a" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <div class="num">02</div>
+        <h3>最大 6 名。全員の動きが見える広さ</h3>
+        <p>マシン 6 台、マット 6 枚。インストラクター 1 名が 6 名を見るので、フォームの直しが毎回入ります。個別の声かけは 1 人あたり平均 8 回です。</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 20c4-10 16-10 20 0" fill="none" stroke="#1f5f5b" stroke-width="2.2" stroke-linecap="round"/><path d="M8 20c2-5 10-5 12 0" fill="none" stroke="#e8894a" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="8" r="2.4" fill="#1f5f5b"/></svg></div>
+        <div class="num">03</div>
+        <h3>運動歴ゼロが前提のプログラム</h3>
+        <p>初回に 15 分の姿勢チェックを行い、3 段階のうちどの強度から始めるかを一緒に決めます。会員の 7 割が「運動は 5 年以上ぶり」からのスタートです。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- レッスン -->
+<section id="lesson" class="lessons">
+  <div class="wrap">
+    <span class="eyebrow">LESSON</span>
+    <h2>目的で選べる 3 つのクラス</h2>
+    <p class="lead">どのクラスも 50 分、最大 6 名。体験ではお悩みに合わせてクラスをご案内します。</p>
+    <div class="lesson-list">
+      <article class="lesson">
+        <div class="time"><b>7:00</b><span>平日の朝</span></div>
+        <div>
+          <h3>モーニング・リセット</h3>
+          <p>デスクワーク前に背骨と股関節をほどく、朝専用のクラス。終わってから出勤しても 9 時に間に合う設計です。</p>
+          <div class="tags"><span>初心者向け</span><span>マット中心</span><span>姿勢</span></div>
+        </div>
+      </article>
+      <article class="lesson">
+        <div class="time"><b>12:15</b><span>昼休み</span></div>
+        <div>
+          <h3>マシン・ベーシック</h3>
+          <p>リフォーマー（マシン）を使い、体幹とお尻を正しく使う感覚を身につけます。腰の重さが気になる方に最も選ばれています。</p>
+          <div class="tags"><span>初〜中級</span><span>マシン</span><span>腰・体幹</span></div>
+        </div>
+      </article>
+      <article class="lesson">
+        <div class="time"><b>19:30</b><span>仕事帰り</span></div>
+        <div>
+          <h3>イブニング・ストレングス</h3>
+          <p>1 日の終わりに、肩まわりをゆるめてから全身を引き締めるクラス。週 1 回でも 3 ヶ月で姿勢の変化を写真で確認します。</p>
+          <div class="tags"><span>中級</span><span>マシン＋マット</span><span>肩こり</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- お客様の声 -->
+<section id="voice">
+  <div class="wrap">
+    <span class="eyebrow">VOICE</span>
+    <h2>通っている方の声</h2>
+    <p class="lead">体験から 3 ヶ月以上続けている会員の方に聞きました。</p>
+    <div class="voices">
+      <article class="voice">
+        <span class="q" aria-hidden="true">“</span>
+        <div class="stars" aria-label="5点中5点">
+          <svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg>
+        </div>
+        <p>朝 7 時の枚に週 2 回。出社したときの肩の軽さが違って、午前中の集中が続くようになりました。予約がアプリで 10 秒で終わるのも助かります。</p>
+        <div class="who"><div class="av" style="background:#1f5f5b">A</div><div><b>A.K. さん（30 代・会社員）</b><small>モーニング・リセット / 4 ヶ月</small></div></div>
+      </article>
+      <article class="voice">
+        <span class="q" aria-hidden="true">“</span>
+        <div class="stars" aria-label="5点中5点">
+          <svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg>
+        </div>
+        <p>運動は高校以来でしたが、6 人までなので置いていかれません。3 ヶ月目の姿勢写真で、前に出ていた頭の位置が戻っていて驚きました。</p>
+        <div class="who"><div class="av" style="background:#e8894a">M</div><div><b>M.S. さん（40 代・自営業）</b><small>マシン・ベーシック / 6 ヶ月</small></div></div>
+      </article>
+      <article class="voice">
+        <span class="q" aria-hidden="true">“</span>
+        <div class="stars" aria-label="5点中5点">
+          <svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3l4.6-.5z" fill="#e8894a"/></svg>
+        </div>
+        <p>仕事帰りの 19:30 に通っています。マシンは最初こわかったけれど、毎回フォームを直してもらえるので安心。腰の重さで朝起きるのがつらい日が減りました。</p>
+        <div class="who"><div class="av" style="background:#154542">Y</div><div><b>Y.T. さん（50 代・会社員）</b><small>イブニング・ストレングス / 3 ヶ月</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section id="price" class="price">
+  <div class="wrap">
+    <span class="eyebrow">PRICE</span>
+    <h2>料金はシンプルに 3 つ</h2>
+    <p class="lead">入会金 11,000 円は、体験当日のご入会で 0 円になります。表示はすべて税込です。</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>月 4 回</h3>
+        <div class="yen">12,100<small> 円</small></div>
+        <div class="per">月額 / 1 回あたり 3,025 円</div>
+        <ul>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>週 1 回のペースで通いたい方に</li>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>全クラス・全時間帯から予約</li>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>未消化分は翌月まで持ち越し</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで体験する</a>
+      </article>
+      <article class="plan rec">
+        <span class="badge">いちばん選ばれています</span>
+        <h3>月 8 回</h3>
+        <div class="yen">19,800<small> 円</small></div>
+        <div class="per">月額 / 1 回あたり 2,475 円</div>
+        <ul>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>週 2 回で、3 ヶ月後の変化を実感しやすい</li>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>月 1 回の姿勢チェック（15 分）付き</li>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>未消化分は翌月まで持ち越し</li>
+        </ul>
+        <a class="btn btn-accent" href="#contact">このプランで体験する</a>
+      </article>
+      <article class="plan">
+        <h3>通い放題</h3>
+        <div class="yen">27,500<small> 円</small></div>
+        <div class="per">月額 / 1 日 1 回まで</div>
+        <ul>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>月 12 回以上通う方はこちらがお得</li>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>月 1 回の姿勢チェック付き</li>
+          <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e4efed"/><path d="M5 9l3 3 5-6" stroke="#1f5f5b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ウェアのレンタル無料</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで体験する</a>
+      </article>
+    </div>
+    <div class="trial">
+      <div><b>初回体験 1,000 円</b>（通常 1 回 3,300 円）。体験当日のご入会で入会金 11,000 円が 0 円になります。</div>
+      <div>体験後の勧誘は行いません。お持ち帰りいただく資料は 1 枚だけです。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 流れ -->
+<section id="flow">
+  <div class="wrap">
+    <span class="eyebrow">FLOW</span>
+    <h2>体験当日までの流れ</h2>
+    <p class="lead">予約から体験まで、最短で翌日。すべて 4 ステップです。</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>フォームから予約</h3><p>ご希望の日時を 2 つ入れて送信。1 営業日以内に確定のメールをお送りします。</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>当日、10 分前にご来店</h3><p>手ぶらで OK。ウェア・タオル・お水をご用意しています。更衣室は個室 4 室です。</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>15 分の姿勢チェック</h3><p>立ち姿を 2 方向から撮影し、肩・骨盤・膝の位置を一緒に確認。開始の強度を決めます。</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>50 分のレッスン</h3><p>その日のクラスにそのまま参加。終了後に体の変化を 5 分ふりかえり、終わりです。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>体が硬くてもできますか？</summary>
+        <p>できます。ピラティスは柔軟性よりも「正しい位置で動かすこと」が目的で、硬い方ほど変化を感じやすい種目です。会員の 7 割が運動歴 5 年以上なしからのスタートです。</p>
+      </details>
+      <details>
+        <summary>予約やキャンセルの締め切りはいつですか？</summary>
+        <p>予約は前日 21 時まで、キャンセルは開始 3 時間前まで無料です。それ以降は 1 回分の消化となります。予約の変更はスマホの会員ページから 24 時間できます。</p>
+      </details>
+      <details>
+        <summary>持ち物は何が必要ですか？</summary>
+        <p>体験当日は手ぶらで大丈夫です。ウェア・タオル・お水を無料でご用意します。ご入会後はウェアのレンタルが 1 回 330 円（通い放題は無料）です。</p>
+      </details>
+      <details>
+        <summary>男性も通えますか？</summary>
+        <p>通えます。現在の会員の男女比はおよそ 3:7 で、朝 7 時台は男性の割合が高めです。更衣室は個室 4 室のため、性別を問わずご利用いただけます。</p>
+      </details>
+      <details>
+        <summary>腰や膝に痛みがあります。参加できますか？</summary>
+        <p>通院中の場合は主治医の許可をお願いしています。体験前の姿勢チェックで痛みの場所をお聞きし、負担のかからない種目に置き換えて進めます。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 問い合わせ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">TRIAL</span>
+      <h2>初回体験のご予約</h2>
+      <p class="lead" style="margin-bottom:24px">ご希望日時を入れて送信してください。1 営業日以内にメールでご連絡します。</p>
+      <form class="form" id="trialForm" novalidate>
+        <div class="field">
+          <label for="name">お名前<i>必須</i></label>
+          <input id="name" name="name" type="text" placeholder="例）山田 花子" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス<i>必須</i></label>
+          <input id="email" name="email" type="email" placeholder="例）sample@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="date">第 1 希望の日時<i>必須</i></label>
+          <input id="date" name="date" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label>気になるクラス（複数可）</label>
+          <div class="chips">
+            <label><input type="checkbox" name="class" value="モーニング">朝 7:00</label>
+            <label><input type="checkbox" name="class" value="マシン">昼 12:15</label>
+            <label><input type="checkbox" name="class" value="イブニング">夜 19:30</label>
+            <label><input type="checkbox" name="class" value="相談">相談したい</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="msg">体のお悩み・ご質問</label>
+          <textarea id="msg" name="msg" placeholder="例）在宅勤務で肩こりがつらい。運動は 10 年ぶりです。"></textarea>
+        </div>
+        <button class="btn btn-accent" type="submit">この内容で予約を申し込む</button>
+        <p class="form-note">送信後に自動返信メールが届きます。勧誘のお電話はいたしません。</p>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="info">
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="#1f5f5b" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="#e8894a"/></svg></div>
+        <div><b>サンプルピラティス 千葉駅前店</b><span>千葉市中央区サンプル町 1-2-3 サンプルビル 4F<br>JR 千葉駅 東口から徒歩 3 分</span></div>
+      </div>
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#1f5f5b" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="#e8894a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+        <div><b>営業時間</b><span>平日 7:00〜21:30 / 土日 8:00〜18:00<br>定休日：水曜</span></div>
+      </div>
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#1f5f5b" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#e8894a" stroke-width="2"/></svg></div>
+        <div><b>お問い合わせ</b><span>info@sample-pilates.example（仮）<br>返信は 1 営業日以内</span></div>
+      </div>
+      <div class="map" aria-label="地図（見本）">
+        <svg viewBox="0 0 400 240" role="img">
+          <rect width="400" height="240" fill="#eef2f0"/>
+          <path d="M0 120 H400" stroke="#d2dbd8" stroke-width="18"/>
+          <path d="M150 0 V240" stroke="#d2dbd8" stroke-width="14"/>
+          <path d="M0 60 H400 M0 190 H400 M280 0 V240 M60 0 V240" stroke="#dbe3e0" stroke-width="6"/>
+          <rect x="100" y="100" width="100" height="40" rx="6" fill="#c9d6d2"/>
+          <text x="150" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6a68" font-family="sans-serif">千葉駅（仮）</text>
+          <path d="M250 150 V210" stroke="#e8894a" stroke-width="3" stroke-dasharray="5 5"/>
+          <path d="M200 130 H250" stroke="#e8894a" stroke-width="3" stroke-dasharray="5 5"/>
+          <path d="M250 130 V150" stroke="#e8894a" stroke-width="3" stroke-dasharray="5 5"/>
+          <circle cx="250" cy="200" r="16" fill="#1f5f5b"/>
+          <circle cx="250" cy="200" r="6" fill="#fff"/>
+          <text x="275" y="205" font-size="12" font-weight="700" fill="#1f5f5b" font-family="sans-serif">当スタジオ</text>
+          <text x="208" y="178" font-size="11" fill="#c86f33" font-weight="700" font-family="sans-serif">徒歩 3 分</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M9 20c3-7 11-7 14 0" stroke="#1f5f5b" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="11" r="2.6" fill="#e8894a"/></svg>
+      サンプルピラティス
+    </div>
+    <div>千葉市中央区サンプル町 1-2-3 サンプルビル 4F（仮の住所）</div>
+    <ul class="fl">
+      <li><a href="#feature">特徴</a></li><li><a href="#lesson">レッスン</a></li><li><a href="#price">料金</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#contact">体験予約</a></li>
+    </ul>
+    <div class="copy">© サンプルピラティス（試作ページ）</div>
+  </div>
+</footer>
+
+<div class="fixed-cta">
+  <a class="btn btn-accent" href="#contact">初回体験 1,000 円で予約する</a>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('trialForm');
+  var result=document.getElementById('result');
+  if(!form||!result)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim();
+    var email=form.email.value.trim();
+    var date=form.date.value;
+    var missing=[];
+    if(!name)missing.push('お名前');
+    if(!email||email.indexOf('@')<0)missing.push('メールアドレス');
+    if(!date)missing.push('第 1 希望の日時');
+    result.className='result show';
+    if(missing.length){
+      result.style.borderColor='#c86f33';
+      result.style.background='#fdf1e8';
+      result.style.color='#7a3f14';
+      result.innerHTML='<b>入力をご確認ください</b>'+missing.join('・')+' が未入力です。';
+      return;
+    }
+    var classes=[].slice.call(form.querySelectorAll('input[name="class"]:checked')).map(function(c){return c.value;});
+    var d=new Date(date);
+    var when=isNaN(d.getTime())?date:(d.getMonth()+1)+'月'+d.getDate()+'日 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    result.style.borderColor='';result.style.background='';result.style.color='';
+    result.innerHTML='<b>送信の動作見本です（実際には送信されていません）</b>'
+      +name+' 様、'+when+' の体験申し込みを受け付けました。'
+      +(classes.length?'ご希望クラス：'+classes.join('・')+'。':'')
+      +' 本番では '+email+' に自動返信メールが届き、スタジオ側にも通知が入る動きになります。';
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-fe248f3203?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

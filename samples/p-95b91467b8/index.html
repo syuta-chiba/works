@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LINE デジタルスタンプカード 動く試作 — サンプルビル</title>
+<style>
+:root{
+  --navy:#14213d;
+  --navy-2:#2b3a5c;
+  --green:#06c755;
+  --green-dark:#059a43;
+  --green-pale:#e6f8ec;
+  --bg:#f5f7f6;
+  --line:#dfe4e2;
+  --text:#1c2430;
+  --muted:#5c6773;
+  --white:#fff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,-apple-system,sans-serif;
+  color:var(--text);background:var(--bg);line-height:1.7;overflow-x:hidden;
+  font-feature-settings:"palt";overflow-wrap:break-word;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;color:var(--navy)}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.notice{
+  background:var(--navy);color:#dfe6f3;font-size:12px;line-height:1.5;text-align:center;padding:7px 14px;
+}
+.notice strong{color:#fff;font-weight:600}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:15px}
+.brand .mark{flex:none;width:30px;height:30px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+.top nav{display:none;gap:22px;font-size:14px;color:var(--muted)}
+.top nav a{text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--navy)}
+@media(min-width:900px){.top nav{display:flex}}
+
+/* ---------- hero ---------- */
+.hero{padding:16px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:56px}.hero{padding:32px 0 80px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green-pale);color:var(--green-dark);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.hero h1{font-size:clamp(30px,8vw,58px);font-weight:900;margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--green-dark)}
+.lead{font-size:16px;color:var(--muted);max-width:34em}
+@media(min-width:900px){.lead{font-size:18px}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;
+  font-weight:700;font-size:16px;text-decoration:none;transition:transform .08s,background .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--navy)}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+@media(min-width:600px){.specs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.spec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.spec b{display:block;font-size:22px;font-weight:900;color:var(--navy);line-height:1.1}
+.spec span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ---------- phone demo ---------- */
+.demo-col{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.phone{
+  width:100%;max-width:380px;margin:0 auto;background:#fff;border-radius:34px;
+  border:8px solid var(--navy);box-shadow:0 30px 60px -30px rgba(20,33,61,.45);overflow:hidden;position:relative;
+}
+.liff-bar{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-size:14px;font-weight:700;gap:8px}
+.liff-bar .ttl{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liff-bar .dots{display:flex;gap:4px}
+.liff-bar .dots i{width:6px;height:6px;border-radius:50%;background:#8da1c9;display:block}
+.screens{min-height:520px;background:#f2f5f3}
+.screen{padding:18px 16px 20px}
+.js .screen{display:none}
+.js .screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.screen .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.nojs-label{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.js .nojs-label{display:none}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:12px;font-weight:700;color:var(--navy-2);margin-bottom:5px}
+.field select,.field input,.field textarea{
+  width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--text);
+}
+.field select:focus,.field input:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+.hint{font-size:12px;color:var(--muted)}
+.btn-wide{width:100%;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;text-align:center}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-dark)}
+.btn-green[disabled]{background:#c9d1cc;color:#fff;cursor:not-allowed}
+.btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.card{
+  background:#fff;border-radius:18px;padding:16px;border:1px solid var(--line);
+}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:8px}
+.card-head b{font-size:15px;color:var(--navy)}
+.card-head span{font-size:12px;color:var(--muted);white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.slot{
+  aspect-ratio:1/1;border-radius:50%;border:2px dashed #c6cfca;display:grid;place-items:center;position:relative;color:#b4bdb8;font-size:12px;font-weight:700;overflow:hidden;
+}
+.slot svg{width:78%;height:78%;opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.slot.filled{border-color:transparent}
+.slot.filled svg{opacity:1;transform:scale(1) rotate(-8deg)}
+.slot.filled span{display:none}
+.slot.goal{border-color:var(--green);color:var(--green-dark);background:var(--green-pale);font-size:11px}
+.progress{height:8px;background:#e6ebe8;border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+.progress-txt{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px}
+.chips{display:flex;gap:8px;margin:14px 0 10px}
+.chip{flex:1 1 0;min-width:0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--navy-2);padding:4px 6px}
+.chip.on{border-color:var(--green);background:var(--green-pale);color:var(--green-dark)}
+.result{
+  margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;display:none;
+}
+.result.ok{display:block;background:var(--green-pale);color:var(--green-dark)}
+.result.ng{display:block;background:#fdeceb;color:#b3261e}
+.result.wait{display:block;background:#eef2ff;color:#3b4a7a}
+.demo-ctl{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.demo-ctl button{font-size:12px;font-weight:700;color:var(--navy);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px;background:#fff}
+.coupon{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:18px;padding:16px 22px;position:relative;overflow:hidden;margin-bottom:12px;
+}
+.coupon::before,.coupon::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#f2f5f3;top:50%;margin-top:-13px}
+.coupon::before{left:-13px}.coupon::after{right:-13px}
+.coupon .amt{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.coupon .amt small{font-size:14px;font-weight:700;margin-left:4px}
+.coupon .meta{font-size:12px;opacity:.8;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.coupon .act{margin-top:12px}
+.coupon .btn-wide{min-height:48px;font-size:15px}
+.coupon.used{background:#cfd6d2;color:#52605a}
+.coupon.used .amt{text-decoration:line-through;text-decoration-thickness:3px}
+.coupon .used-tag{display:inline-block;background:#fff;color:#52605a;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;margin-top:10px}
+.coupon .confirm{display:none;background:rgba(255,255,255,.12);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+.coupon .confirm.on{display:block}
+.coupon .confirm .row{display:flex;gap:8px;margin-top:10px}
+.coupon .confirm .row button{flex:1;min-height:44px;border-radius:10px;font-weight:800;font-size:14px}
+.coupon .confirm .yes{background:var(--green);color:#fff}
+.coupon .confirm .no{background:#fff;color:var(--navy)}
+.retry{font-size:12px;opacity:.75;text-decoration:underline;margin-top:8px;display:inline-block;text-align:left}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:30px 10px;border:1.5px dashed var(--line);border-radius:16px}
+.tabbar{display:flex;border-top:1px solid var(--line);background:#fff}
+.tabbar button{flex:1 1 0;min-width:0;min-height:58px;font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button.on{color:var(--green-dark)}
+.tabbar .badge{position:absolute;top:8px;right:calc(50% - 26px);background:#e5484d;color:#fff;font-size:10px;font-weight:800;border-radius:999px;min-width:17px;height:17px;display:none;place-items:center;line-height:1}
+.tabbar .badge.on{display:grid}
+
+/* server log */
+.log{background:var(--navy);color:#cfd8ea;border-radius:18px;padding:16px;font-size:12.5px;max-width:380px;margin:0 auto;width:100%}
+@media(min-width:900px){.log{max-width:none}}
+.log h4{color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.log h4 i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(6,199,85,.25)}
+.log ul{list-style:none;display:grid;gap:6px;max-height:190px;overflow:auto}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.log li time{opacity:.6}
+.log li.ok{border-left:3px solid var(--green)}
+.log li.ng{border-left:3px solid #ff6b6b}
+.log li.info{border-left:3px solid #8da1c9}
+
+/* ---------- sections ---------- */
+section.block{padding:56px 0}
+@media(min-width:900px){section.block{padding:88px 0}}
+.block-head{max-width:40em;margin-bottom:28px}
+.block-head .label{font-size:13px;font-weight:800;color:var(--green-dark);letter-spacing:.1em;margin-bottom:8px}
+.block-head h2{font-size:clamp(24px,6vw,40px);font-weight:900}
+.block-head p{color:var(--muted);margin-top:10px;font-size:15px}
+.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* admin */
+.admin{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.admin{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;max-width:100%}
+.panel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel h3 .tag{font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);padding:3px 8px;border-radius:999px}
+.tbl{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;line-height:1.4}
+th:first-child,td:first-child{text-align:left}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);white-space:nowrap}
+td small{display:block;font-size:11px;color:var(--green-dark);font-weight:700;line-height:1.4}
+tr.live td{background:var(--green-pale)}
+.csv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.csv-actions .btn{min-height:46px;font-size:14px}
+pre.csv{
+  margin-top:14px;background:var(--navy);color:#d8e1f1;border-radius:12px;padding:14px;font-size:12px;line-height:1.55;overflow:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:220px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:24px;font-weight:900;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:700px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rule{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.rule .ico{width:44px;height:44px;border-radius:12px;background:var(--green-pale);display:grid;place-items:center;margin-bottom:12px}
+.rule .ico svg{width:24px;height:24px}
+.rule h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.rule p{font-size:14px;color:var(--muted)}
+
+/* architecture (HTML/CSS flow, stacks on mobile) */
+.arch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:20px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+@media(min-width:900px){.flow{grid-template-columns:minmax(0,1fr) 120px minmax(0,1.3fr) 120px minmax(0,1fr);gap:0;align-items:stretch}}
+.node{border-radius:14px;padding:16px}
+.node b{display:block;font-size:15px;font-weight:800;margin-bottom:8px}
+.node ul{list-style:none;font-size:13px;display:grid;gap:4px}
+.node .pill{display:inline-block;background:#fff;border:2px solid var(--green);color:var(--navy);font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;margin-bottom:8px}
+.node.line{background:var(--green-pale)}
+.node.line b{color:var(--green-dark)}
+.node.line p{font-size:13px;color:var(--muted)}
+.node.api{background:var(--navy);color:#cfd8ea}
+.node.api b{color:#fff}
+.node.db{background:#eef2ff;color:var(--navy-2)}
+.node.db b{color:var(--navy-2)}
+.arrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted);padding:4px 0}
+.arrow svg{width:22px;height:22px;transform:rotate(90deg);flex:none}
+@media(min-width:900px){.arrow{flex-direction:column;padding:0 6px;text-align:center}.arrow svg{transform:none}}
+.arch-foot{font-size:13px;color:var(--muted);margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.arch-notes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;font-size:14px;color:var(--muted)}
+@media(min-width:700px){.arch-notes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.arch-notes b{color:var(--navy);display:block;font-size:14px}
+
+/* timeline */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding-bottom:22px;position:relative}
+.step::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step .dot{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--green);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--green-dark)}
+.step .dot.fill{background:var(--green);color:#fff}
+.step h3{font-size:16px;font-weight:800}
+.step h3 small{font-weight:700;color:var(--green-dark);font-size:13px;margin-left:8px;white-space:nowrap}
+.step p{font-size:14px;color:var(--muted);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+.qlist{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.qlist li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:14px}
+.qlist li i{width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;font-style:normal}
+.qlist li b{color:var(--navy);display:block;margin-bottom:2px}
+.qlist li span{color:var(--muted)}
+
+/* contact form */
+.form-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:640px}
+.form-wrap .field textarea{min-height:110px;resize:vertical}
+.sent{display:none;margin-top:12px;background:var(--green-pale);color:var(--green-dark);font-weight:700;border-radius:12px;padding:12px 14px;font-size:14px}
+.sent.on{display:block}
+footer{padding:28px 0 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:calc(100vw - 32px);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="notice"><strong>これは制作の試作です。</strong>社名・数字・文章・人物はすべて仮のもので、いただく素材に差し替えます。</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="stamp" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#06c755"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M20 33l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="arrow-r" viewBox="0 0 24 24">
+    <path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#8da1c9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="wrap top">
+  <div class="brand">
+    <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
+    サンプルビル スタンプカード
+  </div>
+  <nav>
+    <a href="#demo">動く見本</a>
+    <a href="#admin">集計・CSV</a>
+    <a href="#rules">仕組み</a>
+    <a href="#plan">進め方</a>
+    <a href="#ask">確認したい点</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO + DEMO ===================== -->
+<section class="hero wrap" id="demo">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>LINE ミニアプリ（LIFF）の動く試作</span>
+      <h1>勤務先を選んで、<br>押して、<em>10 個で 500 円引き。</em></h1>
+      <p class="lead">LINE 公式アカウントから開くデジタルスタンプカードの見本です。右（スマホでは下）の画面はそのまま操作できます。押印の制限とクーポンの二重利用防止はサーバー側で判定し、その結果をログに流しています。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#phone">見本を触ってみる</a>
+        <a class="btn btn-ghost" href="#plan">作るもの・進め方</a>
+      </div>
+      <div class="specs">
+        <div class="spec"><b>10 個</b><span>押印で 500 円引き</span></div>
+        <div class="spec"><b>1 日 1 回</b><span>同じ店の連続押印を制限</span></div>
+        <div class="spec"><b>二重利用 0</b><span>使用済みはサーバーで確定</span></div>
+        <div class="spec"><b>月次 CSV</b><span>押印・達成・使用・会社別人数</span></div>
+      </div>
+    </div>
+
+    <div class="demo-col" id="phone">
+      <div class="phone">
+        <div class="liff-bar">
+          <span>‹</span>
+          <span class="ttl">サンプルビル スタンプカード</span>
+          <span class="dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="screens">
+
+          <!-- 画面1: 会社選択 -->
+          <section class="screen on" id="sc-company" data-screen="company">
+            <p class="nojs-label">画面 1 / 3</p>
+            <h3>はじめに、勤務先を選んでください</h3>
+            <p class="sub">お名前や連絡先は取得しません。LINE のユーザー ID と勤務先だけを登録します。</p>
+            <label class="field">
+              <span>勤務先の会社</span>
+              <select id="companySel">
+                <option value="">選択してください</option>
+                <option>サンプル商事（3F）</option>
+                <option>サンプル設計（5F）</option>
+                <option>サンプルテック（7F）</option>
+                <option>サンプル保険（9F）</option>
+                <option>その他（ビル内テナント）</option>
+              </select>
+            </label>
+            <button class="btn-wide btn-green" id="registerBtn" type="button">登録してカードを作る</button>
+            <p class="hint" style="margin-top:10px">登録後に変更する場合は、下の「勤務先」タブからいつでも変えられます。</p>
+          </section>
+
+          <!-- 画面2: スタンプカード -->
+          <section class="screen" id="sc-card" data-screen="card">
+            <p class="nojs-label">画面 2 / 3</p>
+            <div class="card">
+              <div class="card-head">
+                <b id="cardCompany">サンプル商事（3F）</b>
+                <span>No. <span id="cardNo">0001</span></span>
+              </div>
+              <div class="slots" id="slots">
+                <div class="slot"><svg><use href="#stamp"/></svg><span>1</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>2</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>3</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>4</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>5</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>6</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>7</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>8</span></div>
+                <div class="slot"><svg><use href="#stamp"/></svg><span>9</span></div>
+                <div class="slot goal"><svg><use href="#stamp"/></svg><span>500円</span></div>
+              </div>
+              <div class="progress"><i id="bar"></i></div>
+              <div class="progress-txt"><span id="progTxt">0 / 10 個</span><span>あと <b id="remain">10</b> 個で 500 円引き</span></div>
+            </div>
+
+            <div class="chips" id="stores">
+              <button class="chip on" type="button" data-store="サンプルカフェ 1F">サンプルカフェ 1F</button>
+              <button class="chip" type="button" data-store="サンプル弁当 B1">サンプル弁当 B1</button>
+            </div>
+            <button class="btn-wide btn-green" id="stampBtn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>
+              店頭の QR を読み取って押印
+            </button>
+            <div class="result" id="stampResult"></div>
+            <div class="demo-ctl">
+              <span>見本の日付: <b id="demoDate">12/3（木）</b></span>
+              <button type="button" id="nextDay">翌日に進める（見本用）</button>
+            </div>
+          </section>
+
+          <!-- 画面3: クーポン -->
+          <section class="screen" id="sc-coupon" data-screen="coupon">
+            <p class="nojs-label">画面 3 / 3</p>
+            <h3>クーポン</h3>
+            <p class="sub">お会計の時に店員へ画面を見せ、ご本人が「使用済みにする」を押してください。</p>
+            <div id="couponList">
+              <div class="empty">まだクーポンはありません。<br>スタンプを 10 個集めると、ここに 500 円引きクーポンが届きます。</div>
+            </div>
+            <!-- JS 無効時のための見本 -->
+            <noscript>
+              <div class="coupon">
+                <div class="amt">500<small>円引き</small></div>
+                <div class="meta"><span>C-0001</span><span>有効期限 1/31</span></div>
+                <div class="act"><button class="btn-wide btn-green" type="button">使用済みにする</button></div>
+              </div>
+            </noscript>
+          </section>
+        </div>
+
+        <nav class="tabbar" id="tabbar">
+          <button type="button" data-go="company" class="on">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>勤務先
+          </button>
+          <button type="button" data-go="card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg>カード
+          </button>
+          <button type="button" data-go="coupon">
+            <span class="badge" id="couponBadge">0</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M12 5v14" stroke-dasharray="2 2"/></svg>クーポン
+          </button>
+        </nav>
+      </div>
+
+      <div class="log" aria-live="polite">
+        <h4><i></i>サーバー側の判定ログ（見本）</h4>
+        <ul id="logList">
+          <li class="info"><time>--:--</time><span>LIFF 初期化 → ユーザー ID を取得（氏名は取得しない）</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMIN / CSV ===================== -->
+<section class="block white" id="admin">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="label">管理画面の見本</div>
+      <h2>月ごとの数字を、そのまま CSV に。</h2>
+      <p>押印数・コンプリート数・クーポン使用数と、会社別の登録人数を月単位で出します。上の見本で操作した分は「今月」の行にその場で反映されます。</p>
+    </div>
+    <div class="admin">
+      <div class="panel">
+        <h3>月次サマリー <span class="tag">2026年10月〜 見本データ</span></h3>
+        <div class="tbl">
+          <table id="monthlyTbl">
+            <thead><tr><th>月</th><th>押印数</th><th>コンプ<br>リート</th><th>クーポン<br>使用</th><th>登録者<br>（累計）</th></tr></thead>
+            <tbody>
+              <tr><td>2026-10</td><td class="num">4,812</td><td class="num">318</td><td class="num">271</td><td class="num">2,940</td></tr>
+              <tr><td>2026-11</td><td class="num">5,366</td><td class="num">402</td><td class="num">355</td><td class="num">3,415</td></tr>
+              <tr class="live"><td>2026-12<small>今月・操作を反映</small></td><td class="num" id="mStamps">1,207</td><td class="num" id="mComplete">86</td><td class="num" id="mUsed">64</td><td class="num" id="mUsers">3,512</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="csv-actions">
+          <button class="btn btn-primary" type="button" id="csvBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            CSV を出力（2026-12）
+          </button>
+          <a class="btn btn-ghost" id="csvDl" href="#" download="stamp_monthly_2026-12.csv" style="display:none">ダウンロード</a>
+        </div>
+        <pre class="csv" id="csvPreview">month,stamps,completes,coupon_used,registered_users
+（「CSV を出力」を押すと、ここに内容が表示されます）</pre>
+      </div>
+      <div class="panel">
+        <h3>会社別の登録人数 <span class="tag">2026-12 時点</span></h3>
+        <div class="kpis">
+          <div class="kpi"><b id="kUsers">3,512</b><span>登録者数</span></div>
+          <div class="kpi"><b>5</b><span>登録会社</span></div>
+        </div>
+        <div class="tbl">
+          <table id="companyTbl">
+            <thead><tr><th>会社</th><th>登録人数</th><th>今月の押印</th></tr></thead>
+            <tbody>
+              <tr><td>サンプル商事（3F）</td><td class="num">1,204</td><td class="num">412</td></tr>
+              <tr><td>サンプル設計（5F）</td><td class="num">861</td><td class="num">305</td></tr>
+              <tr><td>サンプルテック（7F）</td><td class="num">742</td><td class="num">268</td></tr>
+              <tr><td>サンプル保険（9F）</td><td class="num">538</td><td class="num">171</td></tr>
+              <tr><td>その他（ビル内テナント）</td><td class="num">167</td><td class="num">51</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:12px">管理画面は ID とパスワードで保護し、月を選んで出力する形を想定しています。Excel で開いた時に文字化けしないよう、BOM 付き UTF-8 で出します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RULES / ARCH ===================== -->
+<section class="block" id="rules">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="label">不正を防ぐ仕組み</div>
+      <h2>判定は全部サーバー側。画面はいじれても数字は増えません。</h2>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#059a43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>連続押印の制限</h3>
+        <p>同じ店は 1 日 1 回、全体でも 10 分以内の再押印は拒否（条件は仕様で確定）。押印はサーバーの時刻で記録し、端末の時刻は使いません。</p>
+      </div>
+      <div class="rule">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#059a43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>クーポンの二重利用防止</h3>
+        <p>「使用済みにする」は 1 回だけ成立します。同じクーポンへの 2 回目以降の要求は、通信の重複やタブの二重開きでもサーバーが拒否します。</p>
+      </div>
+      <div class="rule">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#059a43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v6h-6"/></svg></div>
+        <h3>店頭の QR は毎日変わる</h3>
+        <p>店ごとの QR コードは日替わりの署名付きにして、写真に撮って翌日使う・他店の QR を使う、を防ぎます。店側は印刷し直すだけで運用できます。</p>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="flow" role="img" aria-label="LINE アプリからサーバー、データベースまでの流れ">
+        <div class="node line">
+          <b>LINE 公式アカウント</b>
+          <span class="pill">LIFF アプリ（HTML / JavaScript）</span>
+          <p>ユーザー ID だけを取得。氏名・連絡先は取りません。</p>
+        </div>
+        <div class="arrow"><span>ID トークン + 要求</span><svg><use href="#arrow-r"/></svg></div>
+        <div class="node api">
+          <b>API サーバー（Python / FastAPI）</b>
+          <ul>
+            <li>・LINE ID トークンの検証</li>
+            <li>・押印の可否判定（店・日・間隔）</li>
+            <li>・クーポン発行／使用済み化（1 回のみ）</li>
+            <li>・月次集計 → CSV</li>
+          </ul>
+        </div>
+        <div class="arrow"><span>トランザクション</span><svg><use href="#arrow-r"/></svg></div>
+        <div class="node db">
+          <b>PostgreSQL</b>
+          <ul>
+            <li>users（LINE ID・会社）</li>
+            <li>stamps（店・日時）</li>
+            <li>coupons（発行・使用日時）</li>
+            <li>stores（日替わり QR 鍵）</li>
+          </ul>
+        </div>
+      </div>
+      <p class="arch-foot">サーバーは貴社またはお客様名義の Google Cloud Run か小さな VPS。3,000〜5,000 人規模なら最小構成で足ります。</p>
+      <div class="arch-notes">
+        <div><b>画面</b>LIFF の SDK で LINE 内から開き、ユーザー ID だけを取得。ブラウザで開いた時は LINE で開くよう案内。</div>
+        <div><b>サーバー</b>すべての判定・集計を担当。押印 1 件は 1 行のデータで、重複しないよう一意制約を付ける。</div>
+        <div><b>LINE 側の設定</b>チャネル作成・LIFF 登録・ミニアプリ審査の申請は、手順書と画面キャプチャを用意して支援。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLAN + QUESTIONS ===================== -->
+<section class="block white" id="plan">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="block-head">
+          <div class="label">進め方</div>
+          <h2>12/22 に触れる第一版、1/29 に納品。</h2>
+          <p>触って確認できる状態を早く作り、仕様はメッセージで詰めていきます。打ち合わせは必要な時だけです。</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="dot fill">1</div><div><h3>仕様の確認<small>契約後 3 日</small></h3><p>押印方法・制限の条件・クーポンの有効期限・CSV の列を文章と画面図で確定。</p></div></div>
+          <div class="step"><div class="dot fill">2</div><div><h3>第一版（テスト用 LINE）<small>12/22 ごろ</small></h3><p>会社選択・押印・クーポンが実際に触れる状態。テスト用の公式アカウントでご確認いただきます。</p></div></div>
+          <div class="step"><div class="dot">3</div><div><h3>管理画面・CSV・不正対策<small>1 月中旬</small></h3><p>月次集計と CSV 出力、日替わり QR、二重利用のテスト。負荷も 5,000 人想定で確認。</p></div></div>
+          <div class="step"><div class="dot">4</div><div><h3>LINE 審査・本番設定<small>1 月下旬</small></h3><p>本番チャネルの設定と審査申請を支援。手順書・運用マニュアル（店頭・管理）を添えて納品。</p></div></div>
+          <div class="step"><div class="dot">5</div><div><h3>納品・検収<small>1/29</small></h3><p>ソースコード・設計書・テスト結果一式をお渡しし、検収完了。</p></div></div>
+        </div>
+      </div>
+      <div id="ask">
+        <div class="block-head">
+          <div class="label">確認したい点</div>
+          <h2>最初に決めたいこと 5 つ。</h2>
+          <p>どちらでも作れますが、画面と判定が変わるため、着手前にご希望を伺います。</p>
+        </div>
+        <ul class="qlist">
+          <li><i>1</i><div><b>押印の方法</b><span>店員が見せる QR を読み取る／店の合言葉を入力する／店員が番号を入力する。見本は QR 方式です。</span></div></li>
+          <li><i>2</i><div><b>連続押印の制限条件</b><span>「同じ店は 1 日 1 回」のほか、「全店で 1 日 2 回まで」「10 分以内は拒否」など。見本は 1 店 1 日 1 回です。</span></div></li>
+          <li><i>3</i><div><b>クーポンの有効期限と使える店</b><span>発行から 30 日／当月末など。全店共通か店ごとか。</span></div></li>
+          <li><i>4</i><div><b>管理画面の利用者</b><span>貴社・お客様・店舗の誰が見るか。店舗ごとの画面が要るか、CSV だけで足りるか。</span></div></li>
+          <li><i>5</i><div><b>会社リストの管理</b><span>会社の追加・名称変更を管理画面から行うか、こちらで対応するか。</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORM ===================== -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="label">ご質問・ご要望</div>
+      <h2>見本について、気になった点を。</h2>
+      <p>このフォームは見本の動作確認用です。実際のやり取りはクラウドワークスのメッセージで行います。</p>
+    </div>
+    <form class="form-wrap" id="askForm" action="#" method="post">
+      <label class="field"><span>ご担当者名（仮）</span><input type="text" name="name" placeholder="サンプル 太郎" autocomplete="off"></label>
+      <label class="field"><span>気になった点・ご要望</span><textarea name="body" placeholder="例: 押印は合言葉方式で検討したい。クーポンの有効期限は当月末にしたい。"></textarea></label>
+      <button class="btn-wide btn-green" type="submit">送信する（見本）</button>
+      <div class="sent" id="sentMsg">送信の動作見本です。実際には送信されません。内容はこの画面にだけ表示されています。</div>
+    </form>
+  </div>
+</section>
+
+<footer class="wrap">サンプルビル スタンプカード — 制作の試作ページ。表示されている社名・数字・人物はすべて仮のものです。</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {
+    company: '',
+    stamps: 0,
+    day: 3,                 // 12/3
+    stampedToday: {},       // store -> true
+    coupons: [],            // {id, issuedDay, used, usedAt}
+    seq: 0,
+    completes: 0,
+    usedCount: 0,
+    busy: false
+  };
+  var baseMonthly = { stamps: 1207, completes: 86, used: 64, users: 3512 };
+  var addUsers = 0;
+  var weekdays = ['日','月','火','水','木','金','土'];
+  var store = 'サンプルカフェ 1F';
+  var STAMP_BTN_HTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg> 店頭の QR を読み取って押印';
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function pad4(n){ var s = String(n); while (s.length < 4) s = '0'+s; return s; }
+  function nowTime(){ var d=new Date(); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+  function dayLabel(){ var d = new Date(2026, 11, state.day); return '12/'+state.day+'（'+weekdays[d.getDay()]+'）'; }
+  function fmt(n){ return n.toLocaleString('ja-JP'); }
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+  function log(kind, msg){
+    var li = document.createElement('li'); li.className = kind;
+    li.innerHTML = '<time>'+nowTime()+'</time><span></span>';
+    li.lastChild.textContent = msg;
+    var ul = $('logList'); ul.insertBefore(li, ul.firstChild);
+    while (ul.children.length > 12) ul.removeChild(ul.lastChild);
+  }
+
+  // ---- screens ----
+  function go(name){
+    var screens = document.querySelectorAll('.screen');
+    for (var i=0;i<screens.length;i++) screens[i].classList.toggle('on', screens[i].getAttribute('data-screen')===name);
+    var tabs = document.querySelectorAll('#tabbar button');
+    for (var j=0;j<tabs.length;j++) tabs[j].classList.toggle('on', tabs[j].getAttribute('data-go')===name);
+  }
+  $('tabbar').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var name = b.getAttribute('data-go');
+    if (name !== 'company' && !state.company){ toast('最初に勤務先を選んでください'); go('company'); return; }
+    go(name);
+  });
+
+  // ---- company ----
+  $('registerBtn').addEventListener('click', function(){
+    var v = $('companySel').value;
+    if (!v){ toast('勤務先を選んでください'); $('companySel').focus(); return; }
+    var first = !state.company;
+    state.company = v;
+    $('cardCompany').textContent = v;
+    if (first){ addUsers = 1; log('ok', '登録: 会社="'+v+'" ユーザーID=U7f…3a（新規）'); }
+    else log('info', '勤務先を変更: "'+v+'"');
+    renderAdmin();
+    go('card');
+    toast('カードを作成しました');
+  });
+
+  // ---- stores ----
+  $('stores').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    var chips = document.querySelectorAll('#stores .chip');
+    for (var i=0;i<chips.length;i++) chips[i].classList.remove('on');
+    b.classList.add('on'); store = b.getAttribute('data-store');
+    showResult('', '');
+    renderCard();
+  });
+
+  function showResult(kind, msg){
+    var r = $('stampResult'); r.className = 'result' + (kind?' '+kind:''); r.textContent = msg;
+  }
+  function renderCard(){
+    var slots = document.querySelectorAll('#slots .slot');
+    for (var i=0;i<slots.length;i++) slots[i].classList.toggle('filled', i < state.stamps);
+    $('bar').style.width = (state.stamps*10)+'%';
+    $('progTxt').textContent = state.stamps+' / 10 個';
+    $('remain').textContent = 10 - state.stamps;
+    $('demoDate').textContent = dayLabel();
+    var btn = $('stampBtn');
+    if (state.stampedToday[store]) { btn.disabled = true; btn.textContent = '本日は押印済み（'+store+'）'; }
+    else { btn.disabled = false; btn.innerHTML = STAMP_BTN_HTML; }
+  }
+
+  // ---- stamp (server-side judgement simulation) ----
+  $('stampBtn').addEventListener('click', function(){
+    if (state.busy) return;
+    if (!state.company){ go('company'); toast('最初に勤務先を選んでください'); return; }
+    state.busy = true;
+    showResult('wait', 'QR を読み取り中… サーバーで判定しています');
+    log('info', '押印要求: 店="'+store+'" 日付=12/'+state.day);
+    setTimeout(function(){
+      state.busy = false;
+      if (state.stampedToday[store]){
+        showResult('ng', '押印できません。同じ店で本日はすでに押印済みです（1 日 1 回）。');
+        log('ng', '拒否: 同一店舗・同日の押印 (店="'+store+'")');
+        renderCard(); return;
+      }
+      state.stampedToday[store] = true;
+      state.stamps += 1;
+      baseMonthly.stamps += 1;
+      log('ok', '押印 OK: '+state.stamps+'/10 (店="'+store+'")');
+      renderCard();
+      if (state.stamps >= 10){
+        state.seq += 1; state.completes += 1; baseMonthly.completes += 1;
+        var c = { id: 'C-'+pad4(state.seq), issuedDay: state.day, used:false, usedAt:'' };
+        state.coupons.unshift(c);
+        log('ok', 'コンプリート → クーポン発行 '+c.id+'（500 円引き）カードをリセット');
+        showResult('ok', '10 個たまりました！500 円引きクーポンを発行しました。クーポン画面で確認できます。');
+        setTimeout(function(){ state.stamps = 0; renderCard(); renderCoupons(); renderAdmin(); go('coupon'); toast('500 円引きクーポンが届きました'); }, 900);
+      } else {
+        showResult('ok', '押印しました。あと '+(10-state.stamps)+' 個で 500 円引きです。');
+        renderAdmin();
+      }
+    }, 650);
+  });
+
+  $('nextDay').addEventListener('click', function(){
+    state.day += 1; if (state.day > 31) state.day = 1;
+    state.stampedToday = {};
+    showResult('', '');
+    log('info', '（見本）日付を 12/'+state.day+' に進めました。押印の制限がリセットされます');
+    renderCard();
+  });
+
+  // ---- coupons ----
+  function renderCoupons(){
+    var box = $('couponList'); box.innerHTML = '';
+    var active = 0;
+    if (!state.coupons.length){
+      box.innerHTML = '<div class="empty">まだクーポンはありません。<br>スタンプを 10 個集めると、ここに 500 円引きクーポンが届きます。</div>';
+    }
+    state.coupons.forEach(function(c){
+      if (!c.used) active++;
+      var d = document.createElement('div');
+      d.className = 'coupon' + (c.used ? ' used' : '');
+      d.setAttribute('data-id', c.id);
+      var exp = '有効期限 1/31';
+      var html = '<div class="amt">500<small>円引き</small></div>'
+        + '<div class="meta"><span>'+c.id+'　発行 12/'+c.issuedDay+'</span><span>'+exp+'</span></div>';
+      if (c.used){
+        html += '<span class="used-tag">使用済み　'+c.usedAt+'</span>'
+             + '<br><button type="button" class="retry" data-act="retry">もう一度「使用済み」を送って拒否を確認（見本）</button>';
+      } else {
+        html += '<div class="act"><button type="button" class="btn-wide btn-green" data-act="ask">使用済みにする</button></div>'
+             + '<div class="confirm"><b>店員に画面を見せてから押してください。</b><br>一度使用済みにすると元に戻せません。'
+             + '<div class="row"><button type="button" class="no" data-act="no">戻る</button><button type="button" class="yes" data-act="yes">使用する</button></div></div>';
+      }
+      d.innerHTML = html; box.appendChild(d);
+    });
+    var badge = $('couponBadge'); badge.textContent = active; badge.classList.toggle('on', active>0);
+  }
+  $('couponList').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var wrap = b.closest('.coupon'); var id = wrap.getAttribute('data-id');
+    var c = state.coupons.filter(function(x){ return x.id===id; })[0]; if(!c) return;
+    var act = b.getAttribute('data-act');
+    if (act==='ask'){ wrap.querySelector('.confirm').classList.add('on'); return; }
+    if (act==='no'){ wrap.querySelector('.confirm').classList.remove('on'); return; }
+    if (act==='yes'){
+      log('info', 'クーポン使用要求: '+c.id);
+      b.disabled = true; b.textContent = '判定中…';
+      setTimeout(function(){
+        c.used = true; c.usedAt = '12/'+state.day+' '+nowTime();
+        state.usedCount += 1; baseMonthly.used += 1;
+        log('ok', '使用済み化 OK: '+c.id+' at '+c.usedAt+'（以降の要求は拒否）');
+        renderCoupons(); renderAdmin(); toast('クーポンを使用済みにしました');
+      }, 500);
+      return;
+    }
+    if (act==='retry'){
+      log('ng', '拒否: '+c.id+' は '+c.usedAt+' に使用済み（二重利用）');
+      toast('このクーポンは '+c.usedAt+' に使用済みです');
+    }
+  });
+
+  // ---- admin ----
+  function renderAdmin(){
+    $('mStamps').textContent = fmt(baseMonthly.stamps);
+    $('mComplete').textContent = fmt(baseMonthly.completes);
+    $('mUsed').textContent = fmt(baseMonthly.used);
+    $('mUsers').textContent = fmt(baseMonthly.users + addUsers);
+    $('kUsers').textContent = fmt(baseMonthly.users + addUsers);
+  }
+  function buildCsv(){
+    var rows = [['month','stamps','completes','coupon_used','registered_users']];
+    var trs = document.querySelectorAll('#monthlyTbl tbody tr');
+    for (var i=0;i<trs.length;i++){
+      var tds = trs[i].querySelectorAll('td');
+      rows.push([tds[0].textContent.slice(0,7), tds[1].textContent.replace(/,/g,''), tds[2].textContent.replace(/,/g,''), tds[3].textContent.replace(/,/g,''), tds[4].textContent.replace(/,/g,'')]);
+    }
+    rows.push([]);
+    rows.push(['company','registered_users','stamps_2026-12']);
+    var crs = document.querySelectorAll('#companyTbl tbody tr');
+    for (var k=0;k<crs.length;k++){
+      var c = crs[k].querySelectorAll('td');
+      rows.push(['"'+c[0].textContent+'"', c[1].textContent.replace(/,/g,''), c[2].textContent.replace(/,/g,'')]);
+    }
+    return rows.map(function(r){ return r.join(','); }).join('\n');
+  }
+  $('csvBtn').addEventListener('click', function(){
+    var csv = buildCsv();
+    $('csvPreview').textContent = csv;
+    try{
+      var blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
+      var a = $('csvDl'); if (a._url) URL.revokeObjectURL(a._url);
+      a._url = URL.createObjectURL(blob); a.href = a._url; a.style.display = 'inline-flex';
+    }catch(e){}
+    log('ok', 'CSV 生成: 月次 3 行 + 会社別 5 行（UTF-8 BOM）');
+    toast('CSV を生成しました（下に内容を表示）');
+  });
+
+  // ---- form (demo only) ----
+  $('askForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    $('sentMsg').classList.add('on');
+    toast('送信の動作見本です（実際には送信されません）');
+  });
+
+  renderCard(); renderCoupons(); renderAdmin();
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-95b91467b8?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

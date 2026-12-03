@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>撮影日の空き確認・候補提示（試作）｜サンプルフォト</title>
+<style>
+:root{
+  --ink:#1b2a2f; --ink2:#44555b; --mute:#7d8a8f;
+  --bg:#f7f4ee; --card:#ffffff; --line:#e6dfd2;
+  --acc:#b8955a; --acc2:#f1e8d6; --acc3:#8c6f3d;
+  --ok:#2e7d5b; --okbg:#e3f2ea; --warn:#b4762a; --warnbg:#fbeedc; --busy:#d9d4ca;
+  --r:14px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0}
+html{overflow-x:hidden}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.notice{background:var(--ink);color:#e8dcc2;font-size:12px;line-height:1.5;padding:7px 14px;text-align:center}
+header{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:.08em;line-height:1.2}
+.brand .nm{line-height:1.2;font-size:15px}
+nav{display:none;gap:22px;font-size:14px;font-weight:600}
+nav a{text-decoration:none;color:var(--ink2)}
+nav a:hover{color:var(--acc3)}
+.tag{font-size:12px;border:1px solid var(--acc);color:var(--acc3);border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+/* hero */
+.hero{padding:40px 0 36px}
+.hero h1{font-size:30px;line-height:1.35;letter-spacing:-.01em;margin:0 0 16px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc3);background:linear-gradient(transparent 62%,var(--acc2) 62%)}
+.hero p.lead{font-size:16px;color:var(--ink2);margin:0 0 24px}
+.cta{display:flex;flex-direction:column;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{background:#2a3d44;transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--ink);border-color:#c9c2b4}
+.btn.sec:hover{background:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.acc:hover{background:#a98650}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.stat span{font-size:11px;color:var(--mute);display:block;margin-top:4px;line-height:1.4}
+.hero-art{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+
+/* sections */
+section{padding:48px 0}
+.sec-h{margin-bottom:22px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--acc3);text-transform:uppercase}
+.kicker i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:12px;text-align:center;line-height:22px;letter-spacing:0}
+h2{font-size:24px;line-height:1.35;margin:8px 0 10px;font-weight:800;letter-spacing:-.01em}
+.sec-h p{margin:0;color:var(--ink2);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card + .card{margin-top:14px}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:#fbfaf7;border-radius:10px;padding:0 10px;font-size:14px;font-weight:600;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk{display:flex;gap:8px;flex-wrap:wrap}
+.chk label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fbfaf7;font-size:14px;font-weight:600;color:var(--ink2)}
+.chk input{width:18px;height:18px;accent-color:var(--acc3)}
+.ctrl{display:grid;gap:16px}
+.run{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.steps li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);padding:8px 12px;border-radius:10px;background:#fbfaf7;border:1px dashed var(--line)}
+.steps li .dot{width:18px;height:18px;border-radius:50%;border:2px solid #cfc7b8;flex:none;display:grid;place-items:center}
+.steps li.doing{color:var(--ink);border-style:solid}
+.steps li.doing .dot{border-color:var(--acc);border-top-color:transparent;animation:spin .8s linear infinite}
+.steps li.done{color:var(--ink);background:var(--okbg);border:1px solid #c9e4d5}
+.steps li.done .dot{border-color:var(--ok);background:var(--ok)}
+.steps li.done .dot::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.res-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.res-h h3{margin:0;font-size:18px}
+.res-h h3 span{color:var(--acc3)}
+.sum{font-size:13px;color:var(--mute)}
+.cands{display:grid;gap:10px}
+.cand{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.cand:hover{border-color:#c9bca0}
+.cand[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.cand .d{grid-row:1/3;text-align:center;background:var(--acc2);border-radius:10px;padding:8px 10px;min-width:64px}
+.cand .d b{display:block;font-size:20px;line-height:1.1;color:var(--acc3)}
+.cand .d span{font-size:12px;color:var(--acc3)}
+.cand .t{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.cand .m{font-size:13px;color:var(--ink2);line-height:1.6}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin:2px 4px 0 0;vertical-align:middle;line-height:1.6}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.ng{background:#f2dede;color:#9b3838}
+.empty{padding:22px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px;font-size:14px}
+
+/* timeline */
+.day{margin-top:18px}
+.day h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.day h4 small{font-weight:500;color:var(--mute);font-size:12px}
+.tl{display:grid;grid-template-columns:76px 1fr;gap:4px 8px;font-size:12px}
+.tl .lane-n{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:26px;font-weight:600}
+.tl .lane{position:relative;height:26px;background:#f3f0e9;border-radius:6px;overflow:hidden}
+.tl .lane .blk{position:absolute;top:3px;bottom:3px;background:var(--busy);border-radius:4px;font-size:10px;line-height:20px;padding:0 6px;white-space:nowrap;overflow:hidden;color:#5b5f62}
+.tl .lane .blk.off{background:repeating-linear-gradient(135deg,#ddd8ce 0 4px,#ebe7de 4px 8px)}
+.tl .lane .pick{position:absolute;top:0;bottom:0;border:2px solid var(--acc);background:rgba(184,149,90,.18);border-radius:6px}
+.tl .hrs{grid-column:2;position:relative;height:16px;color:var(--mute);font-size:10px}
+.tl .hrs span{position:absolute;transform:translateX(-50%)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.zaico{margin-top:18px}
+.zaico h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.ztbl{display:grid;gap:6px}
+.zrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf7;font-size:14px}
+.zrow .bar{grid-column:1/3;height:6px;border-radius:3px;background:#eee9df;overflow:hidden}
+.zrow .bar i{display:block;height:100%;background:var(--ok)}
+.zrow .bar i.low{background:var(--warn)}
+.zrow .bar i.zero{background:#9b3838}
+.zrow small{color:var(--mute);font-size:12px}
+.chat{margin-top:14px;display:none}
+.chat.show{display:block}
+.bubble{background:#eef3f6;border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-wrap;line-height:1.7;border-left:4px solid var(--ink)}
+.bubble b{display:block;margin-bottom:4px}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.note.ok{color:var(--ok);font-weight:700}
+
+/* booking */
+.grid2{display:grid;gap:14px}
+.slots{display:grid;grid-template-columns:72px repeat(4,1fr);gap:6px;font-size:13px}
+.slots .h{color:var(--mute);font-size:11px;text-align:center;align-self:end;padding-bottom:2px}
+.slots .dn{font-weight:700;color:var(--ink2);display:flex;align-items:center;font-size:13px;line-height:1.2}
+.slots .dn small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.slots .dn.hol{color:#b55}
+.slot{min-height:44px;border-radius:9px;border:1px solid var(--line);background:#fbfaf7;font-weight:700;color:var(--ok)}
+.slot:disabled{color:#c2bcb0;background:#f1eee8;cursor:not-allowed}
+.slot[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot.closed{background:transparent;border-style:dashed;color:#c2bcb0}
+form .f{display:grid;gap:6px;margin-bottom:14px}
+form label{font-size:13px;font-weight:700;color:var(--ink2)}
+form input,form select,form textarea{width:100%;min-height:48px;border:1px solid #d6cfc2;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
+form textarea{min-height:88px;resize:vertical}
+.picked{background:var(--acc2);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--acc3);font-weight:700;margin-bottom:14px}
+.done-msg{display:none;margin-top:12px;padding:14px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px}
+.done-msg.show{display:block}
+
+/* faq */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border:1px solid var(--line);background:#fbfaf7;border-radius:999px;padding:0 14px;font-size:14px;color:var(--ink2);text-align:left}
+.chips button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc2);color:var(--acc3);font-weight:700}
+.draft{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7;padding:14px;min-height:150px;font-size:15px;white-space:pre-wrap;line-height:1.8;position:relative}
+.draft .st{position:absolute;top:10px;right:12px;font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:999px;padding:2px 8px}
+.draft .q{font-size:13px;color:var(--mute);margin:0 0 8px;padding-right:110px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+/* plan */
+.plan{display:grid;gap:14px}
+.ptbl{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.prow .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.prow b{display:block;font-size:15px}
+.prow span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.prow .pri{display:inline-block;font-size:11px;color:var(--acc3);background:var(--acc2);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.flow{display:grid;gap:10px;counter-reset:s}
+.flow li{list-style:none;position:relative;padding:12px 14px 12px 48px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--acc2);color:var(--acc3);font-weight:800;display:grid;place-items:center;font-size:13px}
+.flow li b{display:block;font-size:15px}
+.flow li small{color:var(--mute)}
+.ask{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ask li{padding:12px 14px 12px 36px;position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.ask li::before{content:"?";position:absolute;left:12px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:18px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color:var(--mute);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (min-width:760px){
+  .cta{flex-direction:row}
+  .ctrl{grid-template-columns:1fr 1fr}
+  .ctrl .full{grid-column:1/3}
+  .run{flex-direction:row;align-items:center;justify-content:space-between}
+  .cands{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1.1fr .9fr;align-items:start}
+  .plan{grid-template-columns:1fr 1fr}
+  .plan .full{grid-column:1/3}
+  .tl{grid-template-columns:150px 1fr}
+  h2{font-size:30px}
+}
+@media (min-width:1000px){
+  nav{display:flex}
+  .hero{padding:72px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:44px}
+  .hero p.lead{font-size:18px}
+  .hero-art{margin-top:0}
+  .cands{grid-template-columns:repeat(3,1fr)}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="notice">これは制作の試作です。社名・数字・文章・人物はすべて仮のもので、いただく素材に差し替えます。</div>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1b2a2f"/><circle cx="17" cy="17" r="8.5" fill="none" stroke="#b8955a" stroke-width="2.4"/><circle cx="17" cy="17" r="3" fill="#b8955a"/><rect x="22" y="9" width="4" height="3" rx="1" fill="#b8955a"/></svg>
+      <div><span class="nm">サンプルフォト</span><small>予約・空き確認ツール（試作）</small></div>
+    </div>
+    <nav aria-label="ページ内">
+      <a href="#demo">① 空き候補</a>
+      <a href="#book">③ 相談会予約</a>
+      <a href="#faq">④ 回答案</a>
+      <a href="#plan">進め方</a>
+    </nav>
+    <span class="tag">動く見本</span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>空いている撮影日を、<br><em>5つの予定から自動で</em>出す。</h1>
+      <p class="lead">スタッフ・支度部屋・スタジオの Google カレンダーと ZAICO の衣装在庫を突き合わせ、撮影できる日時の候補を一覧にします。カレンダーを見比べる手作業と見落としをなくす仕組みの、動く見本です。</p>
+      <div class="cta">
+        <a class="btn acc" href="#demo">空き候補を出してみる</a>
+        <a class="btn sec" href="#plan">進め方を見る</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>同時に照合する<br>カレンダー</span></div>
+        <div class="stat"><b>14日</b><span>先まで候補を<br>一度に算出</span></div>
+        <div class="stat"><b>0</b><span>既存ツールの<br>変更・停止</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 300" width="100%" height="auto" role="img">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8955a" stop-opacity=".15"/><stop offset="1" stop-color="#b8955a" stop-opacity=".6"/></linearGradient>
+        </defs>
+        <!-- left: three calendars -->
+        <g font-family="sans-serif" font-size="11" fill="#44555b">
+          <rect x="14" y="22" width="196" height="64" rx="10" fill="#f7f4ee" stroke="#e6dfd2"/>
+          <text x="26" y="42" font-weight="700">スタッフ</text>
+          <rect x="26" y="52" width="172" height="20" rx="5" fill="#fff"/>
+          <rect x="30" y="56" width="34" height="12" rx="3" fill="#d9d4ca"/>
+          <rect x="96" y="56" width="56" height="12" rx="3" fill="#d9d4ca"/>
+          <rect x="66" y="56" width="28" height="12" rx="3" fill="#b8955a" opacity=".55"/>
+
+          <rect x="14" y="118" width="196" height="64" rx="10" fill="#f7f4ee" stroke="#e6dfd2"/>
+          <text x="26" y="138" font-weight="700">支度部屋</text>
+          <rect x="26" y="148" width="172" height="20" rx="5" fill="#fff"/>
+          <rect x="30" y="152" width="30" height="12" rx="3" fill="#d9d4ca"/>
+          <rect x="130" y="152" width="60" height="12" rx="3" fill="#d9d4ca"/>
+          <rect x="66" y="152" width="28" height="12" rx="3" fill="#b8955a" opacity=".55"/>
+
+          <rect x="14" y="214" width="196" height="64" rx="10" fill="#f7f4ee" stroke="#e6dfd2"/>
+          <text x="26" y="234" font-weight="700">スタジオ</text>
+          <rect x="26" y="244" width="172" height="20" rx="5" fill="#fff"/>
+          <rect x="110" y="248" width="80" height="12" rx="3" fill="#d9d4ca"/>
+          <rect x="66" y="248" width="28" height="12" rx="3" fill="#b8955a" opacity=".55"/>
+          <!-- vertical highlight line -->
+          <rect x="66" y="20" width="28" height="260" rx="6" fill="#b8955a" opacity=".12"/>
+        </g>
+        <!-- arrows -->
+        <path d="M216 54 C 260 54, 260 150, 300 150" fill="none" stroke="url(#g1)" stroke-width="3"/>
+        <path d="M216 150 L 300 150" fill="none" stroke="url(#g1)" stroke-width="3"/>
+        <path d="M216 246 C 260 246, 260 150, 300 150" fill="none" stroke="url(#g1)" stroke-width="3"/>
+        <circle cx="300" cy="150" r="5" fill="#b8955a"/>
+        <!-- right: result card -->
+        <g font-family="sans-serif">
+          <rect x="316" y="62" width="190" height="176" rx="12" fill="#1b2a2f"/>
+          <text x="334" y="90" fill="#e8dcc2" font-size="12" font-weight="700">撮影できる候補</text>
+          <text x="470" y="90" fill="#b8955a" font-size="12" font-weight="700">6件</text>
+          <g fill="#fff" font-size="12">
+            <rect x="332" y="104" width="158" height="30" rx="7" fill="#2b3d44"/>
+            <text x="342" y="124" font-weight="700">12/6 土</text><text x="402" y="124" fill="#e8dcc2">10:00–13:00</text>
+            <rect x="332" y="142" width="158" height="30" rx="7" fill="#2b3d44"/>
+            <text x="342" y="162" font-weight="700">12/7 日</text><text x="402" y="162" fill="#e8dcc2">13:00–16:00</text>
+            <rect x="332" y="180" width="158" height="30" rx="7" fill="#2b3d44"/>
+            <text x="342" y="200" font-weight="700">12/9 火</text><text x="402" y="200" fill="#e8dcc2">9:00–12:00</text>
+          </g>
+          <circle cx="474" cy="119" r="7" fill="#2e7d5b"/><path d="M470.5 119 l2.5 2.5 l4.5 -5" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <circle cx="474" cy="157" r="7" fill="#2e7d5b"/><path d="M470.5 157 l2.5 2.5 l4.5 -5" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <circle cx="474" cy="195" r="7" fill="#2e7d5b"/><path d="M470.5 195 l2.5 2.5 l4.5 -5" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <text x="334" y="226" fill="#8fa0a6" font-size="10">衣装の在庫（ZAICO）も同時に確認</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ① -->
+  <section id="demo">
+    <div class="sec-h">
+      <span class="kicker"><i>1</i>最優先 ・ 動く見本</span>
+      <h2>撮影日の空き確認と候補日の提示</h2>
+      <p>条件を選んで「空き候補を出す」を押すと、5つのカレンダー（撮影 2名・ヘアメイク 2名・支度部屋 2室・スタジオ）と衣装在庫を照合し、候補を並べます。データはすべて仮のものです。</p>
+    </div>
+
+    <div class="card">
+      <div class="ctrl">
+        <div>
+          <p class="lbl">プラン（必要な時間）</p>
+          <div class="seg" id="segPlan" role="group" aria-label="プラン">
+            <button type="button" data-v="3" aria-pressed="true">前撮り ・ 3時間</button>
+            <button type="button" data-v="5" aria-pressed="false">フォトウェディング ・ 5時間</button>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">開始の時間帯</p>
+          <div class="seg" id="segTod" role="group" aria-label="時間帯">
+            <button type="button" data-v="all" aria-pressed="true">指定なし</button>
+            <button type="button" data-v="am" aria-pressed="false">午前</button>
+            <button type="button" data-v="pm" aria-pressed="false">午後</button>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">探す期間</p>
+          <div class="seg" id="segDays" role="group" aria-label="期間">
+            <button type="button" data-v="7" aria-pressed="false">今後 7日</button>
+            <button type="button" data-v="14" aria-pressed="true">今後 14日</button>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">必要な衣装（ZAICO の在庫を確認）</p>
+          <div class="chk">
+            <label><input type="checkbox" id="cDress" checked> ドレス</label>
+            <label><input type="checkbox" id="cWa"> 和装</label>
+            <label><input type="checkbox" id="cTux" checked> タキシード</label>
+          </div>
+        </div>
+      </div>
+      <div class="run">
+        <button type="button" class="btn acc" id="runBtn">空き候補を出す</button>
+        <span class="note" style="margin:0">定休日（水曜）は除外。営業 9:00–18:00 で計算します。</span>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-k="s1"><span class="dot"></span>スタッフのカレンダーを読み取り（撮影 2名・ヘアメイク 2名）</li>
+        <li data-k="s2"><span class="dot"></span>支度部屋 A・B の予定を読み取り</li>
+        <li data-k="s3"><span class="dot"></span>スタジオの予定を読み取り</li>
+        <li data-k="s4"><span class="dot"></span>ZAICO の在庫から、撮影日に貸し出せる衣装を確認</li>
+        <li data-k="s5"><span class="dot"></span>すべて空いている日時を候補として並べる</li>
+      </ol>
+
+      <div class="res-h">
+        <h3>撮影できる候補 <span id="resCount">6件</span></h3>
+        <span class="sum" id="resSum">14日中・候補の日時を押すと、その日の予定と在庫を表示</span>
+      </div>
+      <div class="cands" id="cands">
+        <!-- JS が動かないときの見本 -->
+        <div class="cand" aria-pressed="true"><div class="d"><b>12/6</b><span>土</span></div><div class="t">10:00–13:00</div><div class="m">撮影 佐藤 ／ ヘアメイク 高橋 ／ 支度部屋A<br><span class="pill ok">ドレス 残2</span><span class="pill ok">タキシード 残3</span></div></div>
+        <div class="cand"><div class="d"><b>12/7</b><span>日</span></div><div class="t">13:00–16:00</div><div class="m">撮影 鈴木 ／ ヘアメイク 田中 ／ 支度部屋B<br><span class="pill ok">ドレス 残1</span><span class="pill ok">タキシード 残2</span></div></div>
+        <div class="cand"><div class="d"><b>12/9</b><span>火</span></div><div class="t">9:00–12:00</div><div class="m">撮影 佐藤 ／ ヘアメイク 田中 ／ 支度部屋A<br><span class="pill ok">ドレス 残3</span><span class="pill warn">タキシード 残1</span></div></div>
+      </div>
+
+      <div class="day" id="day">
+        <h4>この日の予定 <small>（見本）12/6（土）… 色の付いた枠が提案する撮影枠。灰色は既に入っている予定です。</small></h4>
+      </div>
+
+      <div class="zaico" id="zaico"></div>
+
+      <div class="row">
+        <button type="button" class="btn sm" id="chatBtn">候補をチャットに送る（見本）</button>
+        <button type="button" class="btn sm sec" id="sheetBtn">スプレッドシートに書き出す（見本）</button>
+      </div>
+      <div class="chat" id="chat"></div>
+    </div>
+  </section>
+
+  <!-- ③ -->
+  <section id="book">
+    <div class="sec-h">
+      <span class="kicker"><i>3</i>お客様向け ・ 動く見本</span>
+      <h2>相談会の WEB 予約</h2>
+      <p>お客様がサイトから空き枠を選んで予約。確定すると Google カレンダーに予定が入り、確認メールのリンクから日程変更もご自身で行えます。</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <p class="lbl">空き枠を選ぶ（○ が予約できる枠）</p>
+        <div class="slots" id="slots">
+          <div class="dn">日付</div><div class="h">10:00</div><div class="h">13:00</div><div class="h">15:00</div><div class="h">17:00</div>
+          <div class="dn">12/4<small>木</small></div><button class="slot" type="button">○</button><button class="slot" type="button" disabled>×</button><button class="slot" type="button">○</button><button class="slot" type="button">○</button>
+          <div class="dn">12/5<small>金</small></div><button class="slot" type="button">○</button><button class="slot" type="button">○</button><button class="slot" type="button" disabled>×</button><button class="slot" type="button">○</button>
+        </div>
+        <p class="note">所要 60分。前日 18:00 まで WEB から変更・取消できます。</p>
+      </div>
+      <div class="card">
+        <form id="bookForm" novalidate>
+          <div class="picked" id="picked">日時を左の表（スマホでは上の表）から選んでください</div>
+          <div class="f"><label for="bn">お名前</label><input id="bn" type="text" placeholder="サンプル 花子" autocomplete="name"></div>
+          <div class="f"><label for="bt">電話番号</label><input id="bt" type="tel" placeholder="090-0000-0000" autocomplete="tel"></div>
+          <div class="f"><label for="be">メールアドレス</label><input id="be" type="email" placeholder="hanako@example.com" autocomplete="email"></div>
+          <div class="f"><label for="bp">ご希望のプラン</label>
+            <select id="bp"><option>前撮り（洋装）</option><option>前撮り（和装）</option><option>フォトウェディング</option><option>まだ決めていない</option></select></div>
+          <div class="f"><label for="bm">ご要望（任意）</label><textarea id="bm" placeholder="挙式日、気になる衣装など"></textarea></div>
+          <button type="submit" class="btn acc" style="width:100%">この日時で相談会を予約する</button>
+          <div class="done-msg" id="bookDone">送信の動作見本です。実際はここで Google カレンダーに予定が入り、確認メールが届きます。</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ -->
+  <section id="faq">
+    <div class="sec-h">
+      <span class="kicker"><i>4</i>スタッフ向け ・ 動く見本</span>
+      <h2>よくある質問の回答案づくり</h2>
+      <p>お客様の質問を選ぶと、AI が貴社の案内文をもとに回答案を書きます。送るのはスタッフが確認・修正したあと。自動では送信しません。</p>
+    </div>
+    <div class="card">
+      <p class="lbl">お客様からの質問（例）</p>
+      <div class="chips" id="chips">
+        <button type="button" data-i="0" aria-pressed="true">雨の日の撮影はどうなりますか？</button>
+        <button type="button" data-i="1" aria-pressed="false">衣装は何着まで着られますか？</button>
+        <button type="button" data-i="2" aria-pressed="false">写真データはいつ届きますか？</button>
+        <button type="button" data-i="3" aria-pressed="false">両親も同席できますか？</button>
+      </div>
+      <div class="row"><button type="button" class="btn sm acc" id="draftBtn">回答案を作る</button></div>
+      <div class="draft" id="draft"><span class="st">下書き ・ 送信前にスタッフが確認</span><p class="q">Q. 雨の日の撮影はどうなりますか？</p><div id="draftText">お問い合わせありがとうございます。雨天の場合も、スタジオ内での撮影はそのまま実施できます。屋外（ロケーション）を含むプランは、前日 17:00 時点の予報で判断し、延期をご希望の場合は 1 回まで無料で日程を変更いただけます。延期の際は衣装の押さえ直しもこちらで行いますのでご安心ください。ご不明な点があればお気軽にお知らせください。</div></div>
+      <div class="row">
+        <button type="button" class="btn sm" id="sendDraft">確認して送る（見本）</button>
+        <button type="button" class="btn sm sec" id="editDraft">修正する（見本）</button>
+      </div>
+      <p class="note" id="draftNote">回答案の元になる案内文（料金表・FAQ・規約）は貴社からいただき、AI はその範囲の中で書きます。</p>
+    </div>
+  </section>
+
+  <!-- plan -->
+  <section id="plan">
+    <div class="sec-h">
+      <span class="kicker"><i>→</i>ご提案</span>
+      <h2>作るもの・進め方・確認したい点</h2>
+      <p>Google カレンダー・ZAICO はそのまま使います。Gemini の Skill で行っている処理は、新しい仕組みに置き換えられます。</p>
+    </div>
+    <div class="plan">
+      <div class="card full">
+        <p class="lbl">作るもの（①から順に。②〜④は範囲ごとに切り分け可能）</p>
+        <div class="ptbl">
+          <div class="prow"><span class="n">1</span><div><b>撮影日の空き確認・候補提示<span class="pri">最優先</span></b><span>Google Apps Script が各カレンダーを読み、全条件が空く日時を一覧に。出力はスプレッドシート／チャット／この画面のいずれでも。</span></div></div>
+          <div class="prow"><span class="n">2</span><div><b>衣装・小物の空き確認</b><span>ZAICO の API から撮影日の貸出状況を取得し、①の候補と同じ画面に表示。API が使えないプランなら CSV 出力で代替。</span></div></div>
+          <div class="prow"><span class="n">3</span><div><b>相談会予約の WEB 化</b><span>サイトに埋め込める予約フォーム。空き枠はカレンダーから自動取得、予約・変更・取消を本人操作で。確認メール自動送信。</span></div></div>
+          <div class="prow"><span class="n">4</span><div><b>よくある質問の回答案づくり</b><span>貴社のアカウントの API キーで AI を呼び出し、案内文の範囲で回答案を作成。スタッフ確認後に送信。</span></div></div>
+          <div class="prow"><span class="n">5</span><div><b>その他の業務</b><span>ヒアリングで伺い、手順が決まっているもの（リマインド、集計、書類作成など）から自動化の候補を出します。</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="lbl">進め方</p>
+        <ol class="flow">
+          <li><b>現状のヒアリング（オンライン 60分）</b><small>カレンダーの分け方、予約が入る流れ、ZAICO の使い方を確認</small></li>
+          <li><b>①を小さく試作（1〜2週間）</b><small>実際のカレンダーを読む版をお見せし、候補の出し方を調整</small></li>
+          <li><b>現場で 1〜2週間試用 → 仕上げ</b><small>見落としや例外（半日休、ロケ撮影など）を取り込む</small></li>
+          <li><b>スタッフ向け説明と手順書</b><small>画面を見ながら 30分の説明と、A4 数枚の手順書をお渡し</small></li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="lbl">確認したい点</p>
+        <ul class="ask">
+          <li>スタッフ・支度部屋・スタジオの予定は、それぞれ別の Google カレンダーで管理されていますか。</li>
+          <li>ZAICO は API が使えるプランでしょうか（使えない場合は CSV での連携を検討します）。</li>
+          <li>候補の確認は誰が、どの画面で行うことが多いですか（チャット／スプレッドシート／PC のブラウザ）。</li>
+          <li>1 日に並行して撮影できる組数の上限はありますか（支度部屋の数で決まるなど）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">サンプルフォト（仮名）｜この試作ページは応募に添える見本です。社名・人物名・在庫数・予定はすべて架空です。</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function rng(seed){ var t = seed >>> 0; return function(){ t += 0x6D2B79F5; var r = Math.imul(t ^ t >>> 15, 1 | t); r ^= r + Math.imul(r ^ r >>> 7, 61 | r); return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+  var WD = ['日','月','火','水','木','金','土'];
+  var OPEN = 9, CLOSE = 18, HOLIDAY = 3; // 水曜定休
+  var base = new Date(); base.setHours(0,0,0,0);
+  function dateOf(d){ var x = new Date(base); x.setDate(x.getDate() + 1 + d); return x; }
+  function fmt(x){ return (x.getMonth()+1) + '/' + x.getDate(); }
+  function hh(h){ return (h|0) + ':' + (h % 1 ? '30' : '00'); }
+
+  // 資源（カレンダー）
+  var RES = [
+    {id:'cam1', g:'cam', name:'撮影 佐藤', short:'佐藤'},
+    {id:'cam2', g:'cam', name:'撮影 鈴木', short:'鈴木'},
+    {id:'hm1',  g:'hm',  name:'ヘアメイク 高橋', short:'高橋'},
+    {id:'hm2',  g:'hm',  name:'ヘアメイク 田中', short:'田中'},
+    {id:'rA',   g:'room',name:'支度部屋 A', short:'支度部屋A'},
+    {id:'rB',   g:'room',name:'支度部屋 B', short:'支度部屋B'},
+    {id:'st',   g:'studio', name:'スタジオ', short:'スタジオ'}
+  ];
+  var LBL = {cam:['撮影','ロケ撮影','打合せ'], hm:['支度','撮影同行','打合せ'], room:['使用中','使用中','清掃'], studio:['撮影','撮影','機材点検']};
+  var busyCache = {};
+  function busy(d, ri){
+    var k = d + '-' + ri; if (busyCache[k]) return busyCache[k];
+    var r = rng(d * 31 + ri * 7 + 11), out = [], res = RES[ri];
+    if ((res.g === 'cam' || res.g === 'hm') && r() < 0.14) { out.push({s:OPEN, e:CLOSE, l:'休み', off:true}); }
+    else {
+      var n = r() < 0.45 ? 1 : (r() < 0.8 ? 2 : 0);
+      for (var i = 0; i < n; i++) {
+        var s = OPEN + Math.floor(r() * 8), du = 1 + Math.floor(r() * 4), e = Math.min(CLOSE, s + du);
+        var ov = out.some(function(b){ return s < b.e && e > b.s; });
+        if (!ov && e > s) out.push({s:s, e:e, l:LBL[res.g][Math.floor(r() * 3)]});
+      }
+    }
+    busyCache[k] = out; return out;
+  }
+  function free(d, ri, s, e){ return !busy(d, ri).some(function(b){ return s < b.e && e > b.s; }); }
+
+  // 衣装（ZAICO 見本）
+  var ITEMS = [
+    {name:'Aラインドレス（白）', g:'dress', total:3},
+    {name:'カラードレス', g:'dress', total:2},
+    {name:'白無垢', g:'wa', total:1},
+    {name:'色打掛', g:'wa', total:2},
+    {name:'タキシード', g:'tux', total:3},
+    {name:'ブーケ・小物セット', g:'acc', total:4}
+  ];
+  var GN = {dress:'ドレス', wa:'和装', tux:'タキシード', acc:'小物'};
+  function stock(d){
+    return ITEMS.map(function(it, i){
+      var r = rng(d * 13 + i * 5 + 3); var rented = Math.min(it.total, Math.floor(r() * (it.total + 1.2)));
+      return {name:it.name, g:it.g, total:it.total, free:it.total - rented};
+    });
+  }
+  function groupFree(d, g){ return stock(d).filter(function(s){ return s.g === g; }).reduce(function(a, s){ return a + s.free; }, 0); }
+
+  // 状態
+  var st = {dur:3, tod:'all', days:14, sel:0, cands:[]};
+  function req(){ var a = []; if ($('#cDress').checked) a.push('dress'); if ($('#cWa').checked) a.push('wa'); if ($('#cTux').checked) a.push('tux'); return a; }
+
+  function compute(){
+    var out = [], groups = req();
+    for (var d = 0; d < st.days; d++) {
+      var dt = dateOf(d); if (dt.getDay() === HOLIDAY) continue;
+      var per = 0;
+      for (var s = OPEN; s + st.dur <= CLOSE && per < 2; s++) {
+        if (st.tod === 'am' && s >= 12) break;
+        if (st.tod === 'pm' && s < 12) continue;
+        var e = s + st.dur;
+        var cam = RES.findIndex(function(r, i){ return r.g === 'cam' && free(d, i, s, e); });
+        var hm  = RES.findIndex(function(r, i){ return r.g === 'hm'  && free(d, i, s, e); });
+        var rm  = RES.findIndex(function(r, i){ return r.g === 'room' && free(d, i, s, e); });
+        var stu = free(d, 6, s, e);
+        if (cam < 0 || hm < 0 || rm < 0 || !stu) continue;
+        var cos = groups.map(function(g){ return {g:g, free:groupFree(d, g)}; });
+        var ok = cos.every(function(c){ return c.free > 0; });
+        out.push({d:d, dt:dt, s:s, e:e, cam:cam, hm:hm, rm:rm, cos:cos, ok:ok});
+        per++; s = e - 1;
+      }
+    }
+    out.sort(function(a, b){ return (a.ok === b.ok ? 0 : (a.ok ? -1 : 1)) || a.d - b.d || a.s - b.s; });
+    return out;
+  }
+
+  function renderCands(){
+    var c = st.cands, okN = c.filter(function(x){ return x.ok; }).length;
+    $('#resCount').textContent = okN + '件';
+    $('#resSum').textContent = st.days + '日中（定休日を除く）' + (c.length - okN ? '・衣装不足で保留 ' + (c.length - okN) + '件' : '') + '。候補を押すと、その日の予定と在庫を表示';
+    var box = $('#cands');
+    if (!c.length) { box.innerHTML = '<div class="empty">条件に合う空きがありません。期間や時間帯を変えて試してください。</div>'; $('#day').innerHTML = ''; $('#zaico').innerHTML = ''; return; }
+    box.innerHTML = c.map(function(x, i){
+      var pills = x.cos.map(function(co){ var cls = co.free === 0 ? 'ng' : (co.free === 1 ? 'warn' : 'ok'); return '<span class="pill ' + cls + '">' + GN[co.g] + (co.free === 0 ? ' 空きなし' : ' 残' + co.free) + '</span>'; }).join('');
+      return '<button type="button" class="cand" data-i="' + i + '" aria-pressed="' + (i === st.sel) + '">' +
+        '<div class="d"><b>' + fmt(x.dt) + '</b><span>' + WD[x.dt.getDay()] + (x.dt.getDay() === 0 || x.dt.getDay() === 6 ? '・休日' : '') + '</span></div>' +
+        '<div class="t">' + hh(x.s) + '–' + hh(x.e) + (x.ok ? '' : ' <span class="pill warn">衣装要確認</span>') + '</div>' +
+        '<div class="m">' + RES[x.cam].name + ' ／ ' + RES[x.hm].name + ' ／ ' + RES[x.rm].short + '<br>' + pills + '</div></button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.cand'), function(b){
+      b.addEventListener('click', function(){ st.sel = +b.getAttribute('data-i'); renderCands(); });
+    });
+    renderDay(c[st.sel] || c[0]);
+  }
+
+  function renderDay(x){
+    if (!x) return;
+    var W = CLOSE - OPEN, pct = function(h){ return ((h - OPEN) / W * 100).toFixed(2) + '%'; };
+    var html = '<h4>' + fmt(x.dt) + '（' + WD[x.dt.getDay()] + '）の予定 <small>色付きの枠が提案する撮影枠。灰色は既に入っている予定です。</small></h4><div class="tl">';
+    html += '<div></div><div class="hrs">' + [9,11,13,15,17].map(function(h){ return '<span style="left:' + pct(h) + '">' + h + ':00</span>'; }).join('') + '</div>';
+    RES.forEach(function(r, i){
+      var used = (i === x.cam || i === x.hm || i === x.rm || i === 6);
+      html += '<div class="lane-n">' + r.name + '</div><div class="lane">';
+      busy(x.d, i).forEach(function(b){ html += '<div class="blk' + (b.off ? ' off' : '') + '" style="left:' + pct(b.s) + ';width:' + ((b.e - b.s) / W * 100).toFixed(2) + '%">' + b.l + '</div>'; });
+      if (used) html += '<div class="pick" style="left:' + pct(x.s) + ';width:' + ((x.e - x.s) / W * 100).toFixed(2) + '%"></div>';
+      html += '</div>';
+    });
+    html += '</div><div class="leg"><span><i style="background:var(--busy)"></i>予定あり</span><span><i style="background:rgba(184,149,90,.35);border:2px solid var(--acc)"></i>提案する撮影枠</span><span><i style="background:#f3f0e9"></i>空き</span></div>';
+    $('#day').innerHTML = html;
+
+    var sk = stock(x.d);
+    var z = '<h4>衣装・小物の在庫 <small style="font-weight:500;color:var(--mute)">ZAICO 連携の見本 ・ ' + fmt(x.dt) + ' 時点</small></h4><div class="ztbl">';
+    sk.forEach(function(s){
+      var cls = s.free === 0 ? 'zero' : (s.free === 1 ? 'low' : '');
+      z += '<div class="zrow"><span>' + esc(s.name) + ' <small>' + GN[s.g] + '</small></span><b style="color:' + (s.free === 0 ? '#9b3838' : s.free === 1 ? 'var(--warn)' : 'var(--ok)') + '">' + (s.free === 0 ? '空きなし' : '残 ' + s.free + ' / ' + s.total) + '</b><div class="bar"><i class="' + cls + '" style="width:' + (s.free / s.total * 100) + '%"></i></div></div>';
+    });
+    $('#zaico').innerHTML = z + '</div>';
+  }
+
+  function run(){
+    var btn = $('#runBtn'); btn.disabled = true; btn.textContent = '照合中…';
+    var lis = Array.prototype.slice.call(document.querySelectorAll('#steps li'));
+    lis.forEach(function(l){ l.className = ''; });
+    $('#chat').className = 'chat';
+    var i = 0, gap = reduce ? 0 : 380;
+    function step(){
+      if (i > 0) lis[i-1].className = 'done';
+      if (i < lis.length) { lis[i].className = 'doing'; i++; setTimeout(step, gap); return; }
+      st.cands = compute(); st.sel = 0; renderCands();
+      btn.disabled = false; btn.textContent = '空き候補を出す';
+    }
+    step();
+  }
+
+  function seg(id, key, cast){
+    var box = $(id);
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(box.querySelectorAll('button'), function(o){ o.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); st[key] = cast ? +b.getAttribute('data-v') : b.getAttribute('data-v');
+      });
+    });
+  }
+  seg('#segPlan', 'dur', true); seg('#segTod', 'tod', false); seg('#segDays', 'days', true);
+  $('#runBtn').addEventListener('click', run);
+
+  $('#chatBtn').addEventListener('click', function(){
+    var top = st.cands.filter(function(x){ return x.ok; }).slice(0, 3);
+    var body = top.length ? top.map(function(x){ return '・' + fmt(x.dt) + '（' + WD[x.dt.getDay()] + '）' + hh(x.s) + '–' + hh(x.e) + '　' + RES[x.cam].short + '／' + RES[x.hm].short + '／' + RES[x.rm].short; }).join('\n') : '・条件に合う候補がありません';
+    $('#chat').innerHTML = '<div class="bubble"><b>【撮影 空き候補】' + (st.dur === 3 ? '前撮り 3時間' : 'フォトウェディング 5時間') + '</b>' + esc(body) + '\n衣装: ' + req().map(function(g){ return GN[g]; }).join('・') + ' の在庫あり\n→ 詳細はスプレッドシート「空き候補」を参照</div><p class="note ok">送信の動作見本です。実際は Google Chat・LINE WORKS・Slack など、お使いのチャットに投稿します。</p>';
+    $('#chat').className = 'chat show';
+  });
+  $('#sheetBtn').addEventListener('click', function(){
+    var top = st.cands.slice(0, 4);
+    var rows = top.map(function(x){ return fmt(x.dt) + '（' + WD[x.dt.getDay()] + '）\t' + hh(x.s) + '–' + hh(x.e) + '\t' + RES[x.cam].short + '\t' + RES[x.hm].short + '\t' + RES[x.rm].short + '\t' + (x.ok ? '衣装OK' : '衣装要確認'); }).join('\n');
+    $('#chat').innerHTML = '<div class="bubble" style="border-left-color:var(--ok)"><b>シート「空き候補」に書き出し（' + st.cands.length + '行）</b>日付\t時間\t撮影\tヘアメイク\t部屋\t衣装\n' + esc(rows) + (st.cands.length > 4 ? '\n…' : '') + '</div><p class="note ok">送信の動作見本です。実際は Google スプレッドシートに追記し、確認済みの列をスタッフが埋めます。</p>';
+    $('#chat').className = 'chat show';
+  });
+
+  // 初回
+  st.cands = compute(); renderCands();
+
+  // ③ 予約
+  var TIMES = ['10:00','13:00','15:00','17:00'], bk = {sel:null};
+  function renderSlots(){
+    var h = '<div class="dn">日付</div>' + TIMES.map(function(t){ return '<div class="h">' + t + '</div>'; }).join('');
+    for (var d = 0; d < 7; d++) {
+      var dt = dateOf(d), hol = dt.getDay() === HOLIDAY, r = rng(d * 17 + 5);
+      h += '<div class="dn' + (hol ? ' hol' : '') + '">' + fmt(dt) + '<small>' + WD[dt.getDay()] + (hol ? '・定休' : '') + '</small></div>';
+      for (var t = 0; t < 4; t++) {
+        var open = !hol && r() < 0.68, k = d + '-' + t;
+        h += hol ? '<button class="slot closed" type="button" disabled>－</button>' :
+          '<button class="slot" type="button" data-k="' + k + '" data-l="' + fmt(dt) + '（' + WD[dt.getDay()] + '）' + TIMES[t] + '"' + (open ? '' : ' disabled') + ' aria-pressed="' + (bk.sel === k) + '">' + (open ? '○' : '×') + '</button>';
+      }
+    }
+    $('#slots').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('#slots .slot[data-k]'), function(b){
+      b.addEventListener('click', function(){ bk.sel = b.getAttribute('data-k'); bk.label = b.getAttribute('data-l'); renderSlots(); $('#picked').textContent = '選択中: ' + bk.label + '（所要 60分）'; $('#bookDone').className = 'done-msg'; });
+    });
+  }
+  renderSlots();
+  $('#bookForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var m = $('#bookDone');
+    if (!bk.sel) { m.textContent = '先に日時を選んでください（送信の動作見本です）。'; m.className = 'done-msg show'; m.style.background = 'var(--warnbg)'; m.style.color = 'var(--warn)'; return; }
+    m.style.background = ''; m.style.color = '';
+    m.textContent = '送信の動作見本です。実際は ' + bk.label + ' の相談会が Google カレンダーに登録され、' + ($('#be').value || 'ご入力のメール') + ' に確認メール（日程変更リンク付き）が届きます。';
+    m.className = 'done-msg show';
+  });
+
+  // ④ 回答案
+  var QA = [
+    ['雨の日の撮影はどうなりますか？', 'お問い合わせありがとうございます。雨天の場合も、スタジオ内での撮影はそのまま実施できます。屋外（ロケーション）を含むプランは、前日 17:00 時点の予報で判断し、延期をご希望の場合は 1 回まで無料で日程を変更いただけます。延期の際は衣装の押さえ直しもこちらで行いますのでご安心ください。ご不明な点があればお気軽にお知らせください。'],
+    ['衣装は何着まで着られますか？', 'お問い合わせありがとうございます。前撮りプランでは洋装・和装からお好きな 2 着、フォトウェディングプランでは 3 着までお選びいただけます。追加は 1 着 11,000 円（税込）です。衣装は相談会でご試着いただけますので、気になるものがあれば事前にお知らせください。撮影日の在庫も確認してご案内します。'],
+    ['写真データはいつ届きますか？', 'お問い合わせありがとうございます。撮影日から 3 週間前後で、全データをオンラインでお届けします。お急ぎの場合は 1 週間でお渡しする特急仕上げ（5,500 円・税込）もございます。アルバムをご注文の場合は、データ納品後に約 4 週間いただいています。'],
+    ['両親も同席できますか？', 'お問い合わせありがとうございます。ご家族のご同席は歓迎しております。支度部屋の広さの関係で、同席は 4 名様までとさせていただいています。ご家族と一緒のお写真も追加料金なしで数カット撮影できますので、当日スタッフにお申し付けください。']
+  ];
+  var qi = 0, typing = null;
+  Array.prototype.forEach.call(document.querySelectorAll('#chips button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#chips button'), function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true'); qi = +b.getAttribute('data-i');
+      $('#draft .q').textContent = 'Q. ' + QA[qi][0]; $('#draftText').textContent = '「回答案を作る」を押すと、ここに下書きが出ます。'; $('#draftNote').className = 'note';
+      $('#draftNote').textContent = '回答案の元になる案内文（料金表・FAQ・規約）は貴社からいただき、AI はその範囲の中で書きます。';
+    });
+  });
+  $('#draftBtn').addEventListener('click', function(){
+    if (typing) clearInterval(typing);
+    var txt = QA[qi][1], el = $('#draftText'), n = 0;
+    $('#draftNote').className = 'note'; $('#draftNote').textContent = '作成中… 実際は貴社のアカウントの API キーで AI を呼び出します。';
+    if (reduce) { el.textContent = txt; $('#draftNote').textContent = '回答案ができました。内容を確認し、必要なら修正してから送ります。'; return; }
+    el.textContent = '';
+    typing = setInterval(function(){ n += 3; el.textContent = txt.slice(0, n); if (n >= txt.length) { clearInterval(typing); typing = null; $('#draftNote').textContent = '回答案ができました。内容を確認し、必要なら修正してから送ります。'; } }, 24);
+  });
+  $('#sendDraft').addEventListener('click', function(){ $('#draftNote').className = 'note ok'; $('#draftNote').textContent = '送信の動作見本です。実際はスタッフが「送る」を押したときだけ、お客様への返信欄に本文が入ります。'; });
+  $('#editDraft').addEventListener('click', function(){ $('#draftNote').className = 'note'; $('#draftNote').textContent = '修正の動作見本です。実際はこの枠がそのまま編集でき、直した文面で送れます。'; });
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-3e54e025b6?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

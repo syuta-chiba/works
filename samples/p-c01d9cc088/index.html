@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル商事 業務自動化 第一版 — スプレッドシート集計・期日チェック</title>
+<style>
+:root{
+  --g:#166534;--g2:#0f4a27;--gl:#e8f5ec;--gll:#f3faf5;
+  --a:#f59e0b;--al:#fff4dc;
+  --ink:#121a14;--mute:#5f6b63;--line:#dfe6e1;--bg:#f6f8f6;--card:#fff;
+  --red:#b42318;--redl:#fde8e6;
+  --r:14px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--g)}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* 帯 */
+.notice{background:var(--al);border-bottom:2px solid var(--a);color:#6b4a00;font-size:12px;line-height:1.5;padding:7px 16px;text-align:center}
+
+/* ヘッダー */
+.head{background:#fff;border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.brand svg{width:30px;height:30px;flex:none}
+.ver{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+/* ヒーロー */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--gll) 100%);padding:52px 0 44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--g);font-weight:700;font-size:13px;letter-spacing:.06em;margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--a);border-radius:2px}
+.hero h1{font-size:clamp(30px,7.2vw,58px);font-weight:900;line-height:1.18}
+.hero h1 em{font-style:normal;color:var(--g)}
+.lead{margin-top:18px;font-size:clamp(15px,2.4vw,18px);color:#2f3a33;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:#fff;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .08s,background .15s}
+.btn:hover{background:var(--g2);border-color:var(--g2)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--g)}
+.btn.ghost:hover{background:var(--gl)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:14px;border-radius:10px}
+.btn.accent{background:var(--a);border-color:var(--a);color:#1c1300}
+.btn.accent:hover{background:#dd8c05;border-color:#dd8c05}
+.steps{display:grid;grid-template-columns:1fr;gap:10px;margin-top:34px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--mute)}
+
+/* セクション */
+section{padding:48px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sec-h .badge{flex:none;width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px}
+.sec-h h2{font-size:clamp(22px,4.6vw,32px);font-weight:900}
+.sec-p{color:var(--mute);font-size:15px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card+.card{margin-top:14px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:#334039}
+label.f>*{margin-top:6px}
+select,input[type=text],input[type=number],input[type=email],textarea{width:100%;border:1.5px solid #cfd8d2;border-radius:10px;padding:12px 12px;background:#fff;font-size:16px;min-height:48px}
+select:focus,input:focus,textarea:focus{outline:3px solid #bfe3cb;border-color:var(--g)}
+textarea{min-height:170px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;white-space:pre}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.status{margin-top:12px;font-size:14px;color:var(--g);font-weight:700;min-height:1.4em}
+.status.warn{color:var(--red)}
+.hint{font-size:12px;color:var(--mute);margin-top:8px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:14px;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px;background:#fff}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--gll);font-weight:800;color:#28352d;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+tfoot td{font-weight:800;background:#fafcfa}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;line-height:1.6}
+.pill.over{background:var(--redl);color:var(--red)}
+.pill.soon{background:var(--al);color:#7a4b00}
+.pill.ok{background:var(--gl);color:var(--g)}
+
+/* 棒グラフ */
+.bars{margin-top:14px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(64px,120px) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.bar .lab{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:22px;background:#eef2ef;border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--g);border-radius:6px;transition:width .5s ease}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpi{background:var(--gll);border:1px solid #cfe5d6;border-radius:12px;padding:12px 10px;text-align:center}
+.kpi b{display:block;font-size:clamp(20px,5vw,30px);font-weight:900;color:var(--g);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--mute)}
+.kpi.red{background:var(--redl);border-color:#f3c2bd}.kpi.red b{color:var(--red)}
+.kpi.amb{background:var(--al);border-color:#f3d79a}.kpi.amb b{color:#8a5500}
+
+/* 通知プレビュー */
+.mail{margin-top:14px;background:#fbfcfb;border:1px dashed #b9c9bf;border-radius:10px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.note{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6b4a00;background:var(--al);border-radius:8px;padding:5px 10px;margin-top:10px}
+.sent{display:none;margin-top:12px;background:var(--gl);border:1px solid #bfe3cb;border-radius:10px;padding:12px 14px;font-weight:700;color:var(--g);font-size:14px}
+.sent.show{display:block}
+
+/* 本番の流れ */
+.flow{width:100%;height:auto;display:block;margin-top:8px}
+pre.code{margin:14px 0 0;background:#0f1f15;color:#dbeee0;border-radius:12px;padding:16px;font-size:12.5px;line-height:1.6;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre.code .c{color:#7fb48f}pre.code .k{color:#ffd37a}
+
+/* 3 列 */
+.cols{display:grid;grid-template-columns:1fr;gap:14px}
+.cols .card h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+.cols .card h3 i{width:10px;height:10px;border-radius:3px;background:var(--g);display:inline-block}
+.cols .card.b h3 i{background:var(--a)}
+.cols .card.c h3 i{background:#64748b}
+.cols ul{margin:10px 0 0;padding-left:1.2em;font-size:14.5px}
+.cols li{margin:6px 0}
+
+/* フォーム */
+.form .row{margin-top:12px}
+.form .sent{margin-top:14px}
+
+footer{padding:30px 0 40px;color:var(--mute);font-size:12.5px;text-align:center}
+
+@media(min-width:720px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .row.c2{grid-template-columns:1fr 1fr}
+  .row.c3{grid-template-columns:1fr 1fr 1fr}
+  .row.c4{grid-template-columns:2fr 2fr 1.4fr 1fr}
+  .cols{grid-template-columns:repeat(3,1fr)}
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+  .split .card+.card{margin-top:0}
+}
+@media(min-width:1100px){
+  .hero{padding:76px 0 64px}
+  section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){.bar .fl{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="head">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#166534"/><path d="M8 11h16M8 16h16M8 21h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M20 22.5l2.2 2.2L26 20.5" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      サンプル商事 業務自動化
+    </div>
+    <span class="ver">第一版 v0.1 · ブラウザだけで動きます</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Google スプレッドシート × GAS</div>
+    <h1>表を貼るだけで、<br><em>集計と期日チェック</em>が終わる。</h1>
+    <p class="lead">スプレッドシートの表をコピーして貼り付けると、担当者別の集計・グラフ・期日が近い行の抽出・通知メールの下書きまで自動で作ります。本番ではこの処理を GAS が毎朝 8:00 に自動で回し、メールや Slack に届けます。</p>
+    <div class="cta">
+      <button class="btn" type="button" id="btnSampleTop">サンプルの表で試す</button>
+      <a class="btn ghost" href="#input">自分の表を貼って試す</a>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>貼る</b><span>スプレッドシートの範囲をコピーして貼り付け（見出し行つき）</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>選ぶ</b><span>集計する列・日付の列・何日前から知らせるか</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>使う</b><span>集計表の CSV 書き出し、通知文のコピー。設定はこの端末に保存</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><div class="badge">1</div><h2>表を貼り付ける</h2></div>
+    <p class="sec-p">Google スプレッドシートで範囲を選んでコピー（Ctrl+C / ⌘C）し、下の枠に貼り付けてください。タブ区切り・カンマ区切りのどちらも読めます。1 行目を見出しとして扱います。</p>
+    <div class="card">
+      <label class="f" for="src">貼り付け欄
+        <textarea id="src" placeholder="契約ID	顧客名	担当者	月額（円）	更新期日
+C-001	サンプル株式会社A	佐藤	48000	2026-12-15
+…" spellcheck="false"></textarea>
+      </label>
+      <div class="tools">
+        <button class="btn sm" type="button" id="btnSample">サンプルを読み込む</button>
+        <button class="btn sm ghost" type="button" id="btnClear">消す</button>
+      </div>
+      <div class="status" id="st1" aria-live="polite"></div>
+      <p class="hint">貼り付けた内容と設定は、この端末のブラウザ（localStorage）にだけ保存します。サーバーには送りません。</p>
+      <div class="tbl" id="preview">
+        <table>
+          <thead><tr><th>契約ID</th><th>顧客名</th><th>担当者</th><th>種別</th><th class="num">月額（円）</th><th>更新期日</th><th>ステータス</th></tr></thead>
+          <tbody>
+            <tr><td>C-001</td><td>サンプル株式会社A</td><td>佐藤</td><td>保守契約</td><td class="num">48,000</td><td>2026-12-03</td><td>継続中</td></tr>
+            <tr><td>C-002</td><td>サンプル工業B</td><td>鈴木</td><td>ライセンス</td><td class="num">120,000</td><td>2026-12-12</td><td>継続中</td></tr>
+            <tr><td>C-003</td><td>サンプル商店C</td><td>佐藤</td><td>保守契約</td><td class="num">36,000</td><td>2026-12-18</td><td>要確認</td></tr>
+            <tr><td>C-004</td><td>サンプル物流D</td><td>高橋</td><td>保守契約</td><td class="num">52,000</td><td>2026-12-25</td><td>継続中</td></tr>
+            <tr><td>C-005</td><td>サンプル医院E</td><td>鈴木</td><td>サポート</td><td class="num">24,000</td><td>2027-01-08</td><td>継続中</td></tr>
+            <tr><td colspan="7" style="color:#5f6b63;white-space:normal">（サンプル 12 行のうち 5 行を表示。「サンプルを読み込む」で全部読み込みます）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agg">
+  <div class="wrap">
+    <div class="sec-h"><div class="badge">2</div><h2>集計する</h2></div>
+    <p class="sec-p">「何の列ごとに」「どの数字を」「どう」まとめるかを選ぶだけです。本番では集計結果を別シートに書き出し、グラフも自動で更新します。</p>
+    <div class="card">
+      <div class="row c4">
+        <label class="f">まとめる列（グループ）<select id="gcol"></select></label>
+        <label class="f">数字の列<select id="vcol"></select></label>
+        <label class="f">計算<select id="agg"><option value="sum">合計</option><option value="count">件数</option><option value="avg">平均</option><option value="max">最大</option></select></label>
+        <label class="f">並び<select id="sort"><option value="desc">大きい順</option><option value="asc">小さい順</option><option value="name">名前順</option></select></label>
+      </div>
+      <div class="kpis" id="kpis">
+        <div class="kpi"><b>—</b><span>行数</span></div>
+        <div class="kpi"><b>—</b><span>グループ数</span></div>
+        <div class="kpi"><b>—</b><span>合計</span></div>
+      </div>
+      <div class="split" style="margin-top:14px">
+        <div class="card" style="padding:14px">
+          <div style="font-weight:800;font-size:14px">集計表</div>
+          <div class="tbl" id="aggTable" style="margin-top:10px"><table><thead><tr><th>グループ</th><th class="num">件数</th><th class="num">値</th></tr></thead><tbody><tr><td colspan="3" style="color:#5f6b63;white-space:normal">表を貼り付けると、ここに集計が出ます。</td></tr></tbody></table></div>
+          <div class="tools">
+            <button class="btn sm" type="button" id="btnCsv">集計を CSV で書き出す</button>
+            <button class="btn sm ghost" type="button" id="btnCopyAgg">表をコピー（シートに貼れます）</button>
+          </div>
+          <div class="status" id="st2" aria-live="polite"></div>
+        </div>
+        <div class="card" style="padding:14px">
+          <div style="font-weight:800;font-size:14px">グラフ</div>
+          <div class="bars" id="bars"><div class="hint">集計すると棒グラフが出ます。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="due" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><div class="badge">3</div><h2>期日が近い行を見つけて、通知文を作る</h2></div>
+    <p class="sec-p">日付の列と「何日前から」を選ぶと、期限切れ・まもなく・余裕ありに色分けして並べ、そのまま送れる通知文を作ります。本番では GAS が毎朝これを実行し、Gmail・Slack・LINE に自動送信します。</p>
+    <div class="card">
+      <div class="row c3">
+        <label class="f">日付の列<select id="dcol"></select></label>
+        <label class="f">何日前から知らせるか<input type="number" id="days" min="1" max="365" value="30" inputmode="numeric"></label>
+        <label class="f">通知文に載せる列（名前など）<select id="ncol"></select></label>
+      </div>
+      <div class="kpis" id="dueKpis">
+        <div class="kpi red"><b>—</b><span>期限切れ</span></div>
+        <div class="kpi amb"><b>—</b><span>期日まで 7 日以内</span></div>
+        <div class="kpi"><b>—</b><span>期間内の対象</span></div>
+      </div>
+      <div class="tbl" id="dueTable"><table><thead><tr><th>残り</th><th>期日</th><th>内容</th></tr></thead><tbody><tr><td colspan="3" style="color:#5f6b63;white-space:normal">表を貼り付けると、ここに期日が近い行が出ます。</td></tr></tbody></table></div>
+      <div class="mail" id="mail">（通知文のプレビュー）</div>
+      <div class="note">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f59e0b"/><path d="M8 4.5v4.2M8 11.2v.4" stroke="#1c1300" stroke-width="1.8" stroke-linecap="round"/></svg>
+        本番では GAS の時間トリガー（毎朝 8:00）で Gmail / Slack / LINE につなぎます
+      </div>
+      <div class="tools">
+        <button class="btn sm" type="button" id="btnCopyMail">通知文をコピー</button>
+        <button class="btn sm accent" type="button" id="btnSend">今すぐ送る（動作見本）</button>
+      </div>
+      <div class="sent" id="sentMsg">送信の動作見本です。本番では、この文面が担当者のメールと Slack に届きます。</div>
+    </div>
+  </div>
+</section>
+
+<section id="prod">
+  <div class="wrap">
+    <div class="sec-h"><div class="badge">4</div><h2>本番ではこう動きます</h2></div>
+    <p class="sec-p">この画面でやった「貼る → 集計 → 通知」を、スプレッドシートの中で GAS が人の手なしに回します。朝 8:00 に 1 回、約 10 秒で終わります。</p>
+    <div class="card">
+      <svg class="flow" viewBox="0 0 960 300" role="img" aria-label="フォームやシートの入力を GAS が毎朝集計し、集計シートとメール・Slack に届ける流れ">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#166534"/></marker></defs>
+        <g font-family="system-ui,sans-serif">
+          <rect x="20" y="70" width="240" height="160" rx="16" fill="#f3faf5" stroke="#cfe5d6" stroke-width="2"/>
+          <text x="140" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#121a14">入力</text>
+          <text x="140" y="140" text-anchor="middle" font-size="14" fill="#5f6b63">Google フォームの回答</text>
+          <text x="140" y="164" text-anchor="middle" font-size="14" fill="#5f6b63">手入力のシート</text>
+          <text x="140" y="188" text-anchor="middle" font-size="14" fill="#5f6b63">他システムの CSV</text>
+          <line x1="268" y1="150" x2="340" y2="150" stroke="#166534" stroke-width="3" marker-end="url(#ar)"/>
+          <rect x="350" y="50" width="260" height="200" rx="16" fill="#166534"/>
+          <text x="480" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">GAS（自動）</text>
+          <text x="480" y="124" text-anchor="middle" font-size="14" fill="#dbeee0">毎朝 8:00 の時間トリガー</text>
+          <text x="480" y="150" text-anchor="middle" font-size="14" fill="#dbeee0">転記・突き合わせ・集計</text>
+          <text x="480" y="176" text-anchor="middle" font-size="14" fill="#dbeee0">期日チェック・通知文の作成</text>
+          <rect x="400" y="200" width="160" height="30" rx="15" fill="#f59e0b"/>
+          <text x="480" y="221" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1300">人の操作 0 回</text>
+          <line x1="618" y1="110" x2="690" y2="110" stroke="#166534" stroke-width="3" marker-end="url(#ar)"/>
+          <line x1="618" y1="190" x2="690" y2="190" stroke="#166534" stroke-width="3" marker-end="url(#ar)"/>
+          <rect x="700" y="70" width="240" height="70" rx="14" fill="#fff" stroke="#cfe5d6" stroke-width="2"/>
+          <text x="820" y="99" text-anchor="middle" font-size="15" font-weight="800" fill="#121a14">集計シート・グラフ</text>
+          <text x="820" y="122" text-anchor="middle" font-size="13" fill="#5f6b63">自動で更新・履歴も残す</text>
+          <rect x="700" y="160" width="240" height="70" rx="14" fill="#fff" stroke="#cfe5d6" stroke-width="2"/>
+          <text x="820" y="189" text-anchor="middle" font-size="15" font-weight="800" fill="#121a14">メール / Slack / LINE</text>
+          <text x="820" y="212" text-anchor="middle" font-size="13" fill="#5f6b63">期日が近いものだけ通知</text>
+        </g>
+      </svg>
+      <pre class="code"><span class="c">// 本番用 GAS の骨格（この画面の「期日チェック」と同じ処理）</span>
+<span class="c">// 時間トリガー: 毎日 8:00 に notifyUpcoming を実行</span>
+function notifyUpcoming() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(<span class="k">'契約一覧'</span>);
+  const rows  = sheet.getDataRange().getValues().slice(1);   <span class="c">// 見出しを除く</span>
+  const today = new Date(), limitDays = 30;
+  const hits  = rows.filter(r =&gt; (r[5] - today) / 864e5 &lt;= limitDays);
+  if (hits.length === 0) return;
+  MailApp.sendEmail(<span class="k">'tantou@example.com'</span>, <span class="k">'【更新期日】'</span> + hits.length + <span class="k">' 件'</span>, buildBody_(hits));
+  <span class="c">// Slack / LINE は UrlFetchApp で Webhook に POST</span>
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="scope" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><div class="badge">5</div><h2>この第一版の範囲</h2></div>
+    <p class="sec-p">見本ではなく、いま手元の表で使えるものとしてお渡しします。本番に進む時に足すこと、先に確認したいことを分けました。</p>
+    <div class="cols">
+      <div class="card a">
+        <h3><i></i>この第一版でできること</h3>
+        <ul>
+          <li>スプレッドシートからコピーした表の読み込み（タブ・カンマ区切り、見出し自動判定）</li>
+          <li>任意の列ごとの合計・件数・平均・最大と、棒グラフ</li>
+          <li>集計結果の CSV 書き出し、シートに貼れる形でのコピー</li>
+          <li>日付列の自動判定、期限切れ・7 日以内・期間内の色分け</li>
+          <li>通知メール本文の自動作成とコピー</li>
+          <li>貼り付けた表と設定の保存（この端末のブラウザ内）</li>
+        </ul>
+      </div>
+      <div class="card b">
+        <h3><i></i>本番までに足すこと</h3>
+        <ul>
+          <li>GAS 化してスプレッドシートの中で動かす（メニューから 1 クリック、または毎朝自動）</li>
+          <li>Gmail・Slack・LINE への実際の送信と、送信履歴シート</li>
+          <li>フォーム回答や他シートからの自動転記・突き合わせ</li>
+          <li>定型書類（PDF・ドキュメント）の自動作成が必要なら追加</li>
+          <li>使い方の説明書（画面つき）と、設定を変える場所の明示</li>
+        </ul>
+      </div>
+      <div class="card c">
+        <h3><i></i>確認したい点</h3>
+        <ul>
+          <li>最初に自動化したい作業は何か（どのシートで、何を、どの頻度で）</li>
+          <li>通知の送り先はメールか Slack か LINE か。誰に、何時に届くと使いやすいか</li>
+          <li>「人が判断する部分」はどこか（自動で送ってよい範囲と、確認してから送る範囲）</li>
+          <li>1 件ごとの固定報酬での依頼を想定されているか</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-h"><div class="badge">6</div><h2>最初の自動化を決める</h2></div>
+    <p class="sec-p">いま手でやっている作業を 1 つだけ教えてください。それを最初の 1 本にします。</p>
+    <form class="card form" id="form" novalidate>
+      <div class="row c2">
+        <label class="f">いま手でやっている作業<input type="text" id="f1" placeholder="例: 毎週月曜に 3 つのシートを 1 枚にまとめている"></label>
+        <label class="f">頻度<select id="f2"><option>毎日</option><option>毎週</option><option>毎月</option><option>随時（起きたとき）</option></select></label>
+      </div>
+      <div class="row c2">
+        <label class="f">通知の送り先<select id="f3"><option>メール</option><option>Slack</option><option>LINE</option><option>通知は不要</option></select></label>
+        <label class="f">返信先メール<input type="email" id="f4" placeholder="you@example.com"></label>
+      </div>
+      <div class="row">
+        <label class="f">補足（任意）<textarea id="f5" style="min-height:90px;font-family:inherit;white-space:pre-wrap" placeholder="シートの列構成、困っていることなど"></textarea></label>
+      </div>
+      <div class="tools"><button class="btn" type="submit">この内容で相談する</button></div>
+      <div class="sent" id="formSent">送信の動作見本です。本番では、この回答がスプレッドシートに 1 行追加され、担当者に通知が届きます。</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">サンプル商事 業務自動化 第一版 · 社名・人物・数字はすべて仮のものです</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var SAMPLE = [
+    '契約ID\t顧客名\t担当者\t種別\t月額（円）\t更新期日\tステータス',
+    'C-001\tサンプル株式会社A\t佐藤\t保守契約\t48000\t2026-12-03\t継続中',
+    'C-002\tサンプル工業B\t鈴木\tライセンス\t120000\t2026-12-12\t継続中',
+    'C-003\tサンプル商店C\t佐藤\t保守契約\t36000\t2026-12-18\t要確認',
+    'C-004\tサンプル物流D\t高橋\t保守契約\t52000\t2026-12-25\t継続中',
+    'C-005\tサンプル医院E\t鈴木\tサポート\t24000\t2027-01-08\t継続中',
+    'C-006\tサンプル学園F\t高橋\tライセンス\t98000\t2027-01-15\t継続中',
+    'C-007\tサンプル建設G\t佐藤\tサポート\t18000\t2027-01-29\t要確認',
+    'C-008\tサンプル食品H\t田中\t保守契約\t64000\t2027-02-10\t継続中',
+    'C-009\tサンプル印刷I\t田中\tライセンス\t150000\t2027-02-28\t継続中',
+    'C-010\tサンプル不動産J\t高橋\tサポート\t30000\t2027-03-15\t継続中',
+    'C-011\tサンプル運輸K\t鈴木\t保守契約\t42000\t2027-03-31\t解約予定',
+    'C-012\tサンプル設計L\t田中\tサポート\t27000\t2027-04-20\t継続中'
+  ].join('\n');
+
+  var $ = function(id){ return document.getElementById(id); };
+  var src=$('src'), st1=$('st1'), st2=$('st2'), preview=$('preview');
+  var gcol=$('gcol'), vcol=$('vcol'), aggSel=$('agg'), sortSel=$('sort');
+  var dcol=$('dcol'), days=$('days'), ncol=$('ncol');
+  var KEY='sample_autom_v1';
+  var data = null;   // {headers, rows, types}
+  var lastAgg = [];  // [{name,count,value}]
+
+  /* ---------- 読み込み ---------- */
+  function splitLine(line, delim){
+    if(delim==='\t') return line.split('\t');
+    var out=[], cur='', q=false;
+    for(var i=0;i<line.length;i++){
+      var ch=line[i];
+      if(q){
+        if(ch==='"'){ if(line[i+1]==='"'){cur+='"';i++;} else q=false; }
+        else cur+=ch;
+      }else{
+        if(ch==='"') q=true;
+        else if(ch===','){out.push(cur);cur='';}
+        else cur+=ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+  function parse(text){
+    var lines=text.replace(/\r\n?/g,'\n').split('\n').filter(function(l){return l.trim()!=='';});
+    if(lines.length<2) return null;
+    var delim = lines[0].indexOf('\t')>=0 ? '\t' : ',';
+    var headers=splitLine(lines[0],delim).map(function(h,i){h=h.trim();return h||('列'+(i+1));});
+    var rows=[];
+    for(var i=1;i<lines.length;i++){
+      var c=splitLine(lines[i],delim).map(function(s){return s.trim();});
+      while(c.length<headers.length) c.push('');
+      rows.push(c.slice(0,headers.length));
+    }
+    var types=headers.map(function(_,ci){
+      var n=0,d=0,t=0;
+      rows.forEach(function(r){var v=r[ci]; if(v==='')return; t++; if(toNum(v)!==null)n++; if(toDate(v))d++;});
+      if(t===0) return 'text';
+      if(d/t>=0.7) return 'date';
+      if(n/t>=0.7) return 'num';
+      return 'text';
+    });
+    return {headers:headers, rows:rows, types:types};
+  }
+  function toNum(v){
+    if(v==null) return null;
+    var s=String(v).replace(/[,，¥￥円\s%]/g,'');
+    if(s==='' || !/^-?\d+(\.\d+)?$/.test(s)) return null;
+    return parseFloat(s);
+  }
+  function toDate(v){
+    if(!v) return null;
+    var s=String(v).trim(), m;
+    if((m=s.match(/^(\d{4})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})日?/))) return mk(m[1],m[2],m[3]);
+    if((m=s.match(/^(\d{1,2})[\/\-月](\d{1,2})日?$/))) return mk(new Date().getFullYear(),m[1],m[2]);
+    return null;
+    function mk(y,mo,d){ var dt=new Date(+y,+mo-1,+d); return isNaN(dt)?null:dt; }
+  }
+  function fmtN(n){ return Math.round(n*100)/100 .toLocaleString('ja-JP'); }
+  function fmtNum(n){ var r=Math.round(n*100)/100; return r.toLocaleString('ja-JP'); }
+  function fmtD(d){ return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  /* ---------- セレクト ---------- */
+  function fillSelect(sel, idxs, want){
+    var prev = sel.value;
+    sel.innerHTML='';
+    idxs.forEach(function(i){
+      var o=document.createElement('option'); o.value=i; o.textContent=data.headers[i]; sel.appendChild(o);
+    });
+    if(prev!=='' && idxs.indexOf(+prev)>=0) sel.value=prev;
+    else if(want!=null && idxs.indexOf(want)>=0) sel.value=want;
+  }
+  function uniqCount(ci){ var s={}; data.rows.forEach(function(r){s[r[ci]]=1;}); return Object.keys(s).length; }
+  function setupSelects(saved){
+    var all=data.headers.map(function(_,i){return i;});
+    var nums=all.filter(function(i){return data.types[i]==='num';});
+    var dates=all.filter(function(i){return data.types[i]==='date';});
+    var texts=all.filter(function(i){return data.types[i]==='text';});
+    // グループ候補: 文字列で、重複が多い列
+    var g=null, best=Infinity;
+    texts.forEach(function(i){ var u=uniqCount(i); if(u>1 && u<data.rows.length && u<best){best=u;g=i;} });
+    if(g===null && texts.length) g=texts[0];
+    fillSelect(gcol, all, g);
+    fillSelect(vcol, nums.length?nums:all, nums.length?nums[0]:0);
+    fillSelect(dcol, dates.length?dates:all, dates.length?dates[0]:0);
+    // 名前候補: 一意な文字列列
+    var n=null; texts.forEach(function(i){ if(n===null && uniqCount(i)===data.rows.length && !/id|ID|番号/.test(data.headers[i])) n=i; });
+    if(n===null) n=texts.length?texts[0]:0;
+    fillSelect(ncol, all, n);
+    if(saved){
+      ['gcol','vcol','dcol','ncol','agg','sort'].forEach(function(k){ if(saved[k]!=null){ var el=$(k); for(var i=0;i<el.options.length;i++) if(el.options[i].value==saved[k]) el.value=saved[k]; } });
+      if(saved.days) days.value=saved.days;
+    }
+  }
+
+  /* ---------- プレビュー ---------- */
+  function renderPreview(){
+    var h='<table><thead><tr>'+data.headers.map(function(x,i){return '<th'+(data.types[i]==='num'?' class="num"':'')+'>'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>';
+    var show=data.rows.slice(0,8);
+    show.forEach(function(r){
+      h+='<tr>'+r.map(function(v,i){ var t=data.types[i]; if(t==='num'){var n=toNum(v);return '<td class="num">'+(n===null?esc(v):fmtNum(n))+'</td>';} return '<td>'+esc(v)+'</td>'; }).join('')+'</tr>';
+    });
+    if(data.rows.length>show.length) h+='<tr><td colspan="'+data.headers.length+'" style="color:#5f6b63;white-space:normal">…ほか '+(data.rows.length-show.length)+' 行（全 '+data.rows.length+' 行を読み込み済み）</td></tr>';
+    h+='</tbody></table>';
+    preview.innerHTML=h;
+  }
+
+  /* ---------- 集計 ---------- */
+  function aggregate(){
+    if(!data) return;
+    var gi=+gcol.value, vi=+vcol.value, mode=aggSel.value;
+    var groups={}, order=[], total=0, totalCount=0;
+    data.rows.forEach(function(r){
+      var k=r[gi]===''?'（空欄）':r[gi];
+      if(!groups[k]){groups[k]={count:0,sum:0,max:-Infinity,nums:0};order.push(k);}
+      var g=groups[k]; g.count++;
+      var n=toNum(r[vi]); if(n!==null){g.sum+=n;g.nums++;if(n>g.max)g.max=n;total+=n;}
+      totalCount++;
+    });
+    lastAgg=order.map(function(k){
+      var g=groups[k], v;
+      if(mode==='sum')v=g.sum; else if(mode==='count')v=g.count; else if(mode==='avg')v=g.nums?g.sum/g.nums:0; else v=g.nums?g.max:0;
+      return {name:k,count:g.count,value:v};
+    });
+    if(sortSel.value==='desc') lastAgg.sort(function(a,b){return b.value-a.value;});
+    else if(sortSel.value==='asc') lastAgg.sort(function(a,b){return a.value-b.value;});
+    else lastAgg.sort(function(a,b){return a.name.localeCompare(b.name,'ja');});
+
+    var label={sum:'合計',count:'件数',avg:'平均',max:'最大'}[mode];
+    var vname=data.headers[vi];
+    var h='<table><thead><tr><th>'+esc(data.headers[gi])+'</th><th class="num">件数</th><th class="num">'+esc(vname)+' の'+label+'</th></tr></thead><tbody>';
+    var vt=0;
+    lastAgg.forEach(function(a){ vt+=a.value; h+='<tr><td>'+esc(a.name)+'</td><td class="num">'+a.count+'</td><td class="num">'+fmtNum(a.value)+'</td></tr>'; });
+    h+='</tbody><tfoot><tr><td>全体</td><td class="num">'+totalCount+'</td><td class="num">'+(mode==='sum'||mode==='count'?fmtNum(vt):'—')+'</td></tr></tfoot></table>';
+    $('aggTable').innerHTML=h;
+
+    var k=$('kpis').querySelectorAll('.kpi');
+    k[0].innerHTML='<b>'+totalCount+'</b><span>行数</span>';
+    k[1].innerHTML='<b>'+lastAgg.length+'</b><span>'+esc(data.headers[gi])+'の数</span>';
+    k[2].innerHTML='<b>'+fmtNum(total)+'</b><span>'+esc(vname)+'の合計</span>';
+
+    var mx=Math.max.apply(null,lastAgg.map(function(a){return Math.abs(a.value);}).concat([1]));
+    var b='';
+    lastAgg.forEach(function(a){
+      var w=Math.max(2,Math.round(Math.abs(a.value)/mx*100));
+      b+='<div class="bar"><div class="lab" title="'+esc(a.name)+'">'+esc(a.name)+'</div><div class="tr"><div class="fl" style="width:'+w+'%"></div></div><div class="v">'+fmtNum(a.value)+'</div></div>';
+    });
+    $('bars').innerHTML=b||'<div class="hint">集計対象がありません。</div>';
+  }
+
+  /* ---------- 期日 ---------- */
+  function dueCheck(){
+    if(!data) return;
+    var di=+dcol.value, ni=+ncol.value, lim=parseInt(days.value,10); if(!(lim>0)) lim=30;
+    var today=new Date(); today.setHours(0,0,0,0);
+    var items=[], over=0, soon=0, within=0;
+    data.rows.forEach(function(r){
+      var d=toDate(r[di]); if(!d) return;
+      var diff=Math.round((d-today)/864e5);
+      if(diff>lim) return;
+      items.push({diff:diff,date:d,row:r});
+      if(diff<0) over++; else if(diff<=7) soon++; else within++;
+    });
+    items.sort(function(a,b){return a.diff-b.diff;});
+    var k=$('dueKpis').querySelectorAll('.kpi');
+    k[0].innerHTML='<b>'+over+'</b><span>期限切れ</span>';
+    k[1].innerHTML='<b>'+soon+'</b><span>期日まで 7 日以内</span>';
+    k[2].innerHTML='<b>'+(over+soon+within)+'</b><span>'+lim+' 日以内の対象</span>';
+
+    var h='<table><thead><tr><th>残り</th><th>'+esc(data.headers[di])+'</th><th>'+esc(data.headers[ni])+'</th>'+data.headers.map(function(x,i){return (i===di||i===ni)?'':'<th'+(data.types[i]==='num'?' class="num"':'')+'>'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>';
+    if(!items.length) h+='<tr><td colspan="'+(data.headers.length+1)+'" style="white-space:normal;color:#5f6b63">'+lim+' 日以内に期日を迎える行はありません。</td></tr>';
+    items.forEach(function(it){
+      var pill = it.diff<0 ? '<span class="pill over">'+(-it.diff)+' 日超過</span>' : it.diff===0 ? '<span class="pill soon">本日</span>' : it.diff<=7 ? '<span class="pill soon">あと '+it.diff+' 日</span>' : '<span class="pill ok">あと '+it.diff+' 日</span>';
+      h+='<tr><td>'+pill+'</td><td>'+fmtD(it.date)+'</td><td><b>'+esc(it.row[ni])+'</b></td>';
+      it.row.forEach(function(v,i){ if(i===di||i===ni) return; var t=data.types[i]; if(t==='num'){var n=toNum(v); h+='<td class="num">'+(n===null?esc(v):fmtNum(n))+'</td>';} else h+='<td>'+esc(v)+'</td>'; });
+      h+='</tr>';
+    });
+    h+='</tbody></table>';
+    $('dueTable').innerHTML=h;
+
+    var lines=[];
+    lines.push('【'+data.headers[di]+'のお知らせ】'+fmtD(today)+' 時点');
+    lines.push(lim+' 日以内に'+data.headers[di]+'を迎えるものが '+items.length+' 件あります'+(over?'（うち期限切れ '+over+' 件）':'')+'。');
+    lines.push('');
+    items.forEach(function(it){
+      var tag = it.diff<0 ? '期限切れ '+(-it.diff)+' 日' : it.diff===0 ? '本日' : 'あと '+it.diff+' 日';
+      lines.push('・'+it.row[ni]+'　'+data.headers[di]+' '+fmtD(it.date)+'　'+tag);
+    });
+    if(!items.length) lines.push('（該当なし）');
+    lines.push('');
+    lines.push('── このメールは毎朝 8:00 に GAS から自動送信されます（本番）');
+    $('mail').textContent=lines.join('\n');
+  }
+
+  /* ---------- 保存 ---------- */
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({src:src.value,gcol:gcol.value,vcol:vcol.value,dcol:dcol.value,ncol:ncol.value,agg:aggSel.value,sort:sortSel.value,days:days.value}));
+    }catch(e){}
+  }
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+
+  /* ---------- 実行 ---------- */
+  function run(saved, msg){
+    var d=parse(src.value);
+    if(!d){
+      data=null;
+      st1.textContent = src.value.trim() ? '見出し行とデータ行、あわせて 2 行以上を貼り付けてください。' : '';
+      st1.className='status warn';
+      return;
+    }
+    data=d;
+    setupSelects(saved);
+    renderPreview();
+    aggregate();
+    dueCheck();
+    save();
+    var dts=d.types.filter(function(t){return t==='date';}).length, nms=d.types.filter(function(t){return t==='num';}).length;
+    st1.className='status';
+    st1.textContent=(msg||'読み込みました。')+' '+d.rows.length+' 行 × '+d.headers.length+' 列（数字の列 '+nms+'、日付の列 '+dts+'）。';
+  }
+
+  $('btnSample').addEventListener('click',function(){ src.value=SAMPLE; run(null,'サンプルを読み込みました。'); });
+  $('btnSampleTop').addEventListener('click',function(){ src.value=SAMPLE; run(null,'サンプルを読み込みました。'); document.getElementById('input').scrollIntoView({behavior:'smooth',block:'start'}); });
+  $('btnClear').addEventListener('click',function(){ src.value=''; data=null; st1.textContent='消しました。'; st1.className='status'; try{localStorage.removeItem(KEY);}catch(e){} });
+  var timer=null;
+  src.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){ run(null,'読み込みました。'); },250); });
+  src.addEventListener('paste',function(){ setTimeout(function(){ run(null,'貼り付けを読み込みました。'); },0); });
+  [gcol,vcol,aggSel,sortSel].forEach(function(el){ el.addEventListener('change',function(){ aggregate(); save(); }); });
+  [dcol,ncol,days].forEach(function(el){ el.addEventListener('change',function(){ dueCheck(); save(); }); el.addEventListener('input',function(){ dueCheck(); save(); }); });
+
+  function aggTSV(sep){
+    if(!data||!lastAgg.length) return '';
+    var gi=+gcol.value, vi=+vcol.value, label={sum:'合計',count:'件数',avg:'平均',max:'最大'}[aggSel.value];
+    var out=[[data.headers[gi],'件数',data.headers[vi]+'の'+label].join(sep)];
+    lastAgg.forEach(function(a){ out.push([a.name,a.count,Math.round(a.value*100)/100].join(sep)); });
+    return out.join('\n');
+  }
+  $('btnCsv').addEventListener('click',function(){
+    var t=aggTSV(','); if(!t){ st2.textContent='先に表を貼り付けてください。'; st2.className='status warn'; return; }
+    var blob=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='集計_'+fmtD(new Date()).replace(/\//g,'-')+'.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    st2.className='status'; st2.textContent='CSV を書き出しました（Excel でも文字化けしません）。';
+  });
+  function copyText(t, el, okMsg){
+    var done=function(){ el.className='status'; el.textContent=okMsg; };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){fallback();}); } else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done();}catch(e){el.className='status warn';el.textContent='コピーできませんでした。手で選択してコピーしてください。'} ta.remove(); }
+  }
+  $('btnCopyAgg').addEventListener('click',function(){
+    var t=aggTSV('\t'); if(!t){ st2.textContent='先に表を貼り付けてください。'; st2.className='status warn'; return; }
+    copyText(t, st2, 'コピーしました。スプレッドシートのセルに貼り付けると表になります。');
+  });
+  var st3=document.createElement('div'); st3.className='status'; st3.setAttribute('aria-live','polite'); $('btnCopyMail').parentNode.insertAdjacentElement('afterend',st3);
+  $('btnCopyMail').addEventListener('click',function(){
+    if(!data){ st3.className='status warn'; st3.textContent='先に表を貼り付けてください。'; return; }
+    copyText($('mail').textContent, st3, '通知文をコピーしました。');
+  });
+  $('btnSend').addEventListener('click',function(){ $('sentMsg').classList.add('show'); });
+  $('form').addEventListener('submit',function(e){ e.preventDefault(); $('formSent').classList.add('show'); $('formSent').scrollIntoView({behavior:'smooth',block:'nearest'}); });
+
+  /* 起動 */
+  var saved=load();
+  if(saved && saved.src && saved.src.trim()){ src.value=saved.src; run(saved,'前回の内容を復元しました。'); }
+  else { src.value=SAMPLE; run(null,'サンプルを読み込みました。自分の表を貼り付けると置き換わります。'); }
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-c01d9cc088?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

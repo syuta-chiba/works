@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>デジタルスタンプカード（LINE ミニアプリ）第一版 — サンプルカフェ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+:root{
+  --ink:#14332A;      /* 基調: 深い緑 */
+  --ink-2:#1F4A3C;
+  --acc:#E8A33D;      /* アクセント: 琥珀 */
+  --acc-2:#C9862A;
+  --bg:#F6F4EE;
+  --card:#FFFFFF;
+  --txt:#1B1F1D;
+  --mute:#5E6964;
+  --line:#E3E0D7;
+  --ok:#2E7D5B;
+  --ng:#B4452F;
+}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:16px}
+svg{display:block;max-width:100%}
+.note-band{background:#FFF4DF;color:#6B4A12;font-size:12px;line-height:1.5;padding:7px 14px;text-align:center;border-bottom:1px solid #F1DDB4}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.ver{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+
+/* hero */
+.hero{padding:18px 0 40px}
+.hero-grid{display:grid;gap:28px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);background:#E4EFE9;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:clamp(30px,7.4vw,58px);line-height:1.18;font-weight:900;color:var(--ink);letter-spacing:-.01em;margin-bottom:14px}
+h1 .acc{color:var(--acc-2)}
+.lead{font-size:clamp(15px,2.4vw,18px);color:var(--mute);margin-bottom:22px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .08s ease,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--ink);color:#fff}
+.btn-a{background:var(--acc);color:#2B1C06}
+.btn-o{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn-s{background:#fff;color:var(--ink);border-color:var(--line);min-height:44px;padding:0 14px;font-weight:700}
+.btn[disabled],.btn:disabled{opacity:.42;cursor:not-allowed}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fact b{display:block;font-size:22px;color:var(--ink);line-height:1.2}
+.fact span{font-size:12px;color:var(--mute)}
+
+/* phone */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:100%;max-width:380px;background:#0E1F1A;border-radius:42px;padding:12px;box-shadow:0 30px 60px -30px rgba(20,51,42,.55)}
+.screen{background:#F3F6F4;border-radius:32px;overflow:hidden;min-height:620px;display:flex;flex-direction:column}
+.liff-bar{background:var(--ink);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.liff-bar .shop{font-weight:800;font-size:15px}
+.liff-bar .mem{font-size:11px;opacity:.8}
+.liff-tag{font-size:10px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 7px}
+.sc-body{padding:14px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line)}
+.card h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.count{display:flex;align-items:baseline;gap:6px;color:var(--ink);line-height:1}
+.count b{font-size:46px;font-weight:900;letter-spacing:-.02em}
+.count span{font-size:16px;color:var(--mute);font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 10px}
+.st{aspect-ratio:1/1;border-radius:50%;border:2px dashed #CFD8D3;display:grid;place-items:center;background:#FAFBFA;position:relative}
+.st.on{border:2px solid var(--acc);background:var(--acc);animation:pop .25s ease}
+.st.on svg{width:58%;height:58%}
+.st.goal:not(.on)::after{content:"特典";position:absolute;font-size:10px;font-weight:800;color:var(--acc-2)}
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+.next{font-size:13px;color:var(--mute)}
+.next b{color:var(--acc-2)}
+.row{display:flex;gap:8px;align-items:center}
+.row > *{flex:1}
+.in{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--txt)}
+.in:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.sm{font-size:12px;color:var(--mute)}
+.sm.sys{background:#F0F3F1;border-radius:8px;padding:6px 10px;display:inline-block}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFF8EC;border:1px dashed var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+.ticket code{font-weight:900;font-size:18px;color:var(--acc-2);letter-spacing:.08em}
+.ticket.used{background:#F3F3F1;border-color:var(--line);color:var(--mute)}
+.ticket.used code{color:var(--mute)}
+.bubble-wrap{display:flex;gap:8px;align-items:flex-start}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--ink);flex:none;display:grid;place-items:center}
+.bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14px;border:1px solid var(--line);max-width:100%}
+.bubble .t{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.hist{list-style:none;font-size:13px}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist .d{color:var(--mute);flex:none}
+.hist .r{color:var(--acc-2);font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1B1F1D;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;z-index:50;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* sections */
+section{padding:48px 0}
+.sec-h{margin-bottom:22px}
+.sec-h .kicker{margin-bottom:10px}
+h2{font-size:clamp(24px,5.6vw,40px);line-height:1.25;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.sub{color:var(--mute);margin-top:8px;max-width:38em}
+.store{background:var(--ink);color:#fff;border-radius:28px;padding:22px 16px}
+.store h2,.store .sub{color:#fff}
+.store .sub{opacity:.8}
+.store .kicker{background:rgba(255,255,255,.14);color:#fff}
+.store-grid{display:grid;gap:14px;margin-top:20px}
+.panel{background:#fff;color:var(--txt);border-radius:18px;padding:18px}
+.panel h3{font-size:16px;color:var(--ink);font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.panel h3 .n{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#2B1C06;display:grid;place-items:center;font-size:13px;font-weight:900}
+.panel p.sm{margin-bottom:12px}
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;background:#F8F8F5;border-radius:14px;margin-bottom:12px}
+.qr-box svg{width:170px;height:170px}
+.bigcode{font-size:34px;font-weight:900;letter-spacing:.18em;color:var(--ink);line-height:1}
+.exp{font-size:13px;color:var(--mute)}
+.exp.warn{color:var(--ng);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:28px;font-weight:900;line-height:1.1;color:#fff}
+.kpi span{font-size:12px;opacity:.8}
+.field{display:grid;gap:4px;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.field .in{font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* flow */
+.flow{display:grid;gap:10px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.step .ic{width:44px;height:44px;border-radius:12px;background:#E4EFE9;display:grid;place-items:center;margin-bottom:10px}
+.step h3{font-size:16px;color:var(--ink);margin-bottom:4px}
+.step p{font-size:14px;color:var(--mute)}
+.step .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;color:var(--acc-2);background:#FFF4DF;border-radius:999px;padding:2px 9px}
+.arrow{display:flex;justify-content:center;color:var(--mute)}
+
+/* three lists */
+.cols{display:grid;gap:14px}
+.col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.col h3{font-size:17px;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.col h3 i{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block}
+.col.todo h3 i{background:var(--acc)}
+.col.ask h3 i{background:var(--ink)}
+.col ul{list-style:none}
+.col li{padding:7px 0 7px 22px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+.col li:last-child{border-bottom:0}
+.col li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:2px;background:var(--line)}
+.col.done li::before{background:var(--ok)}
+.col.todo li::before{background:var(--acc)}
+.col.ask li::before{background:var(--ink)}
+
+/* timeline */
+.tl{list-style:none;display:grid;gap:0;border-left:3px solid var(--line);margin-left:10px}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.tl li.acc::before{border-color:var(--acc)}
+.tl b{display:block;color:var(--ink);font-size:17px}
+.tl span{font-size:14px;color:var(--mute)}
+.tl .when{display:inline-block;font-size:12px;font-weight:800;color:var(--acc-2);margin-bottom:2px}
+footer{padding:28px 0 46px;text-align:center;color:var(--mute);font-size:12px}
+
+@media (min-width:900px){
+  .hero{padding:36px 0 60px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center}
+  .store{padding:36px}
+  .store-grid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch}
+  .arrow{align-items:center}
+  .arrow svg{transform:rotate(-90deg)}
+  .cols{grid-template-columns:1fr 1fr 1fr}
+  .tl{grid-template-columns:repeat(4,1fr);border-left:0;border-top:3px solid var(--line);margin:14px 0 0;padding-top:0}
+  .tl li{padding:18px 16px 0 0}
+  .tl li::before{left:-2px;top:-10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="note-band">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span>
+      サンプルカフェ スタンプ
+    </div>
+    <span class="ver">第一版 v0.1・ブラウザ内で動作</span>
+  </header>
+</div>
+
+<!-- ===== ファーストビュー ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">LINE ミニアプリ ／ デジタルスタンプカード</span>
+      <h1>紙のスタンプカードを、<br><span class="acc">LINE の中</span>に。</h1>
+      <p class="lead">お客様はアプリを入れずに LINE で開くだけ。スタンプの付与・特典との交換・「貯まりました」通知まで、この第一版で一通り動きます。右の画面はそのまま触れます。</p>
+      <div class="cta">
+        <a class="btn btn-a" href="#customer">お客様の画面を試す</a>
+        <a class="btn btn-o" href="#store">お店の画面を試す</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>2 通り</b><span>付与の方法（店の QR／会員コード）</span></div>
+        <div class="fact"><b>90 秒</b><span>QR コードの有効期限・使い切り</span></div>
+        <div class="fact"><b>0 回</b><span>お客様のアプリ導入・会員登録</span></div>
+      </div>
+    </div>
+
+    <!-- ===== お客様の画面（LIFF） ===== -->
+    <div class="phone-wrap" id="customer">
+      <div class="phone">
+        <div class="screen">
+          <div class="liff-bar">
+            <div>
+              <div class="shop" id="c-shop">サンプルカフェ</div>
+              <div class="mem">会員 ID <span id="c-member">M-2048-7731</span>・LINE 太郎 さん</div>
+            </div>
+            <span class="liff-tag">LIFF 画面</span>
+          </div>
+          <div class="sc-body">
+            <div class="card">
+              <h3>スタンプ</h3>
+              <div class="count"><b id="c-count">3</b><span>/ <span id="c-goal">10</span></span></div>
+              <div class="stamps" id="c-stamps" aria-label="スタンプの一覧">
+                <span class="st on"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1C06" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>
+                <span class="st on"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1C06" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>
+                <span class="st on"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1C06" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>
+                <span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st goal"></span>
+              </div>
+              <p class="next" id="c-next">あと <b>7 個</b>で「ドリンク 1 杯無料」</p>
+            </div>
+
+            <div class="card">
+              <h3>スタンプをもらう</h3>
+              <button class="btn btn-p" style="width:100%" id="c-scan" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18"/></svg>
+                お店の QR を読み取る
+              </button>
+              <p class="sm" style="margin:8px 0 10px">この見本ではカメラの代わりに、お店の画面に出ている QR を読んだことにします。</p>
+              <form class="row" id="c-codeform">
+                <input class="in" id="c-code" inputmode="numeric" maxlength="6" placeholder="6 桁コードを入力" aria-label="お店の 6 桁コード">
+                <button class="btn btn-s" type="submit" style="flex:0 0 auto">付与</button>
+              </form>
+              <button class="btn btn-s" style="width:100%;margin-top:8px" id="c-showqr" type="button">お店に見せる会員 QR を表示</button>
+              <div id="c-memberqr" hidden style="margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:6px">
+                <svg id="c-memberqr-svg" width="150" height="150" viewBox="0 0 25 25" aria-label="会員 QR"></svg>
+                <span class="sm">お店側で読み取る、または会員 ID を入力してもらいます</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>特典</h3>
+              <button class="btn btn-a" style="width:100%" id="c-redeem" type="button" disabled>特典と交換する（<span id="c-goal2">10</span> 個で交換）</button>
+              <div id="c-tickets"></div>
+              <p class="sm" style="margin-top:8px">交換すると 4 桁のチケット番号が出ます。お店の画面で「使用済み」にします。</p>
+            </div>
+
+            <div class="card">
+              <h3>LINE 通知のプレビュー</h3>
+              <div class="bubble-wrap">
+                <span class="avatar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span>
+                <div class="bubble" id="c-notice">サンプルカフェへようこそ。スタンプは 3 / 10 個です。<span class="t">昨日</span></div>
+              </div>
+              <p class="sm sys" style="margin-top:8px">本番では Messaging API でトーク画面に届きます</p>
+            </div>
+
+            <div class="card">
+              <h3>履歴</h3>
+              <ul class="hist" id="c-hist">
+                <li><span>来店スタンプ（QR）</span><span class="d">3 日前</span></li>
+                <li><span>来店スタンプ（QR）</span><span class="d">2 日前</span></li>
+                <li><span>来店スタンプ（会員コード）</span><span class="d">昨日</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== お店の画面 ===== -->
+<section id="store">
+  <div class="wrap">
+    <div class="store">
+      <div class="sec-h">
+        <span class="kicker">お店の画面（スタッフ用・タブレットやスマホ）</span>
+        <h2>付与は 2 通り。<br>どちらも 1 タップで終わります。</h2>
+        <p class="sub">ここで出した QR や付与の操作は、上のお客様画面にそのまま反映されます。この見本では同じブラウザの中で同期しています。</p>
+      </div>
+
+      <div class="kpi">
+        <div><b id="s-today">0</b><span>今日の付与</span></div>
+        <div><b id="s-total">3</b><span>累計スタンプ</span></div>
+        <div><b id="s-open">0</b><span>未使用の特典</span></div>
+      </div>
+
+      <div class="store-grid">
+        <div class="panel">
+          <h3><span class="n">A</span>お店の QR をお客様に読んでもらう</h3>
+          <p class="sm">レジ横に表示。90 秒で切れ、1 回使うと無効になるので、写真を撮って再利用されません。</p>
+          <div class="qr-box">
+            <svg id="s-qr" viewBox="0 0 25 25" aria-label="付与用 QR コード"><rect width="25" height="25" fill="#fff"/><text x="12.5" y="13" font-size="2.2" text-anchor="middle" fill="#5E6964">「新しい QR を出す」を押します</text></svg>
+            <div class="bigcode" id="s-code">------</div>
+            <div class="exp" id="s-exp">まだ発行していません</div>
+          </div>
+          <button class="btn btn-p" style="width:100%" id="s-newcode" type="button">新しい QR を出す</button>
+        </div>
+
+        <div class="panel">
+          <h3><span class="n">B</span>お客様の会員コードで付与</h3>
+          <p class="sm">お客様の会員 QR を読むか、ID を入力して「付与」。読み取りは本番ではカメラで行います。</p>
+          <form id="s-grantform">
+            <div class="field">会員 ID
+              <input class="in" id="s-member" placeholder="M-2048-7731" value="M-2048-7731">
+            </div>
+            <div class="field">付与する数
+              <select class="in" id="s-num"><option value="1">1 個（通常）</option><option value="2">2 個（キャンペーン）</option></select>
+            </div>
+            <button class="btn btn-a" style="width:100%" type="submit">スタンプを付与する</button>
+          </form>
+          <p class="sm" style="margin-top:10px">同じお客様への付与は 1 分あけないと受け付けません（二重付与の防止）。</p>
+        </div>
+
+        <div class="panel">
+          <h3>特典チケットの確認</h3>
+          <p class="sm">お客様が交換した特典です。お渡ししたら「使用済み」にします。</p>
+          <div id="s-tickets"><p class="sm">未使用の特典はありません。</p></div>
+        </div>
+
+        <div class="panel">
+          <h3>設定</h3>
+          <form id="s-settings">
+            <div class="field">お店の名前
+              <input class="in" id="set-shop" value="サンプルカフェ">
+            </div>
+            <div class="two">
+              <div class="field">特典までの個数
+                <select class="in" id="set-goal"><option>5</option><option>8</option><option selected>10</option><option>15</option></select>
+              </div>
+              <div class="field">特典の内容
+                <input class="in" id="set-reward" value="ドリンク 1 杯無料">
+              </div>
+            </div>
+            <button class="btn btn-o" style="width:100%" type="submit">設定を保存</button>
+          </form>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-s" id="s-csv" type="button">履歴を CSV で書き出す</button>
+            <button class="btn btn-s" id="s-reset" type="button">データを初期化</button>
+          </div>
+          <p class="sm sys" style="margin-top:10px">この見本は端末内（localStorage）に保存。本番ではスプレッドシートまたはデータベースに保存します</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 仕組み ===== -->
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="kicker">仕組み</span>
+      <h2>LINE の画面と、裏側のサーバーを分けて作ります。</h2>
+      <p class="sub">画面は LINE の LIFF で作り、スタンプの数や特典はサーバー側で管理します。お客様の端末に大事なデータを置かないので、機種変更でも消えません。</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <span class="tag">LIFF</span>
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14332A" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div>
+        <h3>お客様の LINE</h3>
+        <p>リッチメニューから開く。LINE のログイン情報で本人を判別するので登録不要。</p>
+      </div>
+      <div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+      <div class="step">
+        <span class="tag">Python / GAS</span>
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14332A" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <h3>サーバー</h3>
+        <p>QR の発行と期限、付与、特典交換、二重付与の防止をここで判定。</p>
+      </div>
+      <div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+      <div class="step">
+        <span class="tag">保存</span>
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14332A" stroke-width="2" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></svg></div>
+        <h3>スプレッドシート／DB</h3>
+        <p>会員・付与履歴・特典をそのまま一覧できる。お店の方が Excel 感覚で確認できます。</p>
+      </div>
+      <div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+      <div class="step">
+        <span class="tag">Messaging API</span>
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14332A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+        <h3>通知</h3>
+        <p>「スタンプが貯まりました」「特典の期限が近づいています」をトークに送信。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== できること / 足すこと / 確認したい点 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="kicker">第一版の範囲</span>
+      <h2>いま動くもの、本番までに足すもの。</h2>
+    </div>
+    <div class="cols">
+      <div class="col done">
+        <h3><i></i>この第一版でできること</h3>
+        <ul>
+          <li>スタンプカード画面（個数・残り・特典位置の表示）</li>
+          <li>お店 QR の発行（90 秒・1 回限り）と読み取りによる付与</li>
+          <li>会員 ID を指定した店側からの付与（1 分の二重付与防止）</li>
+          <li>特典との交換、4 桁チケットの発行と使用済み処理</li>
+          <li>お店の名前・特典までの個数・特典内容の設定</li>
+          <li>履歴の表示と CSV 書き出し、端末内への保存</li>
+        </ul>
+      </div>
+      <div class="col todo">
+        <h3><i></i>本番までに足すこと</h3>
+        <ul>
+          <li>LIFF への組み込みと LINE ログインによる本人判別</li>
+          <li>サーバー（Python または GAS）とスプレッドシート／DB への保存</li>
+          <li>カメラでの QR 読み取り（LIFF の scanCodeV2 を利用）</li>
+          <li>Messaging API での通知（貯まった時・特典の期限前）</li>
+          <li>店側画面のスタッフ用ログイン、複数店舗の切り替え</li>
+          <li>リッチメニューの設定と、使い方の説明書（PDF）</li>
+        </ul>
+      </div>
+      <div class="col ask">
+        <h3><i></i>確認したい点</h3>
+        <ul>
+          <li>LINE 公式アカウントと LINE Developers のアカウントはお持ちか。設定からお手伝いするか</li>
+          <li>付与の方法は A（店の QR を読む）と B（会員コード）のどちらを主にするか</li>
+          <li>特典の交換はお客様が押すか、お店側が操作するか</li>
+          <li>保存先はスプレッドシートでよいか（店舗数・来店数の目安）</li>
+          <li>スタンプの有効期限や、1 日 1 回などの付与ルール</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 進め方 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="kicker">進め方</span>
+      <h2>1 月末の納品まで、4 段階で確認しながら進めます。</h2>
+    </div>
+    <ol class="tl">
+      <li class="acc"><span class="when">着手〜1 週目</span><b>要件の確定</b><span>付与方法・特典ルール・保存先を決め、LINE 側のアカウントを準備します。</span></li>
+      <li><span class="when">2 週目</span><b>LIFF で動く試作</b><span>この第一版を LINE の中で開けるようにし、実機でスタンプ付与の流れを確認いただきます。</span></li>
+      <li><span class="when">3〜4 週目</span><b>本実装</b><span>サーバー・保存・通知・店側画面を仕上げ、店頭と同じ条件でテストします。</span></li>
+      <li class="acc"><span class="when">1 月末</span><b>納品と説明</b><span>使い方の説明書を添えて納品。納品後の軽い修正に対応し、継続のご相談も承ります。</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">サンプルカフェ スタンプ（仮）— 第一版 v0.1。画面・文章・数値はすべて仮のものです。</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='sample_stamp_v1';
+  var CODE_TTL=90*1000;      // QR の有効期限
+  var GRANT_GAP=60*1000;     // 同じ会員への再付与の間隔
+  var S;
+  function $(id){return document.getElementById(id);}
+
+  function defaults(){
+    var d=86400000, now=Date.now();
+    return {
+      shop:'サンプルカフェ', goal:10, reward:'ドリンク 1 杯無料',
+      member:'M-2048-7731', stamps:3, tickets:[], store:null, used:[], lastGrant:0,
+      notice:{text:'サンプルカフェへようこそ。スタンプは 3 / 10 個です。', at:now-d},
+      history:[
+        {at:now-3*d, type:'stamp', note:'来店スタンプ（QR）'},
+        {at:now-2*d, type:'stamp', note:'来店スタンプ（QR）'},
+        {at:now-1*d, type:'stamp', note:'来店スタンプ（会員コード）'}
+      ]
+    };
+  }
+  function load(){ try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; } if(!S||!S.goal||!S.history){ S=defaults(); } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function fmt(ts){ var d=new Date(ts); return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+  function rel(ts){
+    var diff=Date.now()-ts, m=Math.floor(diff/60000);
+    if(m<1) return 'いま'; if(m<60) return m+' 分前';
+    var h=Math.floor(m/60); if(h<24) return h+' 時間前';
+    var dd=Math.floor(h/24); if(dd===1) return '昨日'; if(dd<7) return dd+' 日前';
+    return fmt(ts).slice(5,10);
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function dayKey(ts){ var d=new Date(ts); return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); }
+
+  var toastTimer;
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},2600); }
+
+  /* QR 風の図（見本用。本番では実際の QR を生成します） */
+  function hash32(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+  function qrSVG(str){
+    var N=25, seed=hash32(str), out='', x, y;
+    function bit(i){ seed^=seed<<13; seed>>>=0; seed^=seed>>>17; seed^=seed<<5; seed>>>=0; return (seed>>>(i%31))&1; }
+    function finder(ox,oy){
+      for(y=0;y<7;y++)for(x=0;x<7;x++){
+        var on=(x===0||x===6||y===0||y===6)||(x>=2&&x<=4&&y>=2&&y<=4);
+        if(on) out+='<rect x="'+(ox+x)+'" y="'+(oy+y)+'" width="1" height="1"/>';
+      }
+    }
+    function inFinder(x,y){ return (x<8&&y<8)||(x>=N-8&&y<8)||(x<8&&y>=N-8); }
+    for(y=0;y<N;y++)for(x=0;x<N;x++){ if(inFinder(x,y)) continue; if(bit(x*7+y)) out+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'; }
+    finder(0,0); finder(N-7,0); finder(0,N-7);
+    return '<rect width="'+N+'" height="'+N+'" fill="#fff"/><g fill="#14332A">'+out+'</g>';
+  }
+
+  var checkSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#2B1C06" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>';
+
+  function renderCustomer(){
+    $('c-shop').textContent=S.shop; $('c-member').textContent=S.member;
+    $('c-count').textContent=S.stamps; $('c-goal').textContent=S.goal; $('c-goal2').textContent=S.goal;
+    var h=''; for(var i=0;i<S.goal;i++){ var on=i<S.stamps; h+='<span class="st'+(on?' on':'')+(i===S.goal-1?' goal':'')+'">'+(on?checkSVG:'')+'</span>'; }
+    var g=$('c-stamps'); g.innerHTML=h; g.style.gridTemplateColumns='repeat('+(S.goal%5===0?5:(S.goal%4===0?4:5))+',1fr)';
+    var left=S.goal-S.stamps;
+    $('c-next').innerHTML= left>0 ? 'あと <b>'+left+' 個</b>で「'+esc(S.reward)+'」' : '<b>特典と交換できます。</b>下のボタンを押してください';
+    $('c-redeem').disabled = S.stamps<S.goal;
+    var tk=''; S.tickets.slice().reverse().forEach(function(t){ tk+='<div class="ticket'+(t.used?' used':'')+'"><span>'+esc(S.reward)+'<br><span class="sm">'+(t.used?'使用済み '+fmt(t.usedAt):'未使用・'+fmt(t.at)+' 交換')+'</span></span><code>'+t.code+'</code></div>'; });
+    $('c-tickets').innerHTML=tk;
+    $('c-notice').innerHTML=esc(S.notice.text)+'<span class="t">'+rel(S.notice.at)+'</span>';
+    var hs=''; S.history.slice(-6).reverse().forEach(function(e){ hs+='<li><span'+(e.type==='reward'?' class="r"':'')+'>'+esc(e.note)+'</span><span class="d">'+rel(e.at)+'</span></li>'; });
+    $('c-hist').innerHTML=hs||'<li><span class="sm">まだ履歴はありません</span></li>';
+    $('c-memberqr-svg').innerHTML=qrSVG('member:'+S.member);
+  }
+
+  function renderStore(){
+    var today=dayKey(Date.now()), n=0, total=0;
+    S.history.forEach(function(e){ if(e.type==='stamp'){ total+=(e.n||1); if(dayKey(e.at)===today) n+=(e.n||1); } });
+    $('s-today').textContent=n; $('s-total').textContent=total;
+    var open=S.tickets.filter(function(t){return !t.used;});
+    $('s-open').textContent=open.length;
+    var tk='';
+    if(!open.length) tk='<p class="sm">未使用の特典はありません。</p>';
+    open.forEach(function(t){ tk+='<div class="ticket"><span>'+esc(S.reward)+'<br><span class="sm">'+fmt(t.at)+' 交換・会員 '+esc(S.member)+'</span></span><code>'+t.code+'</code><button class="btn btn-s" type="button" data-use="'+t.id+'" style="flex:0 0 auto">使用済み</button></div>'; });
+    $('s-tickets').innerHTML=tk;
+    renderCode();
+  }
+
+  function renderCode(){
+    var c=S.store, exp=$('s-exp');
+    if(!c){ $('s-code').textContent='------'; exp.textContent='まだ発行していません'; exp.className='exp';
+      $('s-qr').innerHTML='<rect width="25" height="25" fill="#fff"/><text x="12.5" y="13" font-size="2.2" text-anchor="middle" fill="#5E6964">「新しい QR を出す」を押します</text>'; return; }
+    var left=Math.ceil((c.exp-Date.now())/1000);
+    $('s-code').textContent=c.code; $('s-qr').innerHTML=qrSVG('grant:'+c.code);
+    if(left<=0){ exp.textContent='期限切れ。新しい QR を出してください'; exp.className='exp warn'; }
+    else { exp.textContent='あと '+left+' 秒有効・1 回使うと無効'; exp.className='exp'+(left<=15?' warn':''); }
+  }
+
+  function renderAll(){ renderCustomer(); renderStore(); }
+
+  function newStoreCode(){
+    var code=String(100000+Math.floor(Math.random()*900000));
+    S.store={code:code, exp:Date.now()+CODE_TTL}; save(); renderCode();
+  }
+
+  function addStamp(n, note){
+    if(S.stamps>=S.goal){ toast('スタンプは満タンです。先に特典と交換してください'); return false; }
+    var add=Math.min(n, S.goal-S.stamps); S.stamps+=add; S.lastGrant=Date.now();
+    S.history.push({at:Date.now(), type:'stamp', n:add, note:note});
+    var left=S.goal-S.stamps;
+    S.notice={at:Date.now(), text: left>0
+      ? S.shop+'でスタンプが '+add+' 個貯まりました。現在 '+S.stamps+' / '+S.goal+' 個。あと '+left+' 個で「'+S.reward+'」です。'
+      : 'スタンプが '+S.goal+' 個貯まりました。「'+S.reward+'」と交換できます。次のご来店でお見せください。'};
+    save(); renderAll(); return true;
+  }
+
+  function applyCode(code, how){
+    code=String(code||'').replace(/\D/g,'');
+    if(code.length!==6){ toast('6 桁のコードを入力してください'); return; }
+    if(S.used.indexOf(code)>=0){ toast('このコードはすでに使われています'); return; }
+    var c=S.store;
+    if(!c||c.code!==code){ toast('コードが一致しません。お店の画面を確かめてください'); return; }
+    if(c.exp<Date.now()){ toast('コードの期限が切れています。お店で新しい QR を出してください'); return; }
+    S.used.push(code); S.store=null;
+    if(addStamp(1,'来店スタンプ（'+how+'）')) toast('スタンプを 1 個付与しました');
+    else { save(); renderCode(); }
+  }
+
+  /* --- お客様側の操作 --- */
+  $('c-scan').addEventListener('click', function(){
+    if(!S.store||S.store.exp<Date.now()){ newStoreCode(); }
+    applyCode(S.store.code,'QR');
+  });
+  $('c-codeform').addEventListener('submit', function(e){ e.preventDefault(); applyCode($('c-code').value,'コード入力'); $('c-code').value=''; });
+  $('c-showqr').addEventListener('click', function(){ var b=$('c-memberqr'); b.hidden=!b.hidden; this.textContent=b.hidden?'お店に見せる会員 QR を表示':'会員 QR を閉じる'; });
+  $('c-redeem').addEventListener('click', function(){
+    if(S.stamps<S.goal) return;
+    S.stamps-=S.goal;
+    var t={id:'T'+Date.now(), code:String(1000+Math.floor(Math.random()*9000)), at:Date.now(), used:false};
+    S.tickets.push(t);
+    S.history.push({at:Date.now(), type:'reward', note:'特典と交換「'+S.reward+'」 No.'+t.code});
+    S.notice={at:Date.now(), text:'「'+S.reward+'」のチケット No.'+t.code+' を発行しました。お店でこの番号をお見せください。'};
+    save(); renderAll(); toast('特典チケット No.'+t.code+' を発行しました');
+  });
+
+  /* --- お店側の操作 --- */
+  $('s-newcode').addEventListener('click', function(){ newStoreCode(); toast('新しい QR を出しました（90 秒有効）'); });
+  $('s-grantform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var id=$('s-member').value.trim().toUpperCase(), n=parseInt($('s-num').value,10)||1;
+    if(id!==S.member){ toast('会員 ID「'+id+'」は見つかりません。この見本の会員は '+S.member+' です'); return; }
+    if(Date.now()-S.lastGrant<GRANT_GAP){ toast('同じお客様への付与は '+Math.ceil((GRANT_GAP-(Date.now()-S.lastGrant))/1000)+' 秒後に可能です'); return; }
+    if(addStamp(n,'来店スタンプ（会員コード）')) toast('会員 '+id+' にスタンプを '+n+' 個付与しました');
+  });
+  $('s-tickets').addEventListener('click', function(e){
+    var b=e.target.closest('[data-use]'); if(!b) return;
+    S.tickets.forEach(function(t){ if(t.id===b.getAttribute('data-use')){ t.used=true; t.usedAt=Date.now(); } });
+    S.history.push({at:Date.now(), type:'use', note:'特典を使用済みにしました'});
+    save(); renderAll(); toast('使用済みにしました');
+  });
+  $('s-settings').addEventListener('submit', function(e){
+    e.preventDefault();
+    S.shop=$('set-shop').value.trim()||'サンプルカフェ';
+    S.goal=parseInt($('set-goal').value,10)||10;
+    S.reward=$('set-reward').value.trim()||'ドリンク 1 杯無料';
+    if(S.stamps>S.goal) S.stamps=S.goal;
+    save(); renderAll(); toast('設定を保存しました');
+  });
+  $('s-csv').addEventListener('click', function(){
+    var rows=[['日時','種類','内容','個数','会員ID']];
+    S.history.forEach(function(e){ rows.push([fmt(e.at), e.type==='stamp'?'付与':(e.type==='reward'?'交換':'使用済み'), e.note, e.n||'', S.member]); });
+    var csv='\uFEFF'+rows.map(function(r){ return r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='stamp_history.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('CSV を書き出しました（'+(rows.length-1)+' 件）');
+  });
+  var resetArmed=false;
+  $('s-reset').addEventListener('click', function(){
+    if(!resetArmed){ resetArmed=true; this.textContent='もう一度押すと初期化します'; this.style.color='#B4452F'; var self=this; setTimeout(function(){ resetArmed=false; self.textContent='データを初期化'; self.style.color=''; },4000); return; }
+    S=defaults(); save(); renderAll(); fillSettings(); resetArmed=false; this.textContent='データを初期化'; this.style.color=''; toast('初期の状態に戻しました');
+  });
+
+  function fillSettings(){ $('set-shop').value=S.shop; $('set-goal').value=String(S.goal); $('set-reward').value=S.reward; $('s-member').value=S.member; }
+
+  load(); fillSettings(); renderAll();
+  setInterval(function(){ if(S.store) renderCode(); }, 1000);
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-75c37d3ef2?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

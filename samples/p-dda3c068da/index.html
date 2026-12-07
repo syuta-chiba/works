@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>企業リサーチ台帳（第一版）｜市区町村×キーワードで6項目を集める</title>
+<style>
+:root{--base:#1b3a5c;--base2:#12283f;--acc:#e8832a;--acc2:#c96a16;--bg:#f4f6f9;--card:#fff;--tx:#1a2330;--mute:#5b6775;--line:#dde3ea;--ok:#1f8a4c;--warn:#b86e00;--dup:#7c4fd0;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;color:var(--tx);background:var(--bg);line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--base)}
+.band{background:#fff7ea;border-bottom:1px solid #f0d6b3;color:#6b4a1b;font-size:12px;line-height:1.5;padding:8px 14px;text-align:center}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--base);letter-spacing:.02em}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 8px;margin-left:4px}
+.topnav{display:none;gap:18px;font-size:14px}
+.topnav a{text-decoration:none;color:var(--mute);font-weight:600}
+.hero{background:linear-gradient(160deg,var(--base2) 0%,var(--base) 60%,#244c78 100%);color:#fff;padding:36px 0 44px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .wrap{display:grid;gap:28px;position:relative;z-index:1}
+.hero .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;color:#ffd7b0;border:1px solid rgba(255,215,176,.5);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.hero h1{font-size:30px;line-height:1.3;font-weight:900;margin:0 0 14px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#ffb469}
+.hero p.lead{font-size:15px;color:#d6e0ec;margin:0 0 18px;max-width:34em}
+.hero ul.pts{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;color:#eaf0f7}
+.hero ul.pts li{display:flex;gap:8px;align-items:flex-start}
+.hero ul.pts svg{width:18px;height:18px;flex:none;margin-top:3px}
+.panel{background:#fff;color:var(--tx);border-radius:var(--r);padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.panel h2{margin:0 0 4px;font-size:17px;font-weight:800}
+.panel .sub{font-size:12px;color:var(--mute);margin:0 0 14px}
+label.f{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfd;color:var(--tx)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--base);background:#fff;box-shadow:0 0 0 3px rgba(27,58,92,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--tx);cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--base);border-color:var(--base);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;min-height:52px;text-decoration:none;transition:transform .08s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-acc{background:var(--acc);color:#fff;width:100%}
+.btn-acc:hover{background:var(--acc2)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--base);font-size:14px;padding:11px 16px;min-height:44px}
+.btn-ghost:hover{border-color:var(--base)}
+.btn-base{background:var(--base);color:#fff;font-size:14px;padding:11px 16px;min-height:44px}
+.btn-base:hover{background:var(--base2)}
+.note{font-size:12px;color:var(--mute);margin:10px 0 0;line-height:1.6}
+.note b{color:var(--tx)}
+details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--base)}
+section{padding:40px 0}
+h2.sec{font-size:24px;font-weight:900;margin:0 0 6px;line-height:1.3;letter-spacing:.01em}
+p.secsub{margin:0 0 22px;color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.steps li{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 8px;font-size:12px;line-height:1.4;text-align:center;color:var(--mute);position:relative;transition:all .25s}
+.steps li b{display:block;font-size:11px;color:var(--base);font-weight:800;margin-bottom:2px}
+.steps li.on{border-color:var(--acc);color:var(--tx);background:#fff6ec}
+.steps li.done{border-color:var(--base);color:var(--tx)}
+.steps li.done b::after{content:" ✓";color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .n{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--mute);margin-top:4px;font-weight:600}
+.stat.ok .n{color:var(--ok)}.stat.warn .n{color:var(--warn)}.stat.dup .n{color:var(--dup)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar .sp{flex:1}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--mute);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:38px}
+.filters button[aria-pressed=true]{background:var(--base);border-color:var(--base);color:#fff}
+.tablewrap{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
+table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+table.ledger th{background:#f0f3f7;color:var(--base);font-weight:800;text-align:left;padding:10px 10px;font-size:12px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+table.ledger td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-all}
+table.ledger tr:last-child td{border-bottom:none}
+table.ledger td[contenteditable]{outline:none;border-radius:6px;cursor:text;min-width:60px}
+table.ledger td[contenteditable]:focus{background:#fff8ee;box-shadow:inset 0 0 0 2px var(--acc)}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.ok{background:#e4f5ea;color:var(--ok)}.tag.warn{background:#fff1dc;color:var(--warn)}.tag.dup{background:#efe8fb;color:var(--dup)}
+.why{display:block;font-size:11px;color:var(--mute);margin-top:4px;white-space:normal}
+.del{font:inherit;font-size:12px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer;min-height:30px}
+.del:hover{color:#b3261e;border-color:#b3261e}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
+.prodnote{margin-top:12px;font-size:12px;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;display:flex;gap:8px;align-items:flex-start}
+.prodnote svg{width:16px;height:16px;flex:none;margin-top:3px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--base2);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:all .25s;max-width:92vw;text-align:center;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.rules{display:grid;gap:12px}
+.rule{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px}
+.rule h3{margin:0 0 6px;font-size:16px;font-weight:800;display:flex;gap:10px;align-items:center}
+.rule h3 span{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--base);color:#fff;font-size:13px;align-items:center;justify-content:center;flex:none}
+.rule p{margin:0;font-size:14px;color:var(--mute)}
+.rule code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f0f3f7;border-radius:4px;padding:1px 6px;color:var(--tx)}
+.ex{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.ex .arrow{color:var(--acc);font-weight:900}
+.ex kbd{font-family:inherit;background:#f7f9fb;border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.three{display:grid;gap:14px}
+.col{background:#fff;border-radius:var(--r);border:1.5px solid var(--line);padding:22px}
+.col h3{margin:0 0 12px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.col h3 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.col.a h3 i{background:var(--ok)}.col.c h3 i{background:var(--base)}
+.col ul{margin:0;padding:0 0 0 1.2em;font-size:14px;color:var(--tx)}
+.col li{margin-bottom:8px}
+.col li small{display:block;color:var(--mute);font-size:12px}
+.pasted{display:none;position:absolute;left:-9999px;top:0}
+footer{padding:28px 0 40px;text-align:center;font-size:12px;color:var(--mute);border-top:1px solid var(--line);margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  table.ledger thead{display:none}
+  table.ledger,table.ledger tbody,table.ledger tr,table.ledger td{display:block;width:100%}
+  table.ledger tr{border-bottom:6px solid #f0f3f7;padding:6px 0}
+  table.ledger td{border-bottom:1px dashed var(--line);padding:8px 14px 8px 112px;position:relative;min-height:36px}
+  table.ledger td::before{content:attr(data-l);position:absolute;left:14px;top:9px;width:90px;font-size:11px;font-weight:800;color:var(--base)}
+  table.ledger td.act{padding-left:14px;text-align:right;border-bottom:none}
+  table.ledger td.act::before{display:none}
+}
+@media (min-width:900px){
+  .topnav{display:flex}
+  .hero{padding:64px 0 72px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}
+  .hero h1{font-size:46px}
+  .hero p.lead{font-size:17px}
+  .panel{padding:28px}
+  section{padding:64px 0}
+  h2.sec{font-size:32px}
+  .steps{grid-template-columns:repeat(8,1fr)}
+  .steps li{font-size:13px;padding:14px 8px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .rules{grid-template-columns:repeat(2,1fr)}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .btn-acc{width:auto;min-width:260px}
+  .table-head{display:flex;justify-content:space-between;align-items:flex-end}
+}
+</style>
+</head>
+<body>
+<div class="band">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="12" height="19" rx="1.5" fill="#1b3a5c"/><rect x="17" y="4" width="12" height="25" rx="1.5" fill="#1b3a5c"/><rect x="6" y="14" width="2.5" height="2.5" fill="#fff"/><rect x="10.5" y="14" width="2.5" height="2.5" fill="#fff"/><rect x="6" y="19" width="2.5" height="2.5" fill="#fff"/><rect x="10.5" y="19" width="2.5" height="2.5" fill="#fff"/><rect x="20" y="8" width="2.5" height="2.5" fill="#fff"/><rect x="24.5" y="8" width="2.5" height="2.5" fill="#fff"/><rect x="20" y="13" width="2.5" height="2.5" fill="#fff"/><rect x="24.5" y="13" width="2.5" height="2.5" fill="#fff"/><rect x="20" y="18" width="2.5" height="2.5" fill="#fff"/><rect x="24.5" y="18" width="2.5" height="2.5" fill="#fff"/><circle cx="26" cy="26" r="5.5" fill="#e8832a"/><path d="M23.3 26l1.9 1.9 3.5-3.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      企業リサーチ台帳<small>第一版</small>
+    </div>
+    <nav class="topnav">
+      <a href="#run">集める</a><a href="#ledger">台帳</a><a href="#rules">入力ルール</a><a href="#next">本番までに</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="run">
+  <div class="wrap">
+    <div>
+      <span class="kicker">建築・不動産 企業リサーチ ／ 6項目収集</span>
+      <h1>市区町村とキーワードを入れると、<em>6項目のリスト</em>ができます。</h1>
+      <p class="lead">Googleマップ上の名称・正式な会社名・電話番号・メールアドレス・公式サイトURL・お問い合わせページURL。公式サイトを優先し、重複と「要確認」に自動で印を付けて、スプレッドシートに貼れる形で出します。</p>
+      <ul class="pts">
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e8832a"/><path d="M6 10l2.6 2.6L14 7.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>電話番号は全角・カッコ混じりでも <b>0XX-000-0000</b> の形に揃えます</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e8832a"/><path d="M6 10l2.6 2.6L14 7.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ポータルサイト・SNS のURLは公式扱いにせず「要確認」にします</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e8832a"/><path d="M6 10l2.6 2.6L14 7.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>同じ電話番号・同じドメインの2件目以降は「重複」にします</li>
+      </ul>
+    </div>
+    <form class="panel" id="form" onsubmit="return false">
+      <h2>検索の指定</h2>
+      <p class="sub">マニュアルで指定される「市区町村 × キーワード」をそのまま入れます。</p>
+      <label class="f" for="region">市区町村</label>
+      <input type="text" id="region" value="サンプル市" placeholder="例：〇〇市 / 〇〇区" autocomplete="off">
+      <label class="f">検索キーワード</label>
+      <div class="chips" id="chips" role="group" aria-label="キーワード">
+        <button type="button" class="chip" aria-pressed="true">工務店</button>
+        <button type="button" class="chip" aria-pressed="false">住宅販売</button>
+        <button type="button" class="chip" aria-pressed="false">住宅会社</button>
+        <button type="button" class="chip" aria-pressed="false">不動産会社</button>
+      </div>
+      <input type="text" id="kwfree" placeholder="他のキーワードを直接入力（任意）" autocomplete="off" style="margin-top:8px">
+      <div style="margin-top:16px"><button type="button" class="btn btn-acc" id="go">検索して6項目を集める</button></div>
+      <p class="note">本番では企業の検索を <b>Google Places API（Google公式）</b>、公式サイトの確認を <b>Pythonの自動取得</b> につなぎます。この画面は仮データで同じ動きを再現しています。</p>
+      <details class="more">
+        <summary>複数の「市区町村 × キーワード」をまとめて実行する</summary>
+        <label class="f" for="batch">1行に1組（市区町村, キーワード）</label>
+        <textarea id="batch" rows="4" placeholder="サンプル市, 工務店&#10;サンプル市, 不動産会社&#10;サンプル町, 住宅販売"></textarea>
+        <div style="margin-top:10px"><button type="button" class="btn btn-base" id="gobatch">まとめて実行して台帳に追加</button></div>
+      </details>
+    </form>
+  </div>
+</section>
+
+<section id="ledger">
+  <div class="wrap">
+    <div class="table-head">
+      <div>
+        <h2 class="sec">台帳</h2>
+        <p class="secsub">募集要項の作業の流れ①〜⑧をそのまま自動化しています。表のセルは直接書き換えられ、内容はこのブラウザに自動保存されます。</p>
+      </div>
+    </div>
+    <ol class="steps" id="steps">
+      <li><b>①</b>市区町村・キーワード確認</li>
+      <li><b>②</b>対象企業を検索</li>
+      <li><b>③</b>該当企業か確認</li>
+      <li><b>④</b>公式サイトを確認</li>
+      <li><b>⑤</b>6項目を調査</li>
+      <li><b>⑥</b>台帳へ入力</li>
+      <li><b>⑦</b>入力内容・URL確認</li>
+      <li><b>⑧</b>1件完了</li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><div class="n" id="s-all">0</div><div class="l">台帳の件数</div></div>
+      <div class="stat ok"><div class="n" id="s-ok">0</div><div class="l">確認済（そのまま納品可）</div></div>
+      <div class="stat warn"><div class="n" id="s-warn">0</div><div class="l">要確認（目で見る）</div></div>
+      <div class="stat dup"><div class="n" id="s-dup">0</div><div class="l">重複（除外候補）</div></div>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">すべて</button>
+        <button type="button" data-f="ok" aria-pressed="false">確認済</button>
+        <button type="button" data-f="warn" aria-pressed="false">要確認</button>
+        <button type="button" data-f="dup" aria-pressed="false">重複</button>
+      </div>
+      <div class="sp"></div>
+      <button type="button" class="btn btn-ghost" id="copy">スプレッドシート用にコピー</button>
+      <button type="button" class="btn btn-ghost" id="csv">CSVを書き出す</button>
+      <button type="button" class="btn btn-ghost" id="clear">台帳を空にする</button>
+    </div>
+    <div class="tablewrap">
+      <table class="ledger" id="table">
+        <thead>
+          <tr><th>指定</th><th>①マップ上の名称</th><th>②正式な会社名</th><th>③電話番号</th><th>④メール</th><th>⑤公式サイトURL</th><th>⑥問い合わせURL</th><th>状態</th><th></th></tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td data-l="指定">サンプル市 × 工務店</td><td data-l="①名称">サンプル工務店</td><td data-l="②正式名">株式会社サンプル工務店</td><td data-l="③電話">043-000-1234</td><td data-l="④メール">info@sample-koumuten.example.jp</td><td data-l="⑤サイト">https://sample-koumuten.example.jp/</td><td data-l="⑥問合せ">https://sample-koumuten.example.jp/contact/</td><td data-l="状態"><span class="tag ok">確認済</span></td><td class="act"></td></tr>
+          <tr><td data-l="指定">サンプル市 × 工務店</td><td data-l="①名称">あおぞら建設</td><td data-l="②正式名">有限会社あおぞら建設</td><td data-l="③電話">043-000-2345</td><td data-l="④メール">なし</td><td data-l="⑤サイト">https://aozora-kensetsu.example.jp/</td><td data-l="⑥問合せ">https://aozora-kensetsu.example.jp/contact/</td><td data-l="状態"><span class="tag ok">確認済</span></td><td class="act"></td></tr>
+          <tr><td data-l="指定">サンプル市 × 工務店</td><td data-l="①名称">あおぞら建設 モデルハウス</td><td data-l="②正式名">有限会社あおぞら建設</td><td data-l="③電話">043-000-2345</td><td data-l="④メール">なし</td><td data-l="⑤サイト">https://aozora-kensetsu.example.jp/</td><td data-l="⑥問合せ">https://aozora-kensetsu.example.jp/contact/</td><td data-l="状態"><span class="tag dup">重複</span><span class="why">電話番号が2件目と同じ</span></td><td class="act"></td></tr>
+          <tr><td data-l="指定">サンプル市 × 工務店</td><td data-l="①名称">みなとホーム</td><td data-l="②正式名">（未確認）</td><td data-l="③電話">043-000-3456</td><td data-l="④メール">なし</td><td data-l="⑤サイト">https://suumo.jp/…（ポータル）</td><td data-l="⑥問合せ">なし</td><td data-l="状態"><span class="tag warn">要確認</span><span class="why">公式サイトが見つからない</span></td><td class="act"></td></tr>
+        </tbody>
+      </table>
+      <div class="empty" id="empty" hidden>台帳は空です。上の「検索して6項目を集める」で追加できます。</div>
+    </div>
+    <div class="prodnote">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1b3a5c"/><path d="M8 7v4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="4.6" r="1" fill="#fff"/></svg>
+      <span>本番では、Googleマップの検索結果は <b>Places API</b>、各社の公式サイト（会社概要・お問い合わせページ）の読み取りは <b>Python</b> で自動化し、結果を <b>Googleスプレッドシート</b> に直接書き込みます。Googleマップ画面の自動操作は規約に反するため行いません。この第一版は仮データで同じ流れを再現しています。</span>
+    </div>
+    <details class="more" style="margin-top:14px">
+      <summary>すでにあるリストと照合して重複を外す（貼り付け）</summary>
+      <label class="f" for="existing">納品済みのスプレッドシートの行をそのまま貼る（タブ区切り・カンマ区切りどちらでも）</label>
+      <textarea id="existing" rows="4" placeholder="株式会社〇〇	043-000-9999	https://example.jp/ …"></textarea>
+      <p class="note">貼った中の電話番号とドメインを覚えて、台帳の同じ会社を「重複」にします。</p>
+    </details>
+  </div>
+</section>
+
+<section id="rules" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="sec">入力ルール（マニュアルに合わせて差し替えます）</h2>
+    <p class="secsub">募集要項の「※」に書かれた決まりを、この第一版では次のように実装しています。実際のマニュアルを見せていただいたら、同じ形で置き換えます。</p>
+    <div class="rules">
+      <div class="rule">
+        <h3><span>③</span>電話番号の表記を揃える</h3>
+        <p>全角数字・カッコ・スペースを取り、半角とハイフンで統一します。桁が10・11桁でないものは「要確認」に印を付けます。</p>
+        <div class="ex"><kbd>０４３（０００）１２３４</kbd><span class="arrow">→</span><kbd>043-000-1234</kbd></div>
+        <div class="ex"><kbd>0120 000 123</kbd><span class="arrow">→</span><kbd>0120-000-123</kbd></div>
+      </div>
+      <div class="rule">
+        <h3><span>④</span>メールは公式サイトにある時だけ</h3>
+        <p>公式サイト上の記載（会社概要・お問い合わせページ・フッター）からだけ拾い、見つからなければ <code>なし</code> と入れます。推測で作らず、ポータル掲載のメールも使いません。</p>
+      </div>
+      <div class="rule">
+        <h3><span>⑤</span>公式サイトを優先する</h3>
+        <p>不動産ポータル・口コミサイト・SNS・地図サービスのURLは公式扱いにしません。公式が見つからない場合は「要確認」として残し、目で確認してから <code>なし</code> にします。</p>
+        <div class="ex"><kbd>suumo.jp / homes.co.jp / athome.co.jp / instagram.com …</kbd><span class="arrow">→</span><kbd>要確認</kbd></div>
+      </div>
+      <div class="rule">
+        <h3><span>重</span>重複企業の扱い</h3>
+        <p>電話番号またはサイトのドメインが一致する会社は、2件目以降を「重複」にして件数から外します。支店・モデルハウスを別件にするかは、マニュアルの指示に合わせます。</p>
+        <div class="ex"><kbd>本社 043-000-2345</kbd><span class="arrow">＝</span><kbd>モデルハウス 043-000-2345</kbd><span class="arrow">→</span><kbd>重複</kbd></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2 class="sec">この第一版でできること・本番までに足すこと</h2>
+    <p class="secsub">まず1地域ぶんを実データで作ってお見せし、形式をご確認いただいてから約2,000件を進めます。</p>
+    <div class="three">
+      <div class="col a">
+        <h3><i></i>この第一版でできること</h3>
+        <ul>
+          <li>市区町村 × キーワードの指定（1組ずつ／まとめて）</li>
+          <li>6項目の表への自動入力と、セルの直接修正</li>
+          <li>電話番号の表記統一、公式サイト判定、重複判定</li>
+          <li>確認済・要確認・重複での絞り込み</li>
+          <li>スプレッドシートへの貼り付け用コピー、CSV書き出し</li>
+          <li>入力内容のブラウザ内自動保存</li>
+        </ul>
+      </div>
+      <div class="col b">
+        <h3><i></i>本番までに足すこと</h3>
+        <ul>
+          <li>企業の検索を Google Places API（公式）につなぐ<small>Googleマップ画面の自動操作は行いません</small></li>
+          <li>公式サイトの会社概要・お問い合わせページを自動で開き、正式名称・メール・URLを取り出す</li>
+          <li>結果を指定のGoogleスプレッドシートへ直接書き込む</li>
+          <li>表記ゆれ・重複の判定にマニュアルの基準を反映する</li>
+          <li>納品前に「要確認」の全件を目で確認する工程</li>
+        </ul>
+      </div>
+      <div class="col c">
+        <h3><i></i>確認したい点</h3>
+        <ul>
+          <li>公式API＋公式サイトの自動確認で進めて問題ないか</li>
+          <li>正式な会社名・電話番号の記録ルール（マニュアル）を契約前に見られるか</li>
+          <li>支店・モデルハウス・同一法人の複数店舗を1件と数えるか</li>
+          <li>対象から外す業種（例：賃貸管理のみ、リフォーム専業）の線引き</li>
+          <li>スプレッドシートの列順と、空欄のときの記入（「なし」「－」など）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>企業リサーチ台帳（第一版）｜画面の社名・電話・URLはすべて仮のものです。</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<textarea class="pasted" id="hiddencopy" aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='research-ledger-v1';
+  var PORTALS=['suumo.jp','homes.co.jp','athome.co.jp','chintai.net','facebook.com','instagram.com','twitter.com','x.com','ekiten.jp','mapion.co.jp','navitime.co.jp','itp.ne.jp','google.com','goo.gl','ameblo.jp','houzz.jp','hotpepper.jp','tabelog.com','yahoo.co.jp','rakuten.co.jp','line.me','youtube.com'];
+  var PARTS=[['サンプル','sample'],['あおぞら','aozora'],['みなと','minato'],['さくら','sakura'],['ひかり','hikari'],['みどり','midori'],['青葉','aoba'],['新生','shinsei'],['大地','daichi'],['こもれび','komorebi'],['つばさ','tsubasa'],['かがやき','kagayaki']];
+  var KINDS={
+    '工務店':[['工務店','koumuten'],['建設','kensetsu'],['ホーム','home'],['建築','kenchiku']],
+    '住宅販売':[['ホーム','home'],['住宅販売','jutaku'],['ハウス','house'],['不動産販売','hanbai']],
+    '住宅会社':[['ホーム','home'],['ハウス','house'],['住宅','jutaku'],['ホームズ','homes']],
+    '不動産会社':[['不動産','fudosan'],['エステート','estate'],['地所','jisho'],['住販','juhan']]
+  };
+  var AREAS=['043','047','048','042','045','044','049','046'];
+
+  var state={rows:[],filter:'all',existing:''};
+  var seq=1;
+
+  function $(id){return document.getElementById(id);}
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+  function toHalf(s){return String(s||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[－‐―ー−]/g,'-').replace(/（/g,'(').replace(/）/g,')');}
+  function normPhone(raw){
+    var s=toHalf(raw).trim();
+    if(!s||s==='なし')return {v:'なし',ok:true,digits:''};
+    var d=s.replace(/\D/g,'');
+    if(d.length===11&&/^0[5789]0/.test(d))return {v:d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7),ok:true,digits:d};
+    if(d.length===10&&/^0120/.test(d))return {v:d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7),ok:true,digits:d};
+    if(d.length===11&&/^0800/.test(d))return {v:d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7),ok:true,digits:d};
+    if(d.length===10&&/^0[36]/.test(d))return {v:d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6),ok:true,digits:d};
+    if(d.length===10)return {v:d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6),ok:true,digits:d};
+    return {v:s,ok:false,digits:d};
+  }
+  function domainOf(url){
+    var s=String(url||'').trim();if(!s||s==='なし')return '';
+    var m=s.replace(/^https?:\/\//i,'').replace(/^www\./i,'').split(/[\/?#]/)[0].toLowerCase();
+    return m;
+  }
+  function isPortal(dom){
+    if(!dom)return false;
+    for(var i=0;i<PORTALS.length;i++){if(dom===PORTALS[i]||dom.slice(-PORTALS[i].length-1)==='.'+PORTALS[i])return true;}
+    return false;
+  }
+
+  function existingKeys(){
+    var keys={};
+    var txt=state.existing||'';
+    txt.split(/\r?\n/).forEach(function(line){
+      line.split(/[\t,]/).forEach(function(cell){
+        var c=cell.trim();if(!c)return;
+        var d=toHalf(c).replace(/\D/g,'');
+        if(d.length>=10&&d.length<=11&&/^0/.test(d))keys['p:'+d]=true;
+        if(/^https?:\/\//i.test(c)||/\.[a-z]{2,}(\/|$)/i.test(c)){var dm=domainOf(c);if(dm&&!isPortal(dm))keys['d:'+dm]=true;}
+      });
+    });
+    return keys;
+  }
+
+  function evaluate(){
+    var seen=existingKeys();
+    var fromExisting=JSON.parse(JSON.stringify(seen));
+    state.rows.forEach(function(r){
+      var reasons=[];var status='ok';
+      var ph=normPhone(r.phone);
+      if(ph.ok&&ph.v!=='なし')r.phone=ph.v;
+      if(!ph.ok)reasons.push('電話番号の桁がルールと違う');
+      var dom=domainOf(r.site);
+      if(r.site&&r.site!=='なし'&&isPortal(dom))reasons.push('公式サイトではなくポータル・SNSのURL');
+      if(!r.site||r.site==='なし')reasons.push('公式サイトが見つからない');
+      if(!r.formal||/未確認/.test(r.formal))reasons.push('正式な会社名が未確認');
+      if(!r.email)r.email='なし';
+      if(!r.contact)r.contact='なし';
+      var pk=ph.digits?'p:'+ph.digits:'';var dk=(dom&&!isPortal(dom))?'d:'+dom:'';
+      var dup=false;
+      if(pk&&seen[pk])dup=true;
+      if(dk&&seen[dk])dup=true;
+      if(dup){status='dup';reasons=[(pk&&fromExisting[pk])||(dk&&fromExisting[dk])?'既存リストに同じ会社がある':'電話番号またはドメインが台帳内の別の行と同じ'];}
+      else{ if(pk)seen[pk]=true; if(dk)seen[dk]=true; if(reasons.length)status='warn'; }
+      r.status=status;r.why=reasons.join('／');
+    });
+  }
+
+  function genRows(region,keyword){
+    var r=rng(hash(region+'|'+keyword));
+    var kinds=KINDS[keyword]||[].concat(KINDS['工務店'],KINDS['不動産会社']);
+    var area=AREAS[Math.floor(r()*AREAS.length)];
+    var used={};
+    function pick(){var p,k,key,guard=0;do{p=PARTS[Math.floor(r()*PARTS.length)];k=kinds[Math.floor(r()*kinds.length)];key=p[0]+k[0];guard++;}while(used[key]&&guard<40);used[key]=true;return {ja:p[0]+k[0],slug:p[1]+'-'+k[1]};}
+    function num(){return String(1000+Math.floor(r()*9000));}
+    function legal(){return r()<0.7?'株式会社':'有限会社';}
+    var rows=[];var c;
+    c=pick();var p0=area+'-000-'+num();
+    rows.push({mapName:c.ja,formal:legal()+c.ja,phone:p0,email:'info@'+c.slug+'.example.jp',site:'https://'+c.slug+'.example.jp/',contact:'https://'+c.slug+'.example.jp/contact/'});
+    c=pick();var n1=num();var lg=legal();var p1raw='０'+area.slice(1).split('').join('')+'－０００－'+n1.replace(/\d/g,function(d){return String.fromCharCode(d.charCodeAt(0)+0xFEE0);});
+    rows.push({mapName:c.ja,formal:lg+c.ja,phone:p1raw,email:'なし',site:'https://'+c.slug+'.example.jp/',contact:'https://'+c.slug+'.example.jp/inquiry/'});
+    var dupOf={mapName:c.ja+' モデルハウス',formal:lg+c.ja,phone:area+'(000)'+n1,email:'なし',site:'https://'+c.slug+'.example.jp/modelhouse/',contact:'https://'+c.slug+'.example.jp/inquiry/'};
+    c=pick();rows.push({mapName:c.ja+' 本社',formal:legal()+c.ja,phone:area+' 000 '+num(),email:'contact@'+c.slug+'.example.jp',site:'https://www.'+c.slug+'.example.jp/',contact:'https://www.'+c.slug+'.example.jp/contact/'});
+    c=pick();rows.push({mapName:c.ja,formal:c.ja+legal(),phone:area+'-000-'+num(),email:'なし',site:'https://'+c.slug+'.example.jp/',contact:'https://'+c.slug+'.example.jp/form/'});
+    rows.push(dupOf);
+    c=pick();rows.push({mapName:c.ja,formal:'（未確認）',phone:area+'-000-'+num(),email:'なし',site:'https://suumo.jp/sample/'+c.slug+'/',contact:'なし'});
+    c=pick();rows.push({mapName:c.ja,formal:'（未確認）',phone:area+'-000-'+num(),email:'なし',site:'なし',contact:'なし'});
+    c=pick();rows.push({mapName:c.ja,formal:legal()+c.ja,phone:area+'-000-'+num().slice(0,2),email:'なし',site:'https://'+c.slug+'.example.jp/',contact:'https://'+c.slug+'.example.jp/contact/'});
+    if(r()<0.5){c=pick();rows.push({mapName:c.ja,formal:legal()+c.ja,phone:'0120-000-'+num().slice(0,3),email:'info@'+c.slug+'.example.jp',site:'https://'+c.slug+'.example.jp/',contact:'https://'+c.slug+'.example.jp/contact/'});}
+    rows.forEach(function(x){x.id=seq++;x.region=region;x.keyword=keyword;});
+    return rows;
+  }
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var TAG={ok:'確認済',warn:'要確認',dup:'重複'};
+  var FIELDS=[['mapName','①名称'],['formal','②正式名'],['phone','③電話'],['email','④メール'],['site','⑤サイト'],['contact','⑥問合せ']];
+
+  function render(){
+    evaluate();
+    var tb=$('tbody');var html='';var shown=0;
+    state.rows.forEach(function(r){
+      if(state.filter!=='all'&&r.status!==state.filter)return;
+      shown++;
+      html+='<tr data-id="'+r.id+'"><td data-l="指定">'+esc(r.region)+' × '+esc(r.keyword)+'</td>';
+      FIELDS.forEach(function(f){html+='<td data-l="'+f[1]+'" contenteditable="true" spellcheck="false" data-k="'+f[0]+'">'+esc(r[f[0]])+'</td>';});
+      html+='<td data-l="状態"><span class="tag '+r.status+'">'+TAG[r.status]+'</span>'+(r.why?'<span class="why">'+esc(r.why)+'</span>':'')+'</td>';
+      html+='<td class="act"><button type="button" class="del" data-del="'+r.id+'">行を削除</button></td></tr>';
+    });
+    tb.innerHTML=html;
+    $('empty').hidden=shown>0;
+    var c={all:state.rows.length,ok:0,warn:0,dup:0};
+    state.rows.forEach(function(r){c[r.status]++;});
+    $('s-all').textContent=c.all;$('s-ok').textContent=c.ok;$('s-warn').textContent=c.warn;$('s-dup').textContent=c.dup;
+    save();
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:state.rows,existing:state.existing,seq:seq}));}catch(e){}}
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.rows){state.rows=d.rows;state.existing=d.existing||'';seq=d.seq||(state.rows.length+1);$('existing').value=state.existing;return true;}}catch(e){}return false;}
+
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2600);}
+
+  var running=false;
+  function runSteps(done){
+    var lis=$('steps').querySelectorAll('li');var i=0;
+    lis.forEach(function(li){li.classList.remove('on','done');});
+    (function next(){
+      if(i>0)lis[i-1].classList.replace('on','done');
+      if(i>=lis.length){done();return;}
+      lis[i].classList.add('on');i++;setTimeout(next,170);
+    })();
+  }
+  function addQuery(region,keyword,cb){
+    var rows=genRows(region,keyword);
+    runSteps(function(){state.rows=state.rows.concat(rows);render();if(cb)cb(rows.length);});
+  }
+  function currentKeyword(){
+    var free=$('kwfree').value.trim();if(free)return free;
+    var on=$('chips').querySelector('[aria-pressed=true]');return on?on.textContent.trim():'工務店';
+  }
+
+  $('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    $('chips').querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');$('kwfree').value='';
+  });
+  $('go').addEventListener('click',function(){
+    if(running)return;
+    var region=$('region').value.trim()||'サンプル市';var kw=currentKeyword();
+    running=true;$('go').textContent='集めています…';
+    addQuery(region,kw,function(n){running=false;$('go').textContent='検索して6項目を集める';toast(region+' × '+kw+'：'+n+'件を台帳に追加しました');
+      if(window.innerWidth<900)$('ledger').scrollIntoView({behavior:'smooth',block:'start'});});
+  });
+  $('gobatch').addEventListener('click',function(){
+    if(running)return;
+    var lines=$('batch').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+    if(!lines.length){toast('1行に「市区町村, キーワード」を入れてください');return;}
+    var pairs=lines.map(function(l){var p=l.split(/[,、\t]/).map(function(x){return x.trim();});return [p[0]||'サンプル市',p[1]||'工務店'];});
+    running=true;var total=0;var i=0;
+    (function next(){
+      if(i>=pairs.length){running=false;toast(pairs.length+'組を実行し、'+total+'件を追加しました');return;}
+      var p=pairs[i++];addQuery(p[0],p[1],function(n){total+=n;next();});
+    })();
+  });
+  $('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    $('filters').querAll=null;
+    $('filters').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');state.filter=b.getAttribute('data-f');render();
+  });
+  $('tbody').addEventListener('click',function(e){
+    var b=e.target.closest('[data-del]');if(!b)return;
+    var id=Number(b.getAttribute('data-del'));state.rows=state.rows.filter(function(r){return r.id!==id;});render();toast('1行を削除しました');
+  });
+  $('tbody').addEventListener('blur',function(e){
+    var td=e.target;if(!td.getAttribute||!td.getAttribute('data-k'))return;
+    var tr=td.closest('tr');var id=Number(tr.getAttribute('data-id'));
+    var row=state.rows.filter(function(r){return r.id===id;})[0];if(!row)return;
+    var val=td.textContent.replace(/\s+/g,' ').trim();
+    if(row[td.getAttribute('data-k')]===val)return;
+    row[td.getAttribute('data-k')]=val;render();
+  },true);
+  $('tbody').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.getAttribute('data-k')){e.preventDefault();e.target.blur();}});
+  $('existing').addEventListener('input',function(){state.existing=this.value;render();});
+  $('clear').addEventListener('click',function(){
+    if(!state.rows.length){toast('台帳はすでに空です');return;}
+    var btn=this;
+    if(btn.getAttribute('data-arm')==='1'){state.rows=[];render();btn.textContent='台帳を空にする';btn.removeAttribute('data-arm');toast('台帳を空にしました');return;}
+    btn.setAttribute('data-arm','1');btn.textContent='もう一度押すと消えます';
+    setTimeout(function(){btn.textContent='台帳を空にする';btn.removeAttribute('data-arm');},3000);
+  });
+
+  var HEAD=['地域','キーワード','①Googleマップ上の名称','②正式な会社名','③電話番号','④メールアドレス','⑤公式WebサイトURL','⑥お問い合わせページURL','状態','備考'];
+  function rowsOut(){return state.rows.filter(function(r){return state.filter==='all'||r.status===state.filter;}).map(function(r){return [r.region,r.keyword,r.mapName,r.formal,r.phone,r.email,r.site,r.contact,TAG[r.status],r.why||''];});}
+  $('copy').addEventListener('click',function(){
+    var lines=[HEAD].concat(rowsOut()).map(function(a){return a.map(function(c){return String(c).replace(/[\t\r\n]/g,' ');}).join('\t');}).join('\n');
+    function ok(){toast('コピーしました。スプレッドシートの A1 を選んで貼り付けてください');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(ok,function(){fallback();});}else fallback();
+    function fallback(){var ta=$('hiddencopy');ta.style.display='block';ta.value=lines;ta.focus();ta.select();try{document.execCommand('copy');ok();}catch(e){toast('コピーできませんでした。CSV書き出しをお使いください');}ta.style.display='none';}
+  });
+  $('csv').addEventListener('click',function(){
+    var csv=[HEAD].concat(rowsOut()).map(function(a){return a.map(function(c){c=String(c);return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\r\n');
+    var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    var d=new Date();a.download='企業リサーチ台帳_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.csv';
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    toast('CSVを書き出しました（Excel・スプレッドシートで開けます）');
+  });
+
+  if(!load()||!state.rows.length){state.rows=genRows('サンプル市','工務店');}
+  render();
+  $('steps').querySelectorAll('li').forEach(function(li){li.classList.add('done');});
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-dda3c068da?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>集計表メーカー（第一版）— 貼り付けるだけで Excel の集計表</title>
+<style>
+:root{--g:#1f5e3f;--g2:#174a31;--gl:#e7f2ec;--ac:#e8732a;--acl:#fdeee4;--ink:#1a1f1c;--mute:#5b6660;--line:#dde4df;--bg:#f6f8f6;--w:#fff;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-text-size-adjust:100%}
+.band{background:#fff8ef;border-bottom:1px solid #f1d9bf;color:#6b4a2b;font-size:12px;padding:6px 14px;text-align:center;line-height:1.5}
+.wrap{width:min(100% - 32px,1120px);margin:0 auto}
+header.top{background:var(--w);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g);letter-spacing:.02em}
+.logo svg{width:26px;height:26px}
+.tag{font-size:12px;color:var(--mute);background:var(--gl);padding:3px 10px;border-radius:999px;font-weight:700}
+.hero{background:linear-gradient(160deg,var(--g) 0%,var(--g2) 100%);color:#fff;padding:40px 0 48px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(28px,7vw,52px);line-height:1.25;font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#ffd4ba}
+.hero p.lead{font-size:16px;opacity:.92;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:800;font-size:16px;border:0;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn-ac{background:var(--ac);color:#fff;box-shadow:0 6px 18px rgba(232,115,42,.35)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-g{background:var(--g);color:#fff}
+.btn-o{background:var(--w);color:var(--g);border:1.5px solid var(--g)}
+.btn-s{min-height:42px;font-size:14px;padding:0 16px;border-radius:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 10px;font-size:13px;line-height:1.45}
+.steps b{display:block;font-size:22px;color:#ffd4ba;font-weight:900}
+.hero .art{display:none}
+.deco{position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+main{padding:28px 0 40px}
+section.card{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(20,40,30,.04)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;font-size:15px;flex:none}
+h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;margin-bottom:6px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+textarea{width:100%;min-height:150px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fbfcfb;resize:vertical;color:var(--ink)}
+textarea:focus,select:focus,input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.stat{font-size:14px;color:var(--mute)}
+.stat b{color:var(--g);font-size:18px}
+.grid{display:grid;gap:12px}
+label.f{display:block;font-size:13px;font-weight:800;color:var(--mute)}
+label.f span{display:block;margin-bottom:5px}
+select,input[type=text]{width:100%;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--w);font-size:15px;color:var(--ink);appearance:auto}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.seg button{min-height:42px;border:1.5px solid var(--line);background:var(--w);border-radius:10px;font-weight:800;font-size:13px;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gl);color:var(--g);border-color:var(--g)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:360px;font-size:14px;background:var(--w);font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:var(--g);color:#fff;font-weight:800;text-align:right;position:sticky;top:0}
+thead th:first-child,tbody th{text-align:left}
+tbody th{font-weight:700;background:#fbfcfb}
+td{text-align:right}
+tr.total th,tr.total td,td.total,th.total{background:var(--gl);font-weight:900;color:var(--g)}
+.bar{display:inline-block;height:8px;background:var(--ac);border-radius:4px;vertical-align:middle;margin-left:8px;opacity:.85}
+.msg{font-size:14px;color:var(--g);min-height:1.4em;margin-top:8px;font-weight:700}
+.msg.err{color:#b4321c}
+.note{font-size:12px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px;border-left:3px solid var(--ac)}
+.three{display:grid;gap:12px}
+.three div{background:var(--bg);border-radius:12px;padding:16px}
+.three h3{font-size:15px;font-weight:900;color:var(--g);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.three ul{padding-left:1.2em;font-size:14px}
+.three li{margin:4px 0}
+.three .todo h3{color:var(--ac)}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px 0 30px}
+.sr{position:absolute;left:-9999px}
+@media(min-width:900px){
+ .hero{padding:72px 0 80px}
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+ .hero .art{display:block}
+ .hero p.lead{font-size:18px}
+ section.card{padding:28px 32px}
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .grid .wide{grid-column:span 2}
+ .three{grid-template-columns:repeat(3,1fr)}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .steps div{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="band">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="top"><div class="wrap">
+ <div class="logo"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="4" fill="#1f5e3f"/><path d="M7 8h12M7 13h12M7 18h12M11 8v10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="14" width="10" height="10" rx="2" fill="#e8732a"/><path d="M16.5 19h5M19 16.5v5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>集計表メーカー</div>
+ <span class="tag">サンプル商事 様向け 第一版</span>
+</div></header>
+
+<section class="hero"><div class="deco"></div><div class="wrap">
+ <div>
+  <h1>Excel の表を貼り付けると、<br><em>集計表が 3 秒</em>でできます。</h1>
+  <p class="lead">支店別・月別・商品別の合計や件数を、数式を書かずに作れます。できた表はそのまま Excel に貼り戻せます。元データを差し替えても、同じ手順で何度でも集計し直せます。</p>
+  <div class="cta">
+   <a class="btn btn-ac" href="#tool">今すぐ試す（サンプル入り）</a>
+   <a class="btn btn-ghost" href="#about">できること・足すこと</a>
+  </div>
+ </div>
+ <div class="art"><svg viewBox="0 0 420 300" width="100%" aria-hidden="true">
+  <rect x="10" y="20" width="180" height="230" rx="12" fill="#fff" opacity=".95"/>
+  <g fill="#dde4df"><rect x="24" y="40" width="150" height="10" rx="3"/><rect x="24" y="60" width="150" height="10" rx="3"/><rect x="24" y="80" width="150" height="10" rx="3"/><rect x="24" y="100" width="150" height="10" rx="3"/><rect x="24" y="120" width="150" height="10" rx="3"/><rect x="24" y="140" width="150" height="10" rx="3"/><rect x="24" y="160" width="150" height="10" rx="3"/><rect x="24" y="180" width="150" height="10" rx="3"/><rect x="24" y="200" width="150" height="10" rx="3"/><rect x="24" y="220" width="150" height="10" rx="3"/></g>
+  <text x="100" y="32" font-size="11" fill="#5b6660" text-anchor="middle" font-weight="700">元データ 1,240 行</text>
+  <path d="M200 135h40" stroke="#ffd4ba" stroke-width="4" stroke-linecap="round"/><path d="M232 125l12 10-12 10" fill="none" stroke="#ffd4ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="250" y="60" width="160" height="150" rx="12" fill="#fff"/>
+  <rect x="250" y="60" width="160" height="26" rx="12" fill="#e8732a"/><rect x="250" y="74" width="160" height="12" fill="#e8732a"/>
+  <text x="330" y="78" font-size="11" fill="#fff" text-anchor="middle" font-weight="800">支店 × 月 の合計</text>
+  <g font-size="10" fill="#1a1f1c" font-weight="700"><text x="262" y="106">東京</text><text x="262" y="130">大阪</text><text x="262" y="154">名古屋</text><text x="262" y="178">福岡</text></g>
+  <g fill="#1f5e3f"><rect x="300" y="98" width="96" height="10" rx="3"/><rect x="300" y="122" width="70" height="10" rx="3"/><rect x="300" y="146" width="50" height="10" rx="3"/><rect x="300" y="170" width="38" height="10" rx="3"/></g>
+  <text x="330" y="202" font-size="11" fill="#5b6660" text-anchor="middle" font-weight="700">集計表 4 行</text>
+ </svg></div>
+</div></section>
+
+<main id="tool"><div class="wrap">
+
+<section class="card">
+ <h2><span class="num">1</span>元データを貼り付ける</h2>
+ <p class="sub">Excel で範囲を選んでコピー → 下の枠に貼り付け。1 行目は見出しとして読みます。CSV ファイルを選んでも読めます。</p>
+ <label class="sr" for="src">元データ</label>
+ <textarea id="src" placeholder="ここに Excel からコピーした表を貼り付けてください" spellcheck="false"></textarea>
+ <div class="row">
+  <button class="btn btn-g btn-s" id="btnParse" type="button">この表を読み込む</button>
+  <button class="btn btn-o btn-s" id="btnSample" type="button">サンプルデータに戻す</button>
+  <span class="btn btn-o btn-s file">CSV ファイルを選ぶ<input type="file" id="file" accept=".csv,.tsv,.txt"></span>
+  <span class="stat" id="stat"></span>
+ </div>
+</section>
+
+<section class="card">
+ <h2><span class="num">2</span>集計の形を選ぶ</h2>
+ <p class="sub">「縦に並べる項目」と「集計する数字」を選ぶだけ。横にも項目を置くとクロス集計になります。</p>
+ <div class="grid">
+  <label class="f"><span>縦に並べる項目（行）</span><select id="rowSel"></select></label>
+  <label class="f"><span>横に並べる項目（列・任意）</span><select id="colSel"></select></label>
+  <label class="f"><span>集計する数字（値）</span><select id="valSel"></select></label>
+  <label class="f"><span>並び順</span><select id="sortSel"><option value="label">項目名の順</option><option value="desc">合計が大きい順</option><option value="asc">合計が小さい順</option></select></label>
+  <div class="wide"><label class="f"><span>集計方法</span></label>
+   <div class="seg" id="aggSeg" role="group" aria-label="集計方法">
+    <button type="button" data-agg="sum" aria-pressed="true">合計</button>
+    <button type="button" data-agg="count" aria-pressed="false">件数</button>
+    <button type="button" data-agg="avg" aria-pressed="false">平均</button>
+    <button type="button" data-agg="max" aria-pressed="false">最大</button>
+    <button type="button" data-agg="min" aria-pressed="false">最小</button>
+   </div>
+  </div>
+  <label class="f"><span>絞り込み（項目）</span><select id="filCol"><option value="">絞り込まない</option></select></label>
+  <label class="f"><span>絞り込み（含む文字）</span><input type="text" id="filVal" placeholder="例: 東京"></label>
+ </div>
+</section>
+
+<section class="card">
+ <h2><span class="num">3</span>集計表</h2>
+ <p class="sub" id="desc">—</p>
+ <div class="row" style="margin-top:0">
+  <button class="btn btn-ac btn-s" id="btnCopy" type="button">Excel 用にコピー</button>
+  <button class="btn btn-o btn-s" id="btnCsv" type="button">CSV で保存</button>
+  <button class="btn btn-o btn-s" id="btnSave" type="button">この設定を記憶</button>
+ </div>
+ <div class="msg" id="msg"></div>
+ <div class="tbl" id="out"></div>
+ <div class="note">コピーした表は Excel で Ctrl+V するとセルに入ります。桁区切りは Excel 側の書式で付けてください（数値のまま渡します）。<br>本番では Excel ファイル（.xlsx）を直接読み、ピボット／SUMIFS 版または Power Query 版としてお手元の Excel に組み込みます。</div>
+</section>
+
+<section class="card" id="about">
+ <h2>この第一版について</h2>
+ <div class="three">
+  <div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#1f5e3f"/><path d="M5 9l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>いまできること</h3>
+   <ul><li>Excel の表を貼り付けて読み込み（CSV も可）</li><li>1 項目の集計、2 項目のクロス集計</li><li>合計・件数・平均・最大・最小、総計の行と列</li><li>文字で絞り込み、大きい順・小さい順に並べ替え</li><li>Excel に貼り戻せる形でコピー、CSV 保存</li><li>データと設定をこのブラウザに記憶（送信しません）</li></ul></div>
+  <div class="todo"><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e8732a"/><path d="M9 5v5M9 12.5v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>本番までに足すこと</h3>
+   <ul><li>.xlsx を直接読む／複数シートの結合</li><li>日付を「月」「四半期」「年度」でまとめる</li><li>集計表を Excel ブックとして出力（罫線・桁区切り付き）</li><li>差し替えて再集計できる Excel 内の仕組み（ピボット／SUMIFS／Power Query）</li><li>検算シート（元データの合計と集計表の合計が一致するか）</li></ul></div>
+  <div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#5b6660"/><path d="M6.8 7a2.3 2.3 0 1 1 3.2 2.1c-.7.4-1 .8-1 1.5M9 13v.3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>確認したい点</h3>
+   <ul><li>元データの形式（Excel か CSV、行数、列の内容）</li><li>欲しい集計表のイメージ（手書きでも、既存の表でも）</li><li>1 回きりか、今後もデータを差し替えて使うか</li><li>集計の単位（支店・月・商品など）と、合計以外に欲しい数字</li></ul></div>
+ </div>
+</section>
+
+</div></main>
+<footer>集計表メーカー 第一版 — データはお使いのブラウザの中だけで処理し、どこにも送りません。</footer>
+
+<script>
+(function(){
+var SAMPLE=[
+"日付\t支店\t商品分類\t担当\t数量\t金額",
+"2026/10/02\t東京\t事務用品\t佐藤\t12\t36000",
+"2026/10/05\t大阪\tOA機器\t鈴木\t2\t184000",
+"2026/10/07\t東京\tOA機器\t佐藤\t1\t98000",
+"2026/10/09\t名古屋\t事務用品\t高橋\t30\t81000",
+"2026/10/12\t福岡\t家具\t田中\t4\t156000",
+"2026/10/15\t東京\t家具\t伊藤\t2\t92000",
+"2026/10/18\t大阪\t事務用品\t鈴木\t18\t50400",
+"2026/10/21\t名古屋\tOA機器\t高橋\t3\t255000",
+"2026/10/25\t福岡\t事務用品\t田中\t9\t24300",
+"2026/10/28\t東京\t事務用品\t伊藤\t25\t70000",
+"2026/11/01\t大阪\t家具\t鈴木\t3\t129000",
+"2026/11/04\t東京\tOA機器\t佐藤\t2\t196000",
+"2026/11/06\t名古屋\t事務用品\t高橋\t15\t42000",
+"2026/11/09\t福岡\tOA機器\t田中\t1\t88000",
+"2026/11/12\t東京\t事務用品\t伊藤\t40\t112000",
+"2026/11/14\t大阪\t事務用品\t鈴木\t22\t61600",
+"2026/11/17\t名古屋\t家具\t高橋\t1\t48000",
+"2026/11/20\t東京\t家具\t佐藤\t5\t235000",
+"2026/11/23\t福岡\t事務用品\t田中\t11\t30800",
+"2026/11/27\t大阪\tOA機器\t鈴木\t4\t372000",
+"2026/12/01\t東京\t事務用品\t伊藤\t16\t44800",
+"2026/12/03\t名古屋\tOA機器\t高橋\t2\t176000",
+"2026/12/05\t大阪\t事務用品\t鈴木\t8\t22400",
+"2026/12/07\t福岡\t家具\t田中\t2\t76000"
+].join("\n");
+
+var $=function(id){return document.getElementById(id)};
+var src=$("src"),stat=$("stat"),out=$("out"),msg=$("msg"),desc=$("desc");
+var rowSel=$("rowSel"),colSel=$("colSel"),valSel=$("valSel"),sortSel=$("sortSel"),filCol=$("filCol"),filVal=$("filVal");
+var header=[],rows=[],numeric=[],agg="sum",lastTsv="",lastCsv="";
+var KEY="shukei_v1";
+
+function parseText(t){
+ t=t.replace(/\r\n?/g,"\n").replace(/^\uFEFF/,"");
+ var delim=t.indexOf("\t")>=0?"\t":",";
+ var res=[],row=[],cell="",q=false,i,c;
+ for(i=0;i<t.length;i++){c=t[i];
+  if(q){ if(c==='"'){ if(t[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+  else if(c==='"'){q=true;}
+  else if(c===delim){row.push(cell);cell="";}
+  else if(c==="\n"){row.push(cell);res.push(row);row=[];cell="";}
+  else cell+=c;
+ }
+ if(cell!==""||row.length){row.push(cell);res.push(row);}
+ res=res.filter(function(r){return r.some(function(x){return String(x).trim()!==""})});
+ return res;
+}
+function toNum(v){
+ if(v==null)return NaN;var s=String(v).trim().replace(/[,¥￥\s]/g,"").replace(/^\((.*)\)$/,"-$1").replace(/%$/,"");
+ if(s==="")return NaN;return Number(s);
+}
+function load(text,quiet){
+ var a=parseText(text||"");
+ if(a.length<2){setMsg("見出し行と 1 行以上のデータが必要です。","err");return false;}
+ header=a[0].map(function(h,i){h=String(h).trim();return h||("列"+(i+1))});
+ rows=a.slice(1).map(function(r){var o=[];for(var i=0;i<header.length;i++)o.push(r[i]==null?"":String(r[i]).trim());return o});
+ numeric=header.map(function(_,ci){var n=0,t=0;rows.forEach(function(r){if(r[ci]!==""){t++;if(!isNaN(toNum(r[ci])))n++}});return t>0&&n/t>=0.8});
+ stat.innerHTML="読み込み: <b>"+rows.length.toLocaleString()+"</b> 行 × <b>"+header.length+"</b> 列";
+ fillSelects();
+ if(!quiet)setMsg("読み込みました。下の集計表が更新されています。");
+ render();return true;
+}
+function opt(sel,items,keep,blankLabel){
+ var cur=keep?sel.value:null;sel.innerHTML="";
+ if(blankLabel){var b=document.createElement("option");b.value="";b.textContent=blankLabel;sel.appendChild(b);}
+ items.forEach(function(it){var o=document.createElement("option");o.value=it.v;o.textContent=it.t;sel.appendChild(o)});
+ if(cur!==null&&[].some.call(sel.options,function(o){return o.value===cur}))sel.value=cur;
+}
+function fillSelects(){
+ var all=header.map(function(h,i){return{v:i,t:h}});
+ var texts=header.map(function(h,i){return{v:i,t:h}}).filter(function(x){return !numeric[x.v]});
+ var nums=header.map(function(h,i){return{v:i,t:h}}).filter(function(x){return numeric[x.v]});
+ opt(rowSel,texts.length?texts:all,true);
+ opt(colSel,texts.length?texts:all,true,"（横には置かない）");
+ opt(valSel,nums.length?nums:all,true);
+ opt(filCol,all,true,"絞り込まない");
+ if(rowSel.selectedIndex<0)rowSel.selectedIndex=0;
+ if(valSel.selectedIndex<0)valSel.selectedIndex=0;
+ if(colSel.value!==""&&colSel.value===rowSel.value)colSel.value="";
+}
+function setMsg(t,cls){msg.textContent=t;msg.className="msg"+(cls?" "+cls:"")}
+function fmt(n){if(n==null||isNaN(n))return"";var r=Math.round(n*100)/100;return r.toLocaleString("ja-JP",{maximumFractionDigits:2})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function compute(){
+ var ri=+rowSel.value,ci=colSel.value===""?-1:+colSel.value,vi=+valSel.value;
+ var fc=filCol.value===""?-1:+filCol.value,fv=filVal.value.trim();
+ var data=rows.filter(function(r){return fc<0||!fv||r[fc].indexOf(fv)>=0});
+ var cells={},rowKeys=[],colKeys=[],seenR={},seenC={};
+ data.forEach(function(r){
+  var rk=r[ri]===""?"（空欄）":r[ri],ck=ci<0?"値":(r[ci]===""?"（空欄）":r[ci]);
+  if(!seenR[rk]){seenR[rk]=1;rowKeys.push(rk)}if(!seenC[ck]){seenC[ck]=1;colKeys.push(ck)}
+  var k=rk+"\u0001"+ck,c=cells[k]||(cells[k]={n:0,s:0,mx:-Infinity,mn:Infinity,cnt:0});
+  c.cnt++;var v=toNum(r[vi]);if(!isNaN(v)){c.n++;c.s+=v;if(v>c.mx)c.mx=v;if(v<c.mn)c.mn=v}
+ });
+ function val(c){if(!c)return null;switch(agg){case"count":return c.cnt;case"avg":return c.n?c.s/c.n:null;case"max":return c.n?c.mx:null;case"min":return c.n?c.mn:null;default:return c.n?c.s:(c.cnt?0:null)}}
+ function merge(list){var m={n:0,s:0,mx:-Infinity,mn:Infinity,cnt:0};list.forEach(function(c){if(!c)return;m.n+=c.n;m.s+=c.s;m.cnt+=c.cnt;if(c.mx>m.mx)m.mx=c.mx;if(c.mn<m.mn)m.mn=c.mn});return m}
+ var coll=new Intl.Collator("ja",{numeric:true});
+ colKeys.sort(coll.compare);
+ var rowTot={};rowKeys.forEach(function(rk){rowTot[rk]=val(merge(colKeys.map(function(ck){return cells[rk+"\u0001"+ck]})))});
+ if(sortSel.value==="label")rowKeys.sort(coll.compare);
+ else rowKeys.sort(function(a,b){var x=rowTot[a]||0,y=rowTot[b]||0;return sortSel.value==="desc"?y-x:x-y});
+ var colTot={};colKeys.forEach(function(ck){colTot[ck]=val(merge(rowKeys.map(function(rk){return cells[rk+"\u0001"+ck]})))});
+ var grand=val(merge(Object.keys(cells).map(function(k){return cells[k]})));
+ return{ri:ri,ci:ci,vi:vi,rowKeys:rowKeys,colKeys:colKeys,get:function(rk,ck){return val(cells[rk+"\u0001"+ck])},rowTot:rowTot,colTot:colTot,grand:grand,n:data.length};
+}
+var AGGN={sum:"合計",count:"件数",avg:"平均",max:"最大",min:"最小"};
+function render(){
+ if(!header.length){out.innerHTML="";return}
+ var p=compute(),cross=p.ci>=0,aggName=AGGN[agg];
+ var vname=agg==="count"?"件数":header[p.vi]+"の"+aggName;
+ desc.textContent=header[p.ri]+(cross?" × "+header[p.ci]:"")+" ごとの "+vname+"（対象 "+p.n.toLocaleString()+" 行"+(filVal.value.trim()&&filCol.value!==""?"、"+header[+filCol.value]+"に「"+filVal.value.trim()+"」を含む":"")+"）";
+ var maxTot=0;p.rowKeys.forEach(function(k){var v=p.rowTot[k];if(v!=null&&v>maxTot)maxTot=v});
+ var h='<table><thead><tr><th>'+esc(header[p.ri])+'</th>';
+ if(cross){p.colKeys.forEach(function(ck){h+='<th>'+esc(ck)+'</th>'});h+='<th class="total">総計</th>'}
+ else h+='<th>'+esc(vname)+'</th>';
+ h+='</tr></thead><tbody>';
+ var tsv=[[header[p.ri]].concat(cross?p.colKeys.concat(["総計"]):[vname])];
+ p.rowKeys.forEach(function(rk){
+  h+='<tr><th>'+esc(rk)+'</th>';var line=[rk];
+  if(cross){p.colKeys.forEach(function(ck){var v=p.get(rk,ck);h+='<td>'+fmt(v)+'</td>';line.push(v==null?"":v)});
+   h+='<td class="total">'+fmt(p.rowTot[rk])+'</td>';line.push(p.rowTot[rk]==null?"":p.rowTot[rk])}
+  else{var v=p.rowTot[rk],w=maxTot>0&&v>0?Math.round(v/maxTot*80):0;
+   h+='<td>'+fmt(v)+(w?'<span class="bar" style="width:'+w+'px"></span>':'')+'</td>';line.push(v==null?"":v)}
+  h+='</tr>';tsv.push(line);
+ });
+ h+='<tr class="total"><th>総計</th>';var last=["総計"];
+ if(cross){p.colKeys.forEach(function(ck){h+='<td>'+fmt(p.colTot[ck])+'</td>';last.push(p.colTot[ck]==null?"":p.colTot[ck])})}
+ h+='<td>'+fmt(p.grand)+'</td></tr></tbody></table>';last.push(p.grand==null?"":p.grand);tsv.push(last);
+ out.innerHTML=h;
+ lastTsv=tsv.map(function(r){return r.join("\t")}).join("\n");
+ lastCsv=tsv.map(function(r){return r.map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(",")}).join("\r\n");
+}
+
+$("btnParse").onclick=function(){load(src.value)};
+$("btnSample").onclick=function(){src.value=SAMPLE;filVal.value="";filCol.value="";load(SAMPLE,true);setMsg("サンプルデータに戻しました。")};
+$("file").onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){src.value=fr.result;load(fr.result)};fr.readAsText(f);e.target.value=""};
+src.addEventListener("paste",function(){setTimeout(function(){load(src.value)},0)});
+[rowSel,colSel,valSel,sortSel,filCol].forEach(function(s){s.onchange=function(){if(colSel.value!==""&&colSel.value===rowSel.value)colSel.value="";render()}});
+filVal.oninput=render;
+$("aggSeg").onclick=function(e){var b=e.target.closest("button");if(!b)return;agg=b.dataset.agg;[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render()};
+$("btnCopy").onclick=function(){
+ if(!lastTsv)return;
+ var done=function(){setMsg("コピーしました。Excel で Ctrl+V してください。")};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastTsv).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=lastTsv;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){setMsg("コピーできませんでした。CSV で保存をお使いください。","err")}document.body.removeChild(ta)}
+};
+$("btnCsv").onclick=function(){
+ if(!lastCsv)return;var blob=new Blob(["\uFEFF"+lastCsv],{type:"text/csv"});var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="集計表_"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);setMsg("CSV を保存しました（Excel で開けます）。");
+};
+$("btnSave").onclick=function(){
+ try{localStorage.setItem(KEY,JSON.stringify({src:src.value,r:rowSel.value,c:colSel.value,v:valSel.value,s:sortSel.value,fc:filCol.value,fv:filVal.value,agg:agg}));setMsg("このブラウザに記憶しました。次に開いたとき同じ状態で始まります。")}
+ catch(e){setMsg("記憶できませんでした（ブラウザの設定で保存が許可されていません）。","err")}
+};
+
+var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(saved&&saved.src){src.value=saved.src;agg=saved.agg||"sum";
+ [].forEach.call($("aggSeg").children,function(x){x.setAttribute("aria-pressed",x.dataset.agg===agg?"true":"false")});
+ if(load(saved.src,true)){rowSel.value=saved.r;colSel.value=saved.c;valSel.value=saved.v;sortSel.value=saved.s||"label";filCol.value=saved.fc;filVal.value=saved.fv||"";render();setMsg("前回の記憶した状態を読み込みました。")}
+}else{src.value=SAMPLE;load(SAMPLE,true);
+ var ci=header.indexOf("日付");
+ colSel.value=String(header.indexOf("商品分類"));render();}
+})();
+</script>
+<noscript><div class="wrap" style="padding:16px;color:#b4321c;font-weight:700">この集計ツールは JavaScript で動きます。ブラウザの JavaScript を有効にしてご覧ください。上の説明と「この第一版について」はそのままお読みいただけます。</div></noscript>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-b25f00d173?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

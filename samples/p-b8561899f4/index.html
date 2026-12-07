@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル筆 ｜ URL を入れるだけで、相手に合わせた営業文の下書き</title>
+<style>
+:root{
+  --primary:#24396B;
+  --on-primary:#FFFFFF;
+  --primary-container:#DBE3F8;
+  --on-primary-container:#0F1F45;
+  --accent:#9E3A4E;
+  --on-accent:#FFFFFF;
+  --accent-container:#F8DDE2;
+  --on-accent-container:#4A0E1B;
+  --surface:#FBF9F5;
+  --surface-low:#F3F0EA;
+  --surface-high:#E9E5DE;
+  --surface-bright:#FFFFFF;
+  --on-surface:#1B1C1F;
+  --on-surface-variant:#4B4F5A;
+  --outline:#C7C3BB;
+  --outline-variant:#E3DFD7;
+  --r-xl:28px; --r-l:20px; --r-m:12px; --pill:999px;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--on-surface);background:var(--surface);line-height:1.7;overflow-x:hidden;font-feature-settings:"palt"}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.notice{background:var(--on-surface);color:#E8E6E1;font-size:12px;line-height:1.5;padding:7px 16px;text-align:center}
+.notice b{color:#fff;font-weight:600}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(251,249,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--outline-variant)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.02em}
+.logo .mark{width:34px;height:34px;border-radius:12px;background:var(--primary);display:grid;place-items:center}
+.logo small{font-family:var(--serif);font-weight:500;color:var(--on-surface-variant);font-size:12px;margin-left:4px}
+.hd nav{display:none;gap:4px}
+.hd nav a{padding:8px 14px;border-radius:var(--pill);font-size:14px;color:var(--on-surface-variant)}
+.hd nav a:hover{background:var(--surface-high);color:var(--on-surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--pill);border:0;cursor:pointer;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--primary);color:var(--on-primary);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.btn-p:hover{background:#2F4A87;box-shadow:0 4px 14px rgba(36,57,107,.28)}
+.btn-a{background:var(--accent);color:var(--on-accent)}
+.btn-a:hover{background:#B3485C;box-shadow:0 4px 14px rgba(158,58,78,.3)}
+.btn-t{background:transparent;color:var(--primary);border:1.5px solid var(--outline)}
+.btn-t:hover{background:var(--primary-container);border-color:var(--primary-container)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn-lg{min-height:56px;padding:0 32px;font-size:17px}
+.hd .btn{display:none}
+.hd .btn-sm{display:inline-flex}
+
+/* hero */
+.hero{position:relative;padding:48px 0 56px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero .bg svg{position:absolute;right:-120px;top:-60px;width:520px;height:520px;opacity:.9}
+.hero .wrap{display:grid;gap:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--primary-container);color:var(--on-primary-container);font-size:13px;font-weight:700;padding:6px 14px 6px 8px;border-radius:var(--pill);margin-bottom:18px}
+.eyebrow i{width:22px;height:22px;border-radius:50%;background:var(--primary);display:grid;place-items:center}
+h1{font-size:clamp(32px,8.4vw,60px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--primary);position:relative;display:inline-block}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--accent-container);z-index:-1;border-radius:4px}
+.lead{margin-top:18px;font-size:16px;color:var(--on-surface-variant);max-width:34em}
+.lead b{color:var(--on-surface)}
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.cta .note{font-size:13px;color:var(--on-surface-variant);display:flex;gap:14px;flex-wrap:wrap}
+.cta .note span{display:inline-flex;align-items:center;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px}
+.stat{background:var(--surface-bright);border:1px solid var(--outline-variant);border-radius:var(--r-l);padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1;color:var(--primary);font-weight:800}
+.stat b small{font-size:13px;font-weight:700}
+.stat span{font-size:11px;color:var(--on-surface-variant);display:block;margin-top:4px;line-height:1.4}
+
+/* app mock */
+.app{background:var(--surface-bright);border-radius:var(--r-xl);box-shadow:0 20px 60px rgba(27,28,31,.12),0 2px 6px rgba(27,28,31,.06);border:1px solid var(--outline-variant);overflow:hidden}
+.app .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--surface-low);border-bottom:1px solid var(--outline-variant);font-size:12px;color:var(--on-surface-variant)}
+.app .bar i{width:10px;height:10px;border-radius:50%;background:var(--outline)}
+.app .bar i:first-child{background:var(--accent)}
+.app .body{padding:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:12px;font-weight:700;color:var(--on-surface-variant)}
+.inrow{display:flex;gap:8px;flex-direction:column}
+.inp{flex:1;min-height:48px;border:1.5px solid var(--outline);border-radius:var(--r-m);padding:0 14px;background:var(--surface-bright);outline:none;font-size:15px;width:100%}
+.inp:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-container)}
+.seg{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--outline);background:transparent;border-radius:var(--pill);padding:6px 12px;font-size:13px;cursor:pointer;color:var(--on-surface-variant)}
+.chip[aria-pressed="true"]{background:var(--primary-container);border-color:var(--primary-container);color:var(--on-primary-container);font-weight:700}
+.draft{margin-top:14px;background:var(--surface-low);border-radius:var(--r-l);padding:16px;font-size:14px;line-height:1.75;min-height:200px;position:relative}
+.draft .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-container);border-radius:var(--pill);padding:3px 10px;margin-bottom:10px}
+.draft .tag.ok{color:var(--on-accent-container);background:var(--accent-container)}
+.draft p+p{margin-top:8px}
+.draft .found{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.draft .found span{font-size:11px;background:var(--surface-bright);border:1px solid var(--outline-variant);border-radius:var(--pill);padding:2px 9px;color:var(--on-surface-variant)}
+.draft .dots{display:flex;gap:6px;align-items:center;justify-content:center;height:160px}
+.draft .dots i{width:10px;height:10px;border-radius:50%;background:var(--primary);animation:b 1s infinite}
+.draft .dots i:nth-child(2){animation-delay:.15s}.draft .dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.draft-foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tiny{font-size:11px;color:var(--on-surface-variant)}
+.copied{font-size:12px;color:var(--primary);font-weight:700}
+
+/* sections */
+section{padding:64px 0}
+.sec-h{margin-bottom:32px}
+.kicker{font-family:var(--serif);color:var(--accent);font-size:14px;letter-spacing:.2em;font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(26px,6.4vw,40px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.sub{margin-top:12px;color:var(--on-surface-variant);font-size:15px;max-width:38em}
+.grid{display:grid;gap:14px}
+.card{background:var(--surface-bright);border:1px solid var(--outline-variant);border-radius:var(--r-xl);padding:24px}
+.card h3{font-size:19px;font-weight:800;line-height:1.4;margin:14px 0 8px}
+.card p{font-size:14px;color:var(--on-surface-variant)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--primary-container)}
+.ico.a{background:var(--accent-container)}
+
+/* pain */
+.pain{background:var(--surface-low)}
+.pain .card{background:var(--surface-bright);border-radius:var(--r-l);padding:20px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pain .n{width:44px;height:44px;border-radius:14px;background:var(--accent-container);color:var(--on-accent-container);display:grid;place-items:center;font-weight:800;font-family:var(--serif);font-size:18px}
+.pain h3{font-size:17px;font-weight:800;margin:0 0 6px}
+.pain p{font-size:14px;color:var(--on-surface-variant)}
+.turn{margin-top:28px;background:var(--primary);color:var(--on-primary);border-radius:var(--r-xl);padding:26px 24px;display:grid;gap:10px}
+.turn b{font-size:20px;line-height:1.4}
+.turn p{font-size:14px;opacity:.9}
+
+/* strengths */
+.strength .card{position:relative;overflow:hidden}
+.strength .card .num{position:absolute;right:18px;top:12px;font-family:var(--serif);font-size:64px;color:var(--surface-high);font-weight:600;line-height:1}
+.strength .card ul{margin-top:12px;display:grid;gap:6px}
+.strength .card li{font-size:13px;list-style:none;display:flex;gap:8px;align-items:flex-start;color:var(--on-surface)}
+.strength .card li::before{content:"";width:16px;height:16px;flex:none;margin-top:4px;border-radius:50%;background:var(--primary) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12l5 5L20 7'/></svg>") center/10px no-repeat}
+
+/* steps */
+.steps{background:var(--surface-low)}
+.flow{display:grid;gap:12px;counter-reset:s}
+.step{background:var(--surface-bright);border-radius:var(--r-xl);padding:24px;position:relative;border:1px solid var(--outline-variant)}
+.step .sn{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--primary);font-size:13px;letter-spacing:.1em}
+.step .sn b{width:36px;height:36px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:16px;font-family:var(--serif)}
+.step h3{font-size:20px;font-weight:800;margin:14px 0 8px}
+.step p{font-size:14px;color:var(--on-surface-variant)}
+.step .pic{margin-top:16px;background:var(--surface-low);border-radius:var(--r-l);padding:14px;min-height:96px}
+.step .time{position:absolute;right:18px;top:18px;background:var(--accent-container);color:var(--on-accent-container);font-size:12px;font-weight:700;border-radius:var(--pill);padding:4px 12px}
+.fake-in{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--outline);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--on-surface-variant);overflow:hidden}
+.fake-in span{color:var(--on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lines{display:grid;gap:8px}
+.lines i{display:block;height:9px;border-radius:5px;background:var(--surface-high)}
+.lines i.hl{background:var(--primary-container)}
+.lines i.w60{width:60%}.lines i.w80{width:80%}.lines i.w45{width:45%}
+.sendrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:10px 12px;border:1.5px solid var(--outline);font-size:13px}
+.sendrow .ok{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:700}
+
+/* features */
+.feat .grid{gap:12px}
+.feat .card{padding:20px;border-radius:var(--r-l);display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.feat .ico{width:44px;height:44px;border-radius:14px}
+.feat h3{font-size:16px;margin:0 0 4px}
+.feat p{font-size:13px}
+
+/* trust */
+.trust{background:var(--on-surface);color:#F1EEE9}
+.trust .kicker{color:#E8B4BE}
+.trust h2{color:#fff}
+.trust .sub{color:#C9C5BE}
+.trust .card{background:#2A2C31;border-color:#3A3C42}
+.trust .card h3{color:#fff;font-size:17px;margin-top:12px}
+.trust .card p{color:#C9C5BE;font-size:13px}
+.trust .ico{background:#3B4A74}
+.motto{margin-top:32px;border-left:3px solid var(--accent);padding:6px 0 6px 18px;font-family:var(--serif);font-size:17px;line-height:1.9;color:#F1EEE9}
+.motto small{display:block;font-family:var(--sans);font-size:12px;color:#A7A39B;margin-top:6px}
+
+/* pricing */
+.price .grid{gap:14px;align-items:stretch}
+.plan{background:var(--surface-bright);border:1px solid var(--outline-variant);border-radius:var(--r-xl);padding:26px 24px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border:2px solid var(--primary);box-shadow:0 16px 40px rgba(36,57,107,.14)}
+.plan .badge{position:absolute;top:-14px;left:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:var(--pill)}
+.plan .name{font-weight:800;font-size:15px;color:var(--on-surface-variant);letter-spacing:.05em}
+.plan .amt{margin-top:8px;display:flex;align-items:baseline;gap:4px}
+.plan .amt b{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.plan .amt span{font-size:14px;color:var(--on-surface-variant)}
+.plan .for{font-size:13px;color:var(--on-surface-variant);margin-top:8px;min-height:2.6em}
+.plan ul{margin:18px 0 22px;display:grid;gap:10px;flex:1}
+.plan li{list-style:none;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:4px}
+.plan li.dim{color:var(--outline)}
+.plan .btn{width:100%}
+.price .fine{margin-top:16px;font-size:12px;color:var(--on-surface-variant)}
+
+/* faq */
+.faq{background:var(--surface-low)}
+.faq details{background:var(--surface-bright);border:1px solid var(--outline-variant);border-radius:var(--r-l);margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 56px 18px 20px;font-weight:700;font-size:15px;position:relative;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:16px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--surface-low) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='%2324396B' stroke-width='2.5' stroke-linecap='round' d='M12 5v14M5 12h14'/></svg>") center/16px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] summary{color:var(--primary)}
+.faq .ans{padding:0 20px 20px;font-size:14px;color:var(--on-surface-variant)}
+
+/* final */
+.final{padding:72px 0 80px;position:relative;overflow:hidden}
+.final .box{background:var(--primary);color:#fff;border-radius:36px;padding:40px 24px;position:relative;overflow:hidden}
+.final .box svg.deco{position:absolute;right:-60px;bottom:-80px;width:300px;height:300px;opacity:.18}
+.final h2{color:#fff;font-size:clamp(26px,6.8vw,38px)}
+.final .sub{color:#DBE3F8}
+.form{margin-top:28px;background:#fff;color:var(--on-surface);border-radius:var(--r-xl);padding:22px;display:grid;gap:14px;position:relative;z-index:1}
+.form .f{display:grid;gap:6px}
+.form label{font-size:13px;font-weight:700}
+.form label small{font-weight:500;color:var(--on-surface-variant);margin-left:6px}
+.form .row{display:grid;gap:14px}
+.form .agree{font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.form .agree input{width:18px;height:18px;margin-top:3px;accent-color:var(--primary)}
+.form .msg{display:none;background:var(--accent-container);color:var(--on-accent-container);border-radius:var(--r-m);padding:12px 14px;font-size:14px;font-weight:700}
+.form.sent .msg{display:block}
+.form .demo{font-size:11px;color:var(--on-surface-variant);text-align:center}
+
+footer{padding:28px 0 40px;border-top:1px solid var(--outline-variant);font-size:12px;color:var(--on-surface-variant)}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+
+/* mobile sticky cta */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,249,245,.94);backdrop-filter:blur(10px);border-top:1px solid var(--outline-variant);display:flex;gap:10px}
+.sticky .btn{flex:1}
+body{padding-bottom:78px}
+
+@media(min-width:760px){
+  .hd nav{display:flex}
+  .hd .btn{display:inline-flex}
+  .hero{padding:72px 0 80px}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .cta{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .cta .note{width:100%}
+  .inrow{flex-direction:row}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .turn{grid-template-columns:1fr auto;align-items:center;padding:30px 36px}
+  .form .row{grid-template-columns:1fr 1fr}
+  .final .box{padding:64px}
+  .final .inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .form{margin-top:0}
+  .sticky{display:none}
+  body{padding-bottom:0}
+  footer .wrap{flex-direction:row;justify-content:space-between;align-items:center}
+  section{padding:88px 0}
+  .stat b{font-size:30px}
+  .stat span{font-size:12px}
+}
+@media(min-width:1100px){
+  .hero .bg svg{right:-40px;top:-80px;width:720px;height:720px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="notice"><b>ご依頼をもとに先に作った第一版です。</b>社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="サンプル筆 トップ">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/><path d="M4 20c2-3 4-4 7-4"/></svg></span>
+      サンプル筆<small>さんぷるふで</small>
+    </a>
+    <nav aria-label="ページ内">
+      <a href="#pain">お悩み</a><a href="#how">使い方</a><a href="#feat">できること</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-p btn-sm" href="#start">無料で始める</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. FV -->
+<section class="hero">
+  <div class="bg" aria-hidden="true">
+    <svg viewBox="0 0 400 400"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBE3F8"/><stop offset="1" stop-color="#F8DDE2"/></linearGradient></defs>
+      <path fill="url(#g1)" d="M200 20c28 0 44 30 70 36s60-8 76 16 2 54 14 80 32 46 20 72-46 26-66 44-30 58-58 60-40-28-66-34-60 8-78-14 0-54-12-80-32-48-18-74 48-24 70-42 28-60 56-60z"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></i>フォーム営業・メール営業の下書きを AI が作る</div>
+      <h1>相手の URL を入れる。<br><em>その会社向けの営業文</em>が<br>3 分で下書きになる。</h1>
+      <p class="lead">相手のサイトを AI が読み、事業・最近の動き・困っていそうな点を拾って、<b>問い合わせフォーム用・メール用の文面</b>を書きます。1 社ずつ調べて書く時間を、確かめて送る時間に変えます。</p>
+      <div class="cta">
+        <a class="btn btn-a btn-lg" href="#start">無料で 10 社分を試す</a>
+        <a class="btn btn-t btn-lg" href="#how">使い方を見る（1 分）</a>
+        <div class="note">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>クレジットカード不要</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>登録 1 分、ブラウザだけで使える</span>
+        </div>
+      </div>
+      <div class="stats" aria-label="数字で見る">
+        <div class="stat"><b>3<small>分</small></b><span>1 社の下書きまで</span></div>
+        <div class="stat"><b>1/10</b><span>調べて書く時間の目安</span></div>
+        <div class="stat"><b>2<small>種類</small></b><span>フォーム用・メール用を同時に</span></div>
+      </div>
+    </div>
+
+    <!-- 動く見本 -->
+    <div class="app" id="demo" aria-label="動く見本">
+      <div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">サンプル筆 ｜ 新しい下書き</span></div>
+      <div class="body">
+        <div class="field">
+          <label for="url">営業したい会社の URL</label>
+          <div class="inrow">
+            <input class="inp" id="url" type="url" inputmode="url" placeholder="https://www.example.co.jp/" value="https://sample-kensetsu.example.jp/">
+            <button class="btn btn-p" id="gen" type="button">下書きを作る</button>
+          </div>
+        </div>
+        <div class="seg" role="group" aria-label="文面の種類">
+          <button class="chip" type="button" data-kind="form" aria-pressed="true">問い合わせフォーム用</button>
+          <button class="chip" type="button" data-kind="mail" aria-pressed="false">メール用</button>
+          <button class="chip" type="button" data-kind="reply" aria-pressed="false">届いた営業への返信</button>
+        </div>
+        <div class="draft" id="draft" aria-live="polite">
+          <span class="tag ok">下書きができました（見本）</span>
+          <div class="found"><span>建設・リフォーム</span><span>従業員 30 名規模</span><span>施工事例を毎月更新</span><span>採用ページあり</span></div>
+          <p>サンプル建設株式会社 ご担当者様</p>
+          <p>はじめまして、サンプル株式会社の田中と申します。貴社サイトの施工事例が毎月更新されているのを拝見し、現場写真の整理と公開に手をかけておられると感じました。</p>
+          <p>当社は、現場写真の仕分けと施工事例ページの下書きを自動化するサービスを提供しています。同規模の工務店様で、更新作業が月 8 時間から 2 時間に減った例があります。</p>
+          <p>15 分ほどお時間をいただければ、貴社の事例ページに合わせた使い方をご説明します。ご都合のよい日時をお知らせいただけますでしょうか。</p>
+        </div>
+        <div class="draft-foot">
+          <span class="tiny">本番では AI が相手のサイトを読んで作ります。この画面は仮のデータで動きを再現しています。</span>
+          <button class="btn btn-t btn-sm" id="copy" type="button">文面をコピー</button>
+          <span class="copied" id="copied" hidden>コピーしました</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. お悩み -->
+<section class="pain" id="pain">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">お悩み</div>
+      <h2>フォーム営業が止まるのは、<br>「書く前」の時間が重いから。</h2>
+      <p class="sub">送る数を増やしたいのに、1 社ずつ調べて書くと 1 通に 20〜30 分。結局、同じ文面をコピーして送ってしまう。</p>
+    </div>
+    <div class="grid c3">
+      <div class="card"><div class="n">一</div><div><h3>調べる時間が取れない</h3><p>相手のサイト・事業内容・最近のお知らせを読むだけで 10 分。1 日に 5 社が限界になります。</p></div></div>
+      <div class="card"><div class="n">二</div><div><h3>同じ文面では返事が来ない</h3><p>テンプレートの一斉送信は返信率 0.5% 前後。相手の名前を変えただけでは読まれません。</p></div></div>
+      <div class="card"><div class="n">三</div><div><h3>書ける人が 1 人しかいない</h3><p>文面の質が担当者に左右され、新しいメンバーに任せると手直しが増えます。</p></div></div>
+    </div>
+    <div class="turn">
+      <div><b>調べて書くところを AI に任せ、人は「確かめて送る」だけにする。</b><p>サンプル筆は、1 通 20 分の下準備を 3 分にします。1 日 5 社が 20 社になり、文面は相手ごとに変わります。</p></div>
+      <a class="btn btn-a" href="#start">無料で試す</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 売りの 3 点 -->
+<section class="strength" id="strength">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">選ばれる理由</div>
+      <h2>「相手を読む」から、文面が変わる。</h2>
+      <p class="sub">文章の生成だけなら、どの AI でもできます。違いは、相手のサイトを先に読み、書く根拠を拾うところにあります。</p>
+    </div>
+    <div class="grid c3">
+      <div class="card"><span class="num">01</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>相手のサイトを読んで、課題の仮説を立てる</h3>
+        <p>事業内容・お知らせ・採用ページ・導入事例から、「いま力を入れていること」「困っていそうなこと」を拾います。</p>
+        <ul><li>読み取った根拠を箇条書きで表示</li><li>仮説が外れていたら 1 クリックで差し替え</li></ul>
+      </div>
+      <div class="card"><span class="num">02</span>
+        <div class="ico a"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9E3A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
+        <h3>自社の売りを覚えて、文面に織り込む</h3>
+        <p>自社の説明・実績・よくある反論への答えを一度登録すれば、毎回の文面に自然に入ります。</p>
+        <ul><li>フォーム用（短め）とメール用（詳しめ）を同時に生成</li><li>敬語の硬さを 3 段階で調整</li></ul>
+      </div>
+      <div class="card"><span class="num">03</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>返信・提案文まで、一つの画面で</h3>
+        <p>届いた営業メールへの返信、仕事募集への応募文も、相手の文章を貼れば下書きになります。</p>
+        <ul><li>送った文面と相手の反応を一覧で管理</li><li>CSV で書き出して既存の管理表に貼れる</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 使い方 -->
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">使い方</div>
+      <h2>3 つの操作。入れる、確かめる、送る。</h2>
+      <p class="sub">覚える操作はありません。はじめての方でも、登録から最初の 1 通まで 10 分です。</p>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="time">約 10 秒</span>
+        <div class="sn"><b>1</b>入れる</div>
+        <h3>相手の URL を貼る</h3>
+        <p>会社サイトのトップページだけで十分です。CSV で 50 社まとめて貼ることもできます。</p>
+        <div class="pic"><div class="fake-in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B4F5A" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1"/><path d="M14 10a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1"/></svg><span>https://sample-kensetsu.example.jp/</span></div></div>
+      </div>
+      <div class="step"><span class="time">約 2 分</span>
+        <div class="sn"><b>2</b>確かめる</div>
+        <h3>根拠と文面を読み、直す</h3>
+        <p>AI が拾った根拠が並びます。違う点は消し、言い回しはその場で書き換えられます。</p>
+        <div class="pic"><div class="lines"><i class="hl w60"></i><i></i><i class="w80"></i><i></i><i class="w45"></i></div></div>
+      </div>
+      <div class="step"><span class="time">約 30 秒</span>
+        <div class="sn"><b>3</b>送る</div>
+        <h3>コピーして、相手のフォームへ</h3>
+        <p>文面をコピーして貼るだけ。送った日時は自動で記録され、追いかけの文面も作れます。</p>
+        <div class="pic"><div class="sendrow"><span>サンプル建設株式会社</span><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>送付済み 12/08</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. できること -->
+<section class="feat" id="feat">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">できること</div>
+      <h2>新規の 1 通目から、返信・提案文まで。</h2>
+    </div>
+    <div class="grid c2">
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><div><h3>問い合わせフォーム用の文面</h3><p>文字数制限を意識した 300〜500 字。件名・本文・署名を分けて出します。</p></div></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></div><div><h3>メール営業用の文面</h3><p>件名 3 案と本文。相手の役職に合わせて、経営者向け・担当者向けを切り替えます。</p></div></div>
+      <div class="card"><div class="ico a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9E3A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-3"/></svg></div><div><h3>届いた営業メールへの返信</h3><p>断る・話を聞く・資料を求める。3 種類の返信を 1 分で作り、相手の文面を踏まえた丁寧な形にします。</p></div></div>
+      <div class="card"><div class="ico a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9E3A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>仕事募集への提案文</h3><p>募集文を貼ると、求められている点に順に答える提案文を作ります。自社の実績は登録したものだけを使います。</p></div></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg></div><div><h3>送付の記録と追いかけ</h3><p>送った相手・日時・反応を一覧に。7 日後の追いかけ文面を自動で提案します。CSV 書き出し対応。</p></div></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5a5 5 0 0 1 6 5"/></svg></div><div><h3>チームで文面の型を共有</h3><p>うまくいった文面を「型」として保存し、メンバー全員が同じ品質で書けます（チームプラン）。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 守っていること -->
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">守っていること</div>
+      <h2>相手にも、自社にも、迷惑をかけない。</h2>
+      <p class="sub">営業文を「大量に送る道具」にはしません。読む相手が立ち、送る側も立つ。そのための決まりを設けています。</p>
+    </div>
+    <div class="grid c3">
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DBE3F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/></svg></div><h3>自動送信はしない</h3><p>文面はコピーして、人が送ります。相手サイトへの自動入力・一括送信の機能は設けていません。</p></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DBE3F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 16l2 2 2-4"/></svg></div><h3>「営業お断り」の表記を検出</h3><p>相手サイトのフォームに「営業目的の送信は不可」とある場合、画面に警告を出し、理由を記録します。</p></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DBE3F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>入力した情報は学習に使わない</h3><p>登録した自社情報・生成した文面は暗号化して保管し、AI の学習には使いません。90 日で削除も選べます。</p></div>
+    </div>
+    <p class="motto">先も立ち、我も立つ。<small>江戸の思想家・石田梅岩の言葉から。相手の得になることを先に考える営業を、道具の側から支えます。</small></p>
+  </div>
+</section>
+
+<!-- 7. 料金 -->
+<section class="price" id="price">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">料金</div>
+      <h2>まず無料で 10 社。<br>合えば、月 4,980 円から。</h2>
+      <p class="sub">初期費用なし。月ごとの契約で、いつでもやめられます。表示は税込です。</p>
+    </div>
+    <div class="grid c3">
+      <div class="plan">
+        <div class="name">無料</div>
+        <div class="amt"><b>0</b><span>円</span></div>
+        <p class="for">まず試したい方。登録だけで使えます。</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>下書き 月 10 社まで</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>フォーム用・メール用</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>自社情報の登録 1 件</li>
+          <li class="dim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7C3BB" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>返信・提案文の作成</li>
+          <li class="dim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7C3BB" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>送付記録・CSV 書き出し</li>
+        </ul>
+        <a class="btn btn-t" href="#start">無料で始める</a>
+      </div>
+      <div class="plan hot">
+        <span class="badge">いちばん選ばれています</span>
+        <div class="name">スタンダード</div>
+        <div class="amt"><b>4,980</b><span>円 / 月</span></div>
+        <p class="for">1 人で営業を回す方。1 日 5〜20 社に送る量に合います。</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>下書き 月 300 社まで</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>返信・提案文の作成</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>送付記録・追いかけ文面・CSV 書き出し</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>自社情報の登録 5 件</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>メールでのサポート（2 営業日以内）</li>
+        </ul>
+        <a class="btn btn-p" href="#start">14 日間 無料で試す</a>
+      </div>
+      <div class="plan">
+        <div class="name">チーム</div>
+        <div class="amt"><b>14,800</b><span>円 / 月</span></div>
+        <p class="for">営業 2〜5 人のチーム。文面の型を共有して、全員が同じ品質で。</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>スタンダードの全機能</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>5 アカウント・下書き 月 1,500 社</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>文面の型の共有・承認フロー</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>CSV で 50 社まとめて登録</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24396B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>導入時のオンライン説明 60 分</li>
+        </ul>
+        <a class="btn btn-t" href="#start">チームで相談する</a>
+      </div>
+    </div>
+    <p class="fine">※ 金額・上限数は仮の値です。6 人以上のチームは別途ご案内します。無料期間中に解約した場合、料金はかかりません。</p>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">よくある質問</div>
+      <h2>はじめる前に、よく聞かれること。</h2>
+    </div>
+    <details open><summary>AI が書いた文面は、そのまま送っても大丈夫ですか？</summary><div class="ans">必ず一度お読みください。根拠として拾った点を画面に並べているので、事実と違う部分はその場で直せます。「確かめて送る」ことを前提にした作りです。</div></details>
+    <details><summary>相手のサイトを読むのは、問題ありませんか？</summary><div class="ans">一般に公開されているページだけを、1 社につき数ページ、ゆっくり読みます。ログインが必要な場所や、読み取りを禁止している場所は読みません。</div></details>
+    <details><summary>どんな業種でも使えますか？</summary><div class="ans">はい。相手サイトの内容をもとに書くため、業種は問いません。自社側の説明を登録していただくと、文面の精度が上がります。</div></details>
+    <details><summary>一括で送る機能はありますか？</summary><div class="ans">ありません。相手にも送る側にも迷惑がかからないよう、文面はコピーして人が送る形にしています。CSV で 50 社の下書きをまとめて作ることは可能です。</div></details>
+    <details><summary>無料プランのまま使い続けられますか？</summary><div class="ans">はい。月 10 社までの下書きは、期限なく無料です。足りなくなったときだけ、スタンダードに切り替えてください。</div></details>
+    <details><summary>解約はどこからできますか？</summary><div class="ans">画面右上の「設定」からいつでも解約できます。日割りはありませんが、その月の末日まではお使いいただけます。</div></details>
+  </div>
+</section>
+
+<!-- 9. 最後の呼びかけ -->
+<section class="final" id="start">
+  <div class="wrap">
+    <div class="box">
+      <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" d="M100 10c14 0 22 15 35 18s30-4 38 8 1 27 7 40 16 23 10 36-23 13-33 22-15 29-29 30-20-14-33-17-30 4-39-7 0-27-6-40-16-24-9-37 24-12 35-21 14-30 24-32z"/></svg>
+      <div class="inner">
+        <div>
+          <div class="kicker" style="color:#E8B4BE">無料で始める</div>
+          <h2>次の 1 通を、<br>3 分で書いてみる。</h2>
+          <p class="sub">メールアドレスだけで、今日から 10 社分の下書きが作れます。クレジットカードは要りません。</p>
+          <ul style="margin-top:20px;display:grid;gap:10px;font-size:14px;color:#DBE3F8;list-style:none">
+            <li>・登録から最初の下書きまで 10 分</li>
+            <li>・無料のまま使い続けられます</li>
+            <li>・チームでの導入はオンラインでご説明します</li>
+          </ul>
+        </div>
+        <form class="form" id="form" novalidate>
+          <div class="row">
+            <div class="f"><label for="f-name">お名前</label><input class="inp" id="f-name" type="text" placeholder="山田 太郎" autocomplete="name"></div>
+            <div class="f"><label for="f-co">会社名<small>任意</small></label><input class="inp" id="f-co" type="text" placeholder="サンプル株式会社" autocomplete="organization"></div>
+          </div>
+          <div class="f"><label for="f-mail">メールアドレス</label><input class="inp" id="f-mail" type="email" placeholder="you@example.co.jp" autocomplete="email" required></div>
+          <div class="f"><label for="f-plan">気になるプラン</label>
+            <select class="inp" id="f-plan"><option>無料で試す</option><option>スタンダード（月 4,980 円）</option><option>チーム（月 14,800 円）</option><option>まだ決めていない</option></select>
+          </div>
+          <label class="agree"><input type="checkbox" id="f-agree"> <span>利用規約とプライバシーポリシーに同意します</span></label>
+          <button class="btn btn-a btn-lg" type="submit">無料で始める</button>
+          <div class="msg" id="msg" role="status">送信の動作見本です。実際には送られていません。本番では登録メールの送信とアカウント作成につなぎます。</div>
+          <p class="demo">本番では、ここから登録画面へ進みます。</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:15px"><span class="mark" style="width:26px;height:26px;border-radius:9px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>サンプル筆 ｜ サンプル株式会社</div>
+    <div class="links"><a href="#">利用規約</a><a href="#">プライバシーポリシー</a><a href="#">特定商取引法に基づく表記</a><a href="#">運営会社</a></div>
+    <div>© 2026 サンプル株式会社</div>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn btn-a" href="#start">無料で 10 社分を試す</a></div>
+
+<script>
+(function(){
+  var kinds={
+    form:{found:["建設・リフォーム","従業員 30 名規模","施工事例を毎月更新","採用ページあり"],
+      body:["{co} ご担当者様","はじめまして、サンプル株式会社の田中と申します。貴社サイトの施工事例が毎月更新されているのを拝見し、現場写真の整理と公開に手をかけておられると感じました。","当社は、現場写真の仕分けと施工事例ページの下書きを自動化するサービスを提供しています。同規模の工務店様で、更新作業が月 8 時間から 2 時間に減った例があります。","15 分ほどお時間をいただければ、貴社の事例ページに合わせた使い方をご説明します。ご都合のよい日時をお知らせいただけますでしょうか。"]},
+    mail:{found:["建設・リフォーム","代表メッセージに「人手不足」","求人 3 職種掲載中","施工事例を毎月更新"],
+      body:["件名：施工事例の更新を月 2 時間に ─ {co} 様へ","{co} 代表取締役 様","はじめまして、サンプル株式会社の田中と申します。貴社の代表メッセージで人手不足に触れておられ、同時に施工事例を毎月更新されている点を拝見しました。限られた人員で情報発信を続ける負担は大きいと感じています。","当社は、現場写真の仕分けと施工事例ページの下書きを自動化するサービスを提供しています。従業員 30 名規模の工務店様で、更新作業が月 8 時間から 2 時間に減った事例があります。","ご多用の中恐れ入りますが、15 分のオンライン説明の機会をいただけますと幸いです。来週で 2〜3 候補をいただければ調整いたします。"]},
+    reply:{found:["届いた営業メールを読み取り","相手：勤怠管理ツールの提案","返信の種類：資料を求める"],
+      body:["サンプル勤怠株式会社 佐藤様","ご連絡ありがとうございます。サンプル株式会社の田中です。","勤怠管理のご提案、拝見しました。現在は表計算で管理しており、締め日の集計に時間がかかっているのは事実です。","打ち合わせの前に、料金表と、従業員 30 名前後での導入事例を資料でいただけますでしょうか。社内で確認のうえ、改めてご連絡いたします。"]}
+  };
+  var kind="form", draft=document.getElementById("draft"), url=document.getElementById("url"), gen=document.getElementById("gen");
+  function coName(u){
+    try{var h=new URL(u.indexOf("http")===0?u:"https://"+u).hostname.replace(/^www\./,"").split(".")[0];
+      if(!h)return "サンプル建設株式会社";
+      if(/kensetsu|sample-kensetsu/.test(h))return "サンプル建設株式会社";
+      return "サンプル"+h.replace(/[^a-z0-9-]/gi,"").toUpperCase().slice(0,12)+"株式会社";
+    }catch(e){return "サンプル建設株式会社";}
+  }
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+  function render(){
+    var k=kinds[kind], co=coName(url.value||"");
+    var h='<span class="tag ok">下書きができました（見本）</span><div class="found">'+k.found.map(function(f){return "<span>"+esc(f)+"</span>"}).join("")+"</div>";
+    h+=k.body.map(function(p){return "<p>"+esc(p.replace(/\{co\}/g,co))+"</p>"}).join("");
+    draft.innerHTML=h;
+  }
+  function run(){
+    if(!url.value.trim()){url.focus();url.style.borderColor="#9E3A4E";setTimeout(function(){url.style.borderColor=""},1200);return;}
+    gen.disabled=true;
+    draft.innerHTML='<span class="tag">相手のサイトを読んでいます…</span><div class="dots"><i></i><i></i><i></i></div>';
+    setTimeout(function(){render();gen.disabled=false;},900);
+  }
+  gen.addEventListener("click",run);
+  url.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();run();}});
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(c){
+    c.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(x){x.setAttribute("aria-pressed","false")});
+      c.setAttribute("aria-pressed","true");kind=c.getAttribute("data-kind");run();
+    });
+  });
+  var copy=document.getElementById("copy"), copied=document.getElementById("copied");
+  copy.addEventListener("click",function(){
+    var t=Array.prototype.map.call(draft.querySelectorAll("p"),function(p){return p.textContent}).join("\n\n");
+    function done(){copied.hidden=false;setTimeout(function(){copied.hidden=true},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}
+    else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done();}
+  });
+  var form=document.getElementById("form");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var m=document.getElementById("f-mail"), a=document.getElementById("f-agree"), msg=document.getElementById("msg");
+    if(!m.value||m.value.indexOf("@")<0){m.focus();m.style.borderColor="#9E3A4E";msg.textContent="メールアドレスを入力してください。";form.classList.add("sent");return;}
+    if(!a.checked){a.focus();msg.textContent="利用規約への同意にチェックを入れてください。";form.classList.add("sent");return;}
+    m.style.borderColor="";
+    msg.textContent="送信の動作見本です。実際には送られていません。本番では登録メールの送信とアカウント作成につなぎます。";
+    form.classList.add("sent");
+  });
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-b8561899f4?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

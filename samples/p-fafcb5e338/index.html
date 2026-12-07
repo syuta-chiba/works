@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル経理オフィス｜AIを活用した在宅経理代行（個人事業主・小規模企業向け）</title>
+<style>
+:root{
+  --navy:#1f3a68;
+  --navy-d:#162a4d;
+  --navy-l:#e9eef7;
+  --navy-xl:#f5f7fb;
+  --ink:#1c2230;
+  --ink-2:#4a5468;
+  --line:#dfe4ee;
+  --white:#fff;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Meiryo",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.8;font-size:16px;font-feature-settings:"palt"}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:64px 0}
+.sec-alt{background:var(--navy-xl)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--navy);font-weight:700;margin-bottom:10px}
+h2{font-size:28px;line-height:1.35;font-weight:800;letter-spacing:.01em;margin-bottom:14px}
+.lead{color:var(--ink-2);font-size:15px;max-width:640px}
+.center{text-align:center}
+.center .lead{margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .15s,background .15s,box-shadow .15s;cursor:pointer;border:2px solid transparent}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(31,58,104,.22)}
+.btn-primary:hover{background:var(--navy-d)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-ghost:hover{background:var(--navy-l)}
+.btn svg{width:18px;height:18px}
+
+/* notice */
+.notice{background:#fff8e6;color:#6b5300;font-size:12px;line-height:1.6;padding:7px 14px;text-align:center;border-bottom:1px solid #f0e2b4}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--navy);letter-spacing:.02em}
+.logo .mark{width:34px;height:34px}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--ink-2);letter-spacing:.1em;line-height:1}
+.nav-toggle{display:none}
+.nav-btn{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;border-radius:8px}
+.nav-btn span{display:block;width:22px;height:2px;background:var(--navy);transition:.2s}
+nav{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);display:none;padding:8px 20px 18px}
+nav a{display:block;padding:13px 6px;border-bottom:1px solid var(--line);font-weight:600}
+nav a:last-child{border:0}
+nav .nav-cta{margin-top:10px;background:var(--navy);color:#fff;text-align:center;border-radius:999px;padding:13px}
+.nav-toggle:checked ~ nav{display:block}
+.nav-toggle:checked ~ .nav-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle:checked ~ .nav-btn span:nth-child(2){opacity:0}
+.nav-toggle:checked ~ .nav-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#fff 0%,var(--navy-xl) 100%);padding:48px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,var(--navy-l),transparent)}
+.hero-grid{display:grid;gap:30px;position:relative}
+.hero h1{font-size:34px;line-height:1.3;font-weight:900;letter-spacing:.01em;margin:12px 0 16px}
+.hero h1 .ac{color:var(--navy)}
+.hero p.sub{color:var(--ink-2);font-size:15px;max-width:520px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--navy)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.hero-cta{display:flex;flex-direction:column;gap:12px;margin:24px 0 0}
+.hero-cta .btn{width:100%}
+.hero-note{font-size:12px;color:var(--ink-2);margin-top:10px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px}
+.kpi li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font-size:22px;color:var(--navy);line-height:1.1;font-weight:900}
+.kpi b small{font-size:12px;font-weight:700}
+.kpi span{display:block;font-size:11px;color:var(--ink-2);margin-top:4px;line-height:1.4}
+.hero-art{width:100%;max-width:520px;margin:0 auto}
+
+/* news */
+.news{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.news .wrap{display:flex;flex-direction:column;gap:6px;padding-top:14px;padding-bottom:14px}
+.news h3{font-size:13px;color:var(--navy);letter-spacing:.14em}
+.news ul{display:flex;flex-direction:column;gap:6px}
+.news li{display:flex;gap:12px;font-size:14px;align-items:baseline}
+.news time{color:var(--ink-2);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.news .badge{font-size:10px;background:var(--navy-l);color:var(--navy);padding:1px 8px;border-radius:4px;font-weight:700;white-space:nowrap}
+.edit-hint{font-size:11px;color:var(--ink-2);background:var(--navy-xl);border:1px dashed #b9c4d8;border-radius:6px;padding:4px 10px;display:inline-block;margin-top:4px}
+
+/* trouble */
+.cards{display:grid;gap:14px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+.card .ico{width:48px;height:48px;border-radius:12px;background:var(--navy-l);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .ico svg{width:26px;height:26px}
+.card h3{font-size:17px;font-weight:800;margin-bottom:6px;line-height:1.4}
+.card p{font-size:14px;color:var(--ink-2)}
+.arrow-down{text-align:center;margin:26px 0 0;color:var(--navy);font-weight:800}
+.arrow-down svg{width:28px;height:28px;margin:0 auto 4px}
+.solution{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px 22px;margin-top:14px;text-align:center}
+.solution strong{font-size:20px;display:block;line-height:1.45;font-weight:800}
+.solution p{font-size:14px;opacity:.9;margin-top:8px}
+
+/* services */
+.svc{display:grid;gap:14px;margin-top:28px}
+.svc .card{display:flex;gap:16px;align-items:flex-start}
+.svc .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.svc ul{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.svc ul li{font-size:12px;background:var(--navy-xl);border:1px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--ink-2)}
+
+/* ai */
+.ai-wrap{display:grid;gap:28px;align-items:center;margin-top:24px}
+.ai-points li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ai-points li:last-child{border:0}
+.ai-points .chk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-top:3px}
+.ai-points .chk svg{width:14px;height:14px}
+.ai-points b{display:block;font-size:16px}
+.ai-points span{font-size:14px;color:var(--ink-2)}
+
+/* flow */
+.flow{display:grid;gap:12px;margin-top:28px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 18px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:12px;letter-spacing:.2em;color:var(--navy);font-weight:800}
+.step h3{font-size:17px;font-weight:800;margin:4px 0 6px}
+.step p{font-size:14px;color:var(--ink-2)}
+.step .time{display:inline-block;margin-top:10px;font-size:12px;color:var(--navy);background:var(--navy-l);border-radius:6px;padding:2px 10px;font-weight:700}
+
+/* pricing */
+.plans{display:grid;gap:16px;margin-top:28px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;position:relative}
+.plan.rec{border:2px solid var(--navy);box-shadow:0 12px 32px rgba(31,58,104,.14)}
+.plan .rib{position:absolute;top:-13px;left:22px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px}
+.plan h3{font-size:18px;font-weight:800}
+.plan .for{font-size:13px;color:var(--ink-2);margin-top:2px}
+.plan .price{margin:14px 0 4px;font-weight:900;color:var(--navy);line-height:1}
+.plan .price b{font-size:38px;letter-spacing:-.02em}
+.plan .price small{font-size:14px;font-weight:700}
+.plan .price-note{font-size:12px;color:var(--ink-2)}
+.plan ul{margin:16px 0 20px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.plan li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.plan li svg{flex:none;width:18px;height:18px;margin-top:4px}
+.plan li.no{color:#9aa3b5}
+.plan .btn{width:100%}
+.price-foot{font-size:12px;color:var(--ink-2);margin-top:16px}
+
+/* voices */
+.voices{display:grid;gap:14px;margin-top:28px}
+.voice{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+.voice .q{font-size:15px;line-height:1.8}
+.voice .q::before{content:"“";color:var(--navy);font-size:34px;line-height:0;vertical-align:-14px;margin-right:4px;font-family:Georgia,serif}
+.voice .who{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.voice .av{width:42px;height:42px;border-radius:50%;background:var(--navy-l);display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800;font-size:14px}
+.voice .who b{display:block;font-size:14px}
+.voice .who span{font-size:12px;color:var(--ink-2)}
+.voice .res{display:inline-block;margin-top:12px;font-size:12px;background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:6px;font-weight:700}
+
+/* faq */
+.faq{margin-top:24px;display:flex;flex-direction:column;gap:10px;max-width:800px;margin-left:auto;margin-right:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px}
+.faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:700;font-size:15px;position:relative;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--navy);font-weight:900;margin-right:10px}
+.faq summary::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg);transition:.2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq .a{padding:0 18px 18px 18px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+.faq .a::before{content:"A";color:var(--navy);font-weight:900;margin-right:10px}
+
+/* sns */
+.sns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.sns-grid a{aspect-ratio:1/1;border-radius:10px;overflow:hidden;display:block;position:relative;background:var(--navy-l)}
+.sns-grid svg{width:100%;height:100%}
+.sns-note{font-size:12px;color:var(--ink-2);margin-top:12px;text-align:center}
+.sns-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px;align-items:center}
+.sns-btns .btn{width:100%;max-width:360px}
+
+/* contact */
+.contact-grid{display:grid;gap:28px;margin-top:28px}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 20px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.f label .req{display:inline-block;background:var(--navy);color:#fff;font-size:10px;padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.f label .opt{display:inline-block;background:#e8ebf1;color:var(--ink-2);font-size:10px;padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #c5cddc;border-radius:10px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231f3a68' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.f textarea{min-height:130px;resize:vertical}
+.f .hint{font-size:12px;color:var(--ink-2);margin-top:4px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:4px 0 18px}
+.agree input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--navy)}
+.agree a{color:var(--navy);text-decoration:underline}
+.form .btn{width:100%}
+.form-note{font-size:12px;color:var(--ink-2);margin-top:10px;text-align:center}
+.done{display:none;background:var(--navy-l);border:1px solid #b9c4d8;border-radius:12px;padding:20px;text-align:center}
+.done.show{display:block}
+.done b{display:block;font-size:17px;color:var(--navy);margin-bottom:6px}
+.done p{font-size:14px;color:var(--ink-2)}
+.done .demo{display:inline-block;margin-top:10px;font-size:11px;background:#fff;border:1px dashed #b9c4d8;border-radius:6px;padding:3px 10px;color:var(--ink-2)}
+.form.sent .fields{display:none}
+.side h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.side p{font-size:14px;color:var(--ink-2)}
+.side .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:14px}
+.side .box ul{display:flex;flex-direction:column;gap:10px}
+.side .box li{font-size:14px;display:flex;gap:10px}
+.side .box li svg{flex:none;width:20px;height:20px;margin-top:3px}
+.side .box li b{display:block}
+
+/* footer */
+footer{background:var(--navy-d);color:#fff;padding:40px 0 28px}
+.ft{display:flex;flex-direction:column;gap:22px}
+.ft .logo{color:#fff}
+.ft .logo small{color:#aebbd6}
+.ft p{font-size:13px;color:#c9d3e6}
+.ft-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.ft-links a{color:#dfe6f3;padding:4px 0}
+.copy{font-size:11px;color:#8ea0c4;margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+
+/* fixed cta on mobile */
+.fix-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.fix-cta .btn{flex:1;min-height:48px;font-size:15px;padding:0 12px}
+body{padding-bottom:78px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.no-js .rv{opacity:1;transform:none}
+
+/* desktop */
+@media (min-width:760px){
+  .sec{padding:88px 0}
+  h2{font-size:36px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(4,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr);align-items:start}
+  .voices{grid-template-columns:repeat(3,1fr)}
+  .sns-grid{grid-template-columns:repeat(6,1fr)}
+  .sns-btns{flex-direction:row;justify-content:center}
+  .sns-btns .btn{width:auto}
+  .contact-grid{grid-template-columns:1.2fr .8fr}
+  .ai-wrap{grid-template-columns:1fr 1fr}
+  .hero{padding:80px 0 72px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero h1{font-size:50px}
+  .hero p.sub{font-size:17px}
+  .hero-cta{flex-direction:row}
+  .hero-cta .btn{width:auto;min-width:220px}
+  .kpi{max-width:520px}
+  .kpi b{font-size:28px}
+  .news .wrap{flex-direction:row;align-items:center;gap:28px}
+  .news ul{flex-direction:row;gap:28px}
+  .nav-btn{display:none}
+  nav{position:static;display:flex!important;border:0;padding:0;background:transparent;gap:4px;align-items:center}
+  nav a{border:0;padding:8px 12px;font-size:14px}
+  nav .nav-cta{margin:0 0 0 8px;padding:9px 18px}
+  .fix-cta{display:none}
+  body{padding-bottom:0}
+  .ft{flex-direction:row;justify-content:space-between;align-items:flex-start}
+  .ft-links{justify-content:flex-end;max-width:520px}
+  .copy{text-align:center}
+}
+</style>
+</head>
+<body class="no-js">
+
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="サンプル経理オフィス トップ">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1f3a68"/><path d="M11 27V13h5.5a4.5 4.5 0 0 1 0 9H11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 27l4-14 4 14M23.5 22h5" fill="none" stroke="#9fc0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>サンプル経理オフィス<small>AI × 在宅 経理代行</small></span>
+    </a>
+    <input type="checkbox" id="navt" class="nav-toggle" aria-label="メニューを開く">
+    <label for="navt" class="nav-btn" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav aria-label="メイン">
+      <a href="#service">サービス</a>
+      <a href="#flow">ご利用の流れ</a>
+      <a href="#price">料金</a>
+      <a href="#voice">お客様の声</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#contact" class="nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">個人事業主・従業員10名以下の会社向け</span>
+      <h1>経理にかける時間を、<br><span class="ac">月3時間</span>まで減らす。</h1>
+      <p class="sub">領収書は撮って送るだけ。AIが仕訳の下書きを作り、在宅の経理スタッフが確認して仕上げます。来所も郵送も不要で、月額9,800円から始められます。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">無料相談を申し込む
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#price">料金を見る</a>
+      </div>
+      <p class="hero-note">ご相談は無料・30分。しつこい営業はいたしません。</p>
+      <ul class="kpi">
+        <li><b>9,800<small>円〜</small></b><span>月額（税込）</span></li>
+        <li><b>3<small>営業日</small></b><span>最短で開始</span></li>
+        <li><b>0<small>回</small></b><span>来所・郵送の手間</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3a68"/><stop offset="1" stop-color="#3b5f9e"/></linearGradient>
+          <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1f3a68" flood-opacity=".16"/></filter>
+        </defs>
+        <!-- receipt -->
+        <g filter="url(#sh)">
+          <path d="M40 70h120v190l-12-10-12 10-12-10-12 10-12-10-12 10-12-10-12 10-12-10-12 10z" fill="#fff" stroke="#dfe4ee"/>
+          <rect x="58" y="90" width="70" height="8" rx="4" fill="#1f3a68"/>
+          <rect x="58" y="112" width="84" height="6" rx="3" fill="#dfe4ee"/>
+          <rect x="58" y="128" width="60" height="6" rx="3" fill="#dfe4ee"/>
+          <rect x="58" y="144" width="84" height="6" rx="3" fill="#dfe4ee"/>
+          <rect x="58" y="160" width="48" height="6" rx="3" fill="#dfe4ee"/>
+          <rect x="58" y="186" width="84" height="1.5" fill="#1f3a68"/>
+          <rect x="58" y="198" width="30" height="8" rx="4" fill="#dfe4ee"/>
+          <rect x="100" y="198" width="42" height="8" rx="4" fill="#1f3a68"/>
+        </g>
+        <!-- phone camera -->
+        <circle cx="150" cy="60" r="22" fill="#fff" stroke="#1f3a68" stroke-width="2.5"/>
+        <path d="M140 60a10 10 0 1 0 20 0 10 10 0 1 0-20 0z" fill="none" stroke="#1f3a68" stroke-width="2.5"/>
+        <circle cx="150" cy="60" r="3.5" fill="#1f3a68"/>
+        <!-- arrow 1 -->
+        <path d="M178 165c30 0 30 0 60 0" stroke="#1f3a68" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+        <path d="M232 158l10 7-10 7" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- AI box -->
+        <g filter="url(#sh)">
+          <rect x="250" y="112" width="106" height="106" rx="22" fill="url(#g1)"/>
+          <circle cx="303" cy="150" r="14" fill="none" stroke="#fff" stroke-width="3"/>
+          <circle cx="303" cy="150" r="4" fill="#fff"/>
+          <path d="M303 136v-10M303 174v-10M289 150h-10M327 150h-10M292 139l-7-7M321 139l7-7M292 161l-7 7M321 161l7 7" stroke="#9fc0ff" stroke-width="3" stroke-linecap="round"/>
+          <text x="303" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">AI 仕訳</text>
+        </g>
+        <!-- arrow 2 -->
+        <path d="M372 165c30 0 30 0 60 0" stroke="#1f3a68" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+        <path d="M426 158l10 7-10 7" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- person check -->
+        <circle cx="470" cy="128" r="22" fill="#e9eef7"/>
+        <circle cx="470" cy="120" r="8" fill="#1f3a68"/>
+        <path d="M455 142c3-9 27-9 30 0" fill="#1f3a68"/>
+        <circle cx="488" cy="142" r="11" fill="#fff" stroke="#1f3a68" stroke-width="2.5"/>
+        <path d="M482.5 142l4 4 7-8" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="470" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a68" font-family="sans-serif">人が確認</text>
+        <!-- report card -->
+        <g filter="url(#sh)">
+          <rect x="120" y="250" width="300" height="130" rx="16" fill="#fff" stroke="#dfe4ee"/>
+          <rect x="140" y="268" width="90" height="9" rx="4.5" fill="#1f3a68"/>
+          <rect x="140" y="286" width="56" height="6" rx="3" fill="#dfe4ee"/>
+          <!-- bars -->
+          <rect x="140" y="332" width="22" height="30" rx="4" fill="#dfe4ee"/>
+          <rect x="170" y="318" width="22" height="44" rx="4" fill="#dfe4ee"/>
+          <rect x="200" y="326" width="22" height="36" rx="4" fill="#dfe4ee"/>
+          <rect x="230" y="306" width="22" height="56" rx="4" fill="#1f3a68"/>
+          <rect x="260" y="312" width="22" height="50" rx="4" fill="#dfe4ee"/>
+          <rect x="290" y="296" width="22" height="66" rx="4" fill="#1f3a68"/>
+          <!-- numbers -->
+          <rect x="332" y="300" width="70" height="7" rx="3.5" fill="#dfe4ee"/>
+          <rect x="332" y="316" width="70" height="14" rx="4" fill="#e9eef7"/>
+          <rect x="332" y="340" width="70" height="7" rx="3.5" fill="#dfe4ee"/>
+          <rect x="332" y="356" width="46" height="7" rx="3.5" fill="#1f3a68"/>
+          <text x="140" y="372" font-size="10" fill="#4a5468" font-family="sans-serif">月次レポート（毎月10日まで）</text>
+        </g>
+        <path d="M303 232v6" stroke="#1f3a68" stroke-width="2.5" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS (self-update area) -->
+<div class="news">
+  <div class="wrap">
+    <h3>お知らせ</h3>
+    <ul>
+      <li><time datetime="2026-12-01">2026.12.01</time><span class="badge">NEW</span><span>サービス提供を開始しました。初月の基本料金は無料です。</span></li>
+      <li><time datetime="2026-11-20">2026.11.20</time><span>ホームページを公開しました。</span></li>
+    </ul>
+    <span class="edit-hint">この欄はご自身で追加・編集できる想定です（WordPress の管理画面から）</span>
+  </div>
+</div>
+
+<!-- TROUBLE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">こんなお悩みに</span>
+      <h2>本業の時間が、<br>経理に食われていませんか。</h2>
+    </div>
+    <div class="cards">
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>月末に領収書の山と向き合っている</h3>
+        <p>封筒に溜めた領収書を月末にまとめて入力。毎月5〜10時間が消え、売上につながる仕事が後ろにずれる。</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+        <h3>勘定科目や消費税の処理に自信がない</h3>
+        <p>「これは交際費？会議費？」「インボイスの登録番号は確認した？」毎回ネットで調べ、確定申告の直前にあわてる。</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>税理士に頼むほどの規模ではない</h3>
+        <p>顧問料は月3〜5万円。売上がまだ小さい段階では重く、結局自分でやるしかないと思っている。</p>
+      </div>
+    </div>
+    <div class="arrow-down rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </div>
+    <div class="solution rv">
+      <strong>AIで入力の9割を自動化し、人が最後に確認する。<br>だから「安く」「正確に」「手間なく」が同時に成り立ちます。</strong>
+      <p>当オフィスは在宅スタッフのみで運営し、事務所の家賃をかけていません。その分を料金に反映しています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="sec sec-alt" id="service">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">サービス内容</span>
+      <h2>日々の経理を、まるごとお任せ。</h2>
+      <p class="lead">記帳から月次の数字づくり、確定申告の準備まで。必要な範囲だけ選べます。</p>
+    </div>
+    <div class="svc">
+      <div class="card rv">
+        <div class="num">1</div>
+        <div>
+          <h3>記帳代行</h3>
+          <p>領収書・請求書・通帳の明細をスマホで撮影するか、クラウド会計と連携するだけ。AIが仕訳を起票し、スタッフが科目と税区分を確認します。</p>
+          <ul><li>月100枚まで基本料金内</li><li>インボイス番号の確認</li><li>freee・マネーフォワード対応</li></ul>
+        </div>
+      </div>
+      <div class="card rv">
+        <div class="num">2</div>
+        <div>
+          <h3>請求書・経費精算のサポート</h3>
+          <p>お客様への請求書の作成・送付、入金の照合、未入金のお知らせまで。経費精算の集計も代行します。</p>
+          <ul><li>請求書の作成・送付</li><li>入金チェック</li><li>未入金リマインド</li></ul>
+        </div>
+      </div>
+      <div class="card rv">
+        <div class="num">3</div>
+        <div>
+          <h3>月次レポート</h3>
+          <p>毎月10日までに、売上・経費・利益・現金残高を1枚にまとめてお送りします。「今月いくら使えるか」が見える状態を作ります。</p>
+          <ul><li>A4 1枚のまとめ</li><li>前月・前年との比較</li><li>オンライン面談 月1回（スタンダード以上）</li></ul>
+        </div>
+      </div>
+      <div class="card rv">
+        <div class="num">4</div>
+        <div>
+          <h3>確定申告・決算の準備</h3>
+          <p>1年分の帳簿を整え、申告に必要な資料をそろえます。申告書の作成・提出は提携税理士が担当するため、税務の判断も安心です。</p>
+          <ul><li>青色申告の資料準備</li><li>提携税理士への引き継ぎ</li><li>年末調整の資料整理</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="sec">
+  <div class="wrap">
+    <div class="ai-wrap">
+      <div class="rv">
+        <span class="eyebrow">AI × 人の目</span>
+        <h2>AIだけに任せない。<br>人だけにも頼らない。</h2>
+        <p class="lead">AIは速くて安い。でも間違えます。人は正確。でも時間がかかる。両方のいいところだけを組み合わせました。</p>
+        <ul class="ai-points" style="margin-top:18px">
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>AIが領収書を読んで仕訳を下書き</b><span>日付・金額・取引先・税率を自動で読み取り。手入力は原則ゼロ。</span></div></li>
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>経理経験5年以上のスタッフが全件を確認</b><span>科目の判断、二重計上、インボイス要件など、AIが苦手なところを人が見ます。</span></div></li>
+          <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>判断に迷うものはチャットで確認</b><span>勝手に処理せず、月に数件の質問をまとめてお送りします。返信は5分で済む形に。</span></div></li>
+        </ul>
+      </div>
+      <div class="rv" aria-hidden="true">
+        <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;margin:0 auto">
+          <rect x="20" y="20" width="480" height="340" rx="20" fill="#f5f7fb" stroke="#dfe4ee"/>
+          <text x="44" y="56" font-size="13" font-weight="700" fill="#1f3a68" font-family="sans-serif">仕訳の確認画面（イメージ）</text>
+          <!-- rows -->
+          <g font-family="sans-serif" font-size="12">
+            <rect x="44" y="76" width="432" height="44" rx="10" fill="#fff" stroke="#dfe4ee"/>
+            <text x="60" y="103" fill="#1c2230">11/04 サンプル文具店</text>
+            <text x="250" y="103" fill="#4a5468">消耗品費</text>
+            <text x="360" y="103" fill="#1c2230" font-weight="700">¥2,480</text>
+            <rect x="420" y="88" width="42" height="20" rx="10" fill="#1f3a68"/><text x="441" y="102" fill="#fff" text-anchor="middle" font-size="10" font-weight="700">確認済</text>
+
+            <rect x="44" y="128" width="432" height="44" rx="10" fill="#fff" stroke="#dfe4ee"/>
+            <text x="60" y="155" fill="#1c2230">11/06 サンプル珈琲</text>
+            <text x="250" y="155" fill="#4a5468">会議費</text>
+            <text x="360" y="155" fill="#1c2230" font-weight="700">¥1,200</text>
+            <rect x="420" y="140" width="42" height="20" rx="10" fill="#1f3a68"/><text x="441" y="154" fill="#fff" text-anchor="middle" font-size="10" font-weight="700">確認済</text>
+
+            <rect x="44" y="180" width="432" height="44" rx="10" fill="#fff" stroke="#1f3a68" stroke-width="1.5"/>
+            <text x="60" y="207" fill="#1c2230">11/12 サンプル酒店</text>
+            <text x="250" y="207" fill="#4a5468">交際費？</text>
+            <text x="360" y="207" fill="#1c2230" font-weight="700">¥8,800</text>
+            <rect x="420" y="192" width="42" height="20" rx="10" fill="#fff" stroke="#1f3a68"/><text x="441" y="206" fill="#1f3a68" text-anchor="middle" font-size="10" font-weight="700">質問</text>
+
+            <rect x="44" y="232" width="432" height="44" rx="10" fill="#fff" stroke="#dfe4ee"/>
+            <text x="60" y="259" fill="#1c2230">11/15 サンプル交通</text>
+            <text x="250" y="259" fill="#4a5468">旅費交通費</text>
+            <text x="360" y="259" fill="#1c2230" font-weight="700">¥3,140</text>
+            <rect x="420" y="244" width="42" height="20" rx="10" fill="#1f3a68"/><text x="441" y="258" fill="#fff" text-anchor="middle" font-size="10" font-weight="700">確認済</text>
+          </g>
+          <!-- chat bubble -->
+          <path d="M60 300h300a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H84l-16 12v-12H60a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12z" fill="#1f3a68"/>
+          <text x="72" y="327" font-size="12" fill="#fff" font-family="sans-serif">11/12 の酒店は、取引先との会食でしょうか？</text>
+          <circle cx="440" cy="320" r="22" fill="#e9eef7"/><circle cx="440" cy="313" r="7" fill="#1f3a68"/><path d="M427 334c3-8 23-8 26 0" fill="#1f3a68"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="sec sec-alt" id="flow">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">ご利用の流れ</span>
+      <h2>お問い合わせから、最短3営業日で開始。</h2>
+      <p class="lead">すべてオンラインで完結します。お会いする必要も、書類を郵送する必要もありません。</p>
+    </div>
+    <div class="flow">
+      <div class="step rv"><h3>無料相談</h3><p>フォームからご連絡ください。ビデオ通話か電話で30分、現状の経理の進め方とお悩みを伺います。</p><span class="time">所要 30分</span></div>
+      <div class="step rv"><h3>お見積もり・ご契約</h3><p>月の取引件数と必要な範囲から、プランとお見積もりをご提示。契約書は電子署名で完了します。</p><span class="time">翌営業日まで</span></div>
+      <div class="step rv"><h3>初期設定</h3><p>クラウド会計の連携、領収書の送り方、チャットの開設を一緒に行います。使い方は画面を見ながら20分で説明。</p><span class="time">オンライン 1回</span></div>
+      <div class="step rv"><h3>運用開始</h3><p>あとは領収書を撮って送るだけ。毎月10日までにレポートをお届けし、質問はチャットでいつでも。</p><span class="time">最短 3営業日で</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">料金プラン</span>
+      <h2>事業の大きさに合わせて、3つのプラン。</h2>
+      <p class="lead">すべて税込・月額。初期費用はかかりません。初月は基本料金無料でお試しいただけます。</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>ライト</h3>
+        <p class="for">副業・開業1年目の個人事業主に</p>
+        <div class="price"><b>9,800</b><small>円/月</small></div>
+        <p class="price-note">月の取引 50件まで</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>記帳代行（AI＋人の確認）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>月次レポート（A4 1枚）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>チャットでの質問（平日）</li>
+          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa3b5" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>請求書の作成・入金照合</li>
+          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa3b5" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>月1回のオンライン面談</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで相談する</a>
+      </div>
+      <div class="plan rec rv">
+        <span class="rib">いちばん選ばれています</span>
+        <h3>スタンダード</h3>
+        <p class="for">本業で安定して売上がある個人・法人に</p>
+        <div class="price"><b>19,800</b><small>円/月</small></div>
+        <p class="price-note">月の取引 150件まで</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>ライトの内容すべて</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>請求書の作成・送付・入金照合</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>月1回のオンライン面談（30分）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>確定申告・決算の資料準備</li>
+          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa3b5" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>給与計算・年末調整</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">このプランで相談する</a>
+      </div>
+      <div class="plan rv">
+        <h3>ビジネス</h3>
+        <p class="for">従業員を雇っている小規模法人に</p>
+        <div class="price"><b>39,800</b><small>円/月</small></div>
+        <p class="price-note">月の取引 400件まで</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>スタンダードの内容すべて</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>給与計算（10名まで）・年末調整</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>経費精算の集計・振込データ作成</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>月2回のオンライン面談</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>資金繰り表の作成</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで相談する</a>
+      </div>
+    </div>
+    <p class="price-foot">※ 取引件数が上限を超えた分は 1件 100円。確定申告書の作成・提出は提携税理士の別料金（個人 33,000円〜）です。契約期間の縛りはなく、1か月前のご連絡で解約できます。</p>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section class="sec sec-alt" id="voice">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">お客様の声</span>
+      <h2>「月末が怖くなくなった」</h2>
+      <p class="lead">※ 掲載している声・人物は仮のものです。実際のお客様の許可を得た内容に差し替えます。</p>
+    </div>
+    <div class="voices">
+      <div class="voice rv">
+        <p class="q">月末に3日かけていた入力が、スマホで撮るだけになりました。浮いた時間で新しいお客様を2件取れたので、料金はすぐ回収できています。</p>
+        <span class="res">月12時間 → 月1時間</span>
+        <div class="who"><div class="av">A</div><div><b>Aさん（40代）</b><span>Webデザイナー・個人事業主 / ライトプラン</span></div></div>
+      </div>
+      <div class="voice rv">
+        <p class="q">毎月10日にレポートが届くので、「今月いくら残るか」を見ながら仕入れを決められるようになりました。質問にも当日返事がきます。</p>
+        <span class="res">現金残高を毎月把握</span>
+        <div class="who"><div class="av">B</div><div><b>Bさん（30代）</b><span>飲食店 / スタンダードプラン</span></div></div>
+      </div>
+      <div class="voice rv">
+        <p class="q">税理士に月4万円払うのをためらっていました。給与計算まで含めてこの金額で、しかもチャットで気軽に聞けるのがありがたいです。</p>
+        <span class="res">年間 約24万円の削減</span>
+        <div class="who"><div class="av">C</div><div><b>Cさん（50代）</b><span>建設業・従業員6名 / ビジネスプラン</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">よくある質問</span>
+      <h2>はじめる前の、気になること。</h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>領収書は原本を送る必要がありますか？</summary><div class="a">いいえ。スマホで撮影した画像で問題ありません。電子帳簿保存法に沿った形で保存しますので、原本はお手元で保管いただくだけです。</div></details>
+      <details><summary>今使っている会計ソフトのまま頼めますか？</summary><div class="a">freee、マネーフォワード クラウド、弥生会計オンラインに対応しています。これから始める方には、事業内容に合うものをご提案します。</div></details>
+      <details><summary>AIに任せて、間違いがあったらどうなりますか？</summary><div class="a">AIの下書きは、経理経験5年以上のスタッフが全件確認してから確定します。万一当オフィスの処理に誤りがあった場合は、無償で修正します。</div></details>
+      <details><summary>確定申告もお願いできますか？</summary><div class="a">申告書の作成と提出は、法律上税理士しかできません。当オフィスで1年分の帳簿と資料を整え、提携税理士へ引き継ぎます。税理士費用は別途（個人 33,000円〜）です。</div></details>
+      <details><summary>データの管理は安全ですか？</summary><div class="a">お預かりしたデータは暗号化されたクラウド上で管理し、スタッフは2段階認証でのみアクセスできます。契約終了時にはすべてのデータを削除し、削除証明をお送りします。</div></details>
+      <details><summary>途中でプランの変更や解約はできますか？</summary><div class="a">できます。プラン変更は翌月から、解約は1か月前のご連絡で可能です。最低契約期間はありません。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- SNS -->
+<section class="sec sec-alt" id="sns">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">Instagram</span>
+      <h2>経理のコツを、毎週発信しています。</h2>
+      <p class="lead">「これは経費になる？」「インボイスの確認方法」など、1分で読める投稿です。</p>
+    </div>
+    <div class="sns-grid rv" aria-label="Instagram の最新投稿（仮）">
+      <a href="#sns" aria-label="投稿1"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9eef7"/><text x="50" y="44" text-anchor="middle" font-size="9" font-weight="700" fill="#1f3a68" font-family="sans-serif">経費になる？</text><text x="50" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#1f3a68" font-family="sans-serif">#01</text></svg></a>
+      <a href="#sns" aria-label="投稿2"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f3a68"/><text x="50" y="44" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">インボイス</text><text x="50" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif">#02</text></svg></a>
+      <a href="#sns" aria-label="投稿3"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><rect x="18" y="50" width="12" height="30" fill="#dfe4ee"/><rect x="36" y="38" width="12" height="42" fill="#dfe4ee"/><rect x="54" y="44" width="12" height="36" fill="#1f3a68"/><rect x="72" y="28" width="12" height="52" fill="#1f3a68"/></svg></a>
+      <a href="#sns" aria-label="投稿4"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9eef7"/><text x="50" y="44" text-anchor="middle" font-size="9" font-weight="700" fill="#1f3a68" font-family="sans-serif">青色申告</text><text x="50" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#1f3a68" font-family="sans-serif">#04</text></svg></a>
+      <a href="#sns" aria-label="投稿5"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="26" fill="none" stroke="#1f3a68" stroke-width="7"/><path d="M50 50V24a26 26 0 0 1 26 26z" fill="#1f3a68"/></svg></a>
+      <a href="#sns" aria-label="投稿6"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f3a68"/><text x="50" y="44" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">月次レポート</text><text x="50" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif">#06</text></svg></a>
+    </div>
+    <p class="sns-note">本番では Instagram の最新投稿を自動で表示します（公式の埋め込み機能を使用）。</p>
+    <div class="sns-btns rv">
+      <a class="btn btn-ghost" href="#sns">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Instagram をフォロー</a>
+      <a class="btn btn-ghost" href="#sns">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/></svg>
+        公式アカウントで相談</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">お問い合わせ</span>
+      <h2>まずは30分、無料でご相談ください。</h2>
+      <p class="lead">2営業日以内にご返信します。「まだ依頼するか決めていない」段階でも歓迎です。</p>
+    </div>
+    <div class="contact-grid">
+      <form class="form rv" id="cform" novalidate>
+        <div class="fields">
+          <div class="f"><label for="name">お名前<span class="req">必須</span></label><input id="name" name="name" type="text" autocomplete="name" placeholder="山田 太郎" required></div>
+          <div class="f"><label for="email">メールアドレス<span class="req">必須</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="example@example.com" required></div>
+          <div class="f"><label for="tel">電話番号<span class="opt">任意</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="090-0000-0000"></div>
+          <div class="f"><label for="biz">事業の形態<span class="req">必須</span></label>
+            <select id="biz" name="biz" required>
+              <option value="">選んでください</option>
+              <option>個人事業主（開業前・準備中）</option>
+              <option>個人事業主（開業済み）</option>
+              <option>法人（従業員なし）</option>
+              <option>法人（従業員あり）</option>
+              <option>その他</option>
+            </select></div>
+          <div class="f"><label for="cnt">月の取引件数の目安<span class="opt">任意</span></label>
+            <select id="cnt" name="cnt">
+              <option value="">わからない</option>
+              <option>〜50件</option>
+              <option>51〜150件</option>
+              <option>151〜400件</option>
+              <option>400件以上</option>
+            </select><p class="hint">領収書・請求書・入出金の合計のおおよその数で構いません。</p></div>
+          <div class="f"><label for="msg">ご相談内容<span class="opt">任意</span></label><textarea id="msg" name="msg" placeholder="例：確定申告が毎年ギリギリになるので、記帳から任せたい。freee を使っています。"></textarea></div>
+          <label class="agree"><input type="checkbox" id="agree" required><span><a href="#privacy">プライバシーポリシー</a>に同意のうえ送信します。</span></label>
+          <button type="submit" class="btn btn-primary">無料相談を申し込む</button>
+          <p class="form-note">送信の動作見本です。本番ではメール通知・自動返信とつなぎます。</p>
+        </div>
+        <div class="done" id="done" role="status">
+          <b>お申し込みありがとうございます。</b>
+          <p>2営業日以内に、ご入力のメールアドレスへご連絡します。<br>自動返信メールが届かない場合は、迷惑メールフォルダをご確認ください。</p>
+          <span class="demo">送信の動作見本です。実際には送信されていません。</span>
+        </div>
+      </form>
+      <aside class="side rv">
+        <h3>ご相談の前に</h3>
+        <p>フォームの内容をもとに、ビデオ通話または電話の日程をご提案します。資料の準備は不要です。</p>
+        <div class="box">
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>受付時間</b>平日 9:00〜18:00（フォームは24時間）</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 8l8 5 8-5"/></svg><div><b>返信の目安</b>2営業日以内</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><b>個人情報の取り扱い</b>ご相談以外の目的には使いません</div></li>
+          </ul>
+        </div>
+        <div class="box">
+          <b style="display:block;font-size:14px;margin-bottom:6px">サンプル経理オフィス</b>
+          <p style="font-size:13px">代表：サンプル 花子（仮）<br>所在地：東京都（在宅勤務のため住所非公開）<br>対応エリア：全国（オンライン）</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="privacy">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#top">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff"/><path d="M11 27V13h5.5a4.5 4.5 0 0 1 0 9H11" fill="none" stroke="#1f3a68" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 27l4-14 4 14M23.5 22h5" fill="none" stroke="#3b5f9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>サンプル経理オフィス<small>AI × 在宅 経理代行</small></span>
+        </a>
+        <p style="margin-top:12px">個人事業主・小規模企業のための、AIを活用した在宅経理代行。<br>記帳・請求・月次レポート・確定申告の準備まで。</p>
+      </div>
+      <ul class="ft-links">
+        <li><a href="#service">サービス内容</a></li>
+        <li><a href="#flow">ご利用の流れ</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#voice">お客様の声</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#sns">Instagram</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="#privacy">プライバシーポリシー</a></li>
+        <li><a href="#privacy">特定商取引法に基づく表記</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 サンプル経理オフィス（仮）</p>
+  </div>
+</footer>
+
+<div class="fix-cta" aria-hidden="true">
+  <a class="btn btn-ghost" href="#price">料金を見る</a>
+  <a class="btn btn-primary" href="#contact">無料相談</a>
+</div>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+
+  // 控えめなフェードイン
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }else{
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // メニューを閉じる（スマホ）
+  var navt=document.getElementById('navt');
+  document.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click',function(){ navt.checked=false; }); });
+
+  // フォーム：送信の動作見本（送信はしない）
+  var form=document.getElementById('cform');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var ok=true;
+    form.querySelectorAll('[required]').forEach(function(f){
+      var bad=(f.type==='checkbox')?!f.checked:!f.value.trim();
+      if(f.type==='email'&&f.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) bad=true;
+      f.style.outline=bad?'2px solid #c0392b':'';
+      if(bad&&ok){ f.focus(); ok=false; }
+    });
+    if(!ok) return;
+    form.classList.add('sent');
+    document.getElementById('done').classList.add('show');
+    form.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-fafcb5e338?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

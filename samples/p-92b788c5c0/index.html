@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>紙資料 → スプレッドシート 転記ツール（第一版）</title>
+<style>
+:root{--base:#1f3a5f;--base-d:#152a47;--base-l:#e9eef6;--acc:#e8a33d;--acc-d:#c9861f;--bg:#f6f7f9;--ink:#1c2430;--mute:#5b6775;--line:#dde3ea;--ok:#2f8f5b;--warn:#b9780f;--err:#c23b3b}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;max-width:100%}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--base)}
+.notice{background:#fff6e5;color:#6b4b0b;font-size:12px;line-height:1.5;padding:6px 14px;border-bottom:1px solid #f1dcb2;text-align:center}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--base);font-size:16px}
+.brand svg{width:28px;height:28px}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:11px;line-height:1.2}
+.ver{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+/* hero */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:28px 0 36px}
+.hero .grid{display:grid;gap:26px}
+.hero h1{font-size:clamp(28px,7vw,52px);line-height:1.25;letter-spacing:-.01em;margin:0 0 14px;font-weight:900;color:var(--base-d)}
+.hero h1 em{font-style:normal;color:var(--acc-d);background:linear-gradient(transparent 62%,#fde7bd 62%)}
+.hero p.lead{font-size:16px;color:var(--mute);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .12s,box-shadow .12s;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--acc);color:#2b1d05;box-shadow:0 6px 18px rgba(232,163,61,.35)}
+.btn.p:hover{background:#f0b254}
+.btn.s{background:#fff;color:var(--base);border-color:var(--base)}
+.btn.s:hover{background:var(--base-l)}
+.btn.g{background:var(--base);color:#fff}
+.btn.g:hover{background:var(--base-d)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:14px;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--base-d);line-height:1.2}
+.stat span{font-size:12px;color:var(--mute)}
+.art{display:flex;justify-content:center}
+.art svg{width:100%;max-width:520px;height:auto}
+/* sections */
+section{padding:44px 0}
+section.alt{background:var(--bg)}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--acc-d);margin-bottom:6px}
+h2{font-size:clamp(24px,5.5vw,36px);line-height:1.3;margin:0 0 10px;font-weight:900;color:var(--base-d)}
+.sub{color:var(--mute);margin:0 0 26px;font-size:15px}
+/* tool */
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(21,42,71,.04)}
+.step h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:18px;color:var(--base-d)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--base);color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.step p.d{margin:0 0 14px;color:var(--mute);font-size:14px}
+.mock{font-size:12px;color:#7a5a1a;background:#fff6e5;border:1px dashed #e9cf95;border-radius:8px;padding:6px 10px;margin:10px 0 0;display:inline-block}
+.drop{border:2px dashed #b9c6d8;border-radius:14px;padding:18px;text-align:center;background:var(--base-l);color:var(--base-d)}
+.drop input{display:none}
+.drop label{display:inline-block;margin-top:8px;cursor:pointer;text-decoration:underline;font-weight:700}
+.files{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.2em}
+.paper{display:flex;gap:14px;align-items:flex-start;margin-top:14px}
+.paper svg{width:120px;flex:none;height:auto}
+.paper .pt{font-size:13px;color:var(--mute)}
+textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.6 ui-monospace,"Consolas","Menlo",monospace;color:var(--ink);resize:vertical;white-space:pre;overflow:auto;background:#fbfcfd}
+textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:14px;background:#fff;color:var(--ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid #eef2f6;padding:8px 10px;text-align:left;white-space:nowrap}
+th{background:var(--base-l);color:var(--base-d);font-weight:800;position:sticky;top:0}
+td.n{color:var(--mute);background:#fafbfc;text-align:right;font-size:11px;width:36px}
+td[contenteditable]{cursor:text}
+td[contenteditable]:focus{outline:2px solid var(--base);outline-offset:-2px;background:#fff}
+td.fw{background:#fff3cd}
+td.conf{background:#ffe3a3}
+td.calc{background:#fcd9d9;color:#7a1d1d;font-weight:700}
+td.empty{background:#f0f2f5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mute);margin:10px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.08)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.sum div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.sum b{display:block;font-size:22px;line-height:1.1;color:var(--base-d)}
+.sum span{font-size:11px;color:var(--mute)}
+.sum .bad b{color:var(--err)}
+.sum .good b{color:var(--ok)}
+.issues{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+.issues li{padding:6px 0;border-top:1px dashed var(--line)}
+.issues li:first-child{border-top:0}
+.issues .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;color:#fff;background:var(--warn)}
+.issues .tag.calc{background:var(--err)}
+.issues .tag.ok{background:var(--ok)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--base-d);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* flow */
+.flow{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px;color:var(--base-d)}
+.card ol,.card ul{margin:0;padding-left:20px;font-size:14px}
+.card li{margin:4px 0}
+.card .t{font-size:12px;color:var(--acc-d);font-weight:700;letter-spacing:.08em}
+.cols3{display:grid;gap:14px}
+.q{background:#fff;border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:14px}
+footer{padding:26px 0 40px;font-size:12px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
+@media (min-width:900px){
+ .hero{padding:48px 0 60px}
+ .hero .grid{grid-template-columns:1.1fr .9fr;align-items:center}
+ .hero p.lead{font-size:18px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .two .step{margin-bottom:16px}
+ .flow{grid-template-columns:1fr 1fr}
+ .cols3{grid-template-columns:1fr 1fr 1fr}
+ .sum{max-width:520px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<div class="wrap">
+<header class="top">
+ <div class="brand">
+  <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="16" height="20" rx="2" fill="#1f3a5f"/><rect x="6" y="6" width="10" height="1.6" fill="#fff"/><rect x="6" y="10" width="10" height="1.6" fill="#fff"/><rect x="6" y="14" width="6" height="1.6" fill="#fff"/><rect x="12" y="12" width="14" height="14" rx="2" fill="#e8a33d"/><path d="M15 15h8v8h-8z M15 19h8 M19 15v8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>
+  <div>サンプル転記ツール<small>紙資料 → スプレッドシート</small></div>
+ </div>
+ <span class="ver">第一版 2026-12-08</span>
+</header>
+</div>
+
+<div class="hero">
+ <div class="wrap grid">
+  <div>
+   <h1>紙の資料 39 ページを、<br><em>確認ずみ</em>のスプレッドシートに。</h1>
+   <p class="lead">OCR で読み取り、表に整え、読み違いを自動で洗い出してから貼り付けます。6 シート分を同じ手順で繰り返せるよう、ブラウザだけで動く第一版を先に作りました。</p>
+   <div class="btns">
+    <a class="btn p" href="#tool">下で動かしてみる</a>
+    <a class="btn s" href="#flow">進め方を見る</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>4 種類</b><span>読み違いを自動検出</span></div>
+    <div class="stat"><b>1 クリック</b><span>スプレッドシートへ貼り付け</span></div>
+    <div class="stat"><b>同じ手順</b><span>2 回目以降も繰り返せる</span></div>
+   </div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 520 340" role="img" aria-label="紙の資料がOCRを通って表になる図">
+    <defs><filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#152a47" flood-opacity=".15"/></filter></defs>
+    <g filter="url(#sh)">
+     <rect x="40" y="70" width="150" height="200" rx="6" fill="#fff" stroke="#dde3ea"/>
+     <rect x="30" y="58" width="150" height="200" rx="6" fill="#fff" stroke="#dde3ea"/>
+     <rect x="20" y="46" width="150" height="200" rx="6" fill="#fff" stroke="#dde3ea"/>
+    </g>
+    <g fill="#c7d0dc">
+     <rect x="36" y="64" width="70" height="8" rx="2" fill="#1f3a5f"/>
+     <rect x="36" y="84" width="118" height="5" rx="2"/><rect x="36" y="96" width="118" height="5" rx="2"/><rect x="36" y="108" width="90" height="5" rx="2"/>
+     <rect x="36" y="128" width="118" height="5" rx="2"/><rect x="36" y="140" width="118" height="5" rx="2"/><rect x="36" y="152" width="100" height="5" rx="2"/>
+     <rect x="36" y="172" width="118" height="5" rx="2"/><rect x="36" y="184" width="70" height="5" rx="2"/>
+     <rect x="36" y="204" width="118" height="5" rx="2"/><rect x="36" y="216" width="118" height="5" rx="2"/>
+    </g>
+    <text x="95" y="290" text-anchor="middle" font-size="13" fill="#5b6775" font-weight="700">紙資料 39 ページ</text>
+    <g>
+     <path d="M190 150 H250" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/>
+     <path d="M242 140 L256 150 L242 160" fill="none" stroke="#e8a33d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="222" cy="150" r="22" fill="#fff6e5" stroke="#e8a33d" stroke-width="2"/>
+     <path d="M212 150 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0 M229 157 l7 7" fill="none" stroke="#c9861f" stroke-width="2.5" stroke-linecap="round"/>
+     <text x="222" y="190" text-anchor="middle" font-size="12" fill="#5b6775" font-weight="700">OCR + 検算</text>
+    </g>
+    <g filter="url(#sh)"><rect x="270" y="56" width="230" height="200" rx="8" fill="#fff" stroke="#dde3ea"/></g>
+    <rect x="270" y="56" width="230" height="28" rx="8" fill="#1f3a5f"/>
+    <rect x="270" y="72" width="230" height="12" fill="#1f3a5f"/>
+    <g stroke="#e3e8ee" stroke-width="1">
+     <path d="M270 112h230M270 140h230M270 168h230M270 196h230M270 224h230"/>
+     <path d="M330 84v172M400 84v172M450 84v172"/>
+    </g>
+    <g fill="#fff" font-size="10" font-weight="700"><text x="280" y="75">日付</text><text x="338" y="75">取引先</text><text x="408" y="75">数量</text><text x="458" y="75">金額</text></g>
+    <g fill="#c7d0dc">
+     <rect x="280" y="94" width="40" height="6" rx="2"/><rect x="338" y="94" width="50" height="6" rx="2"/><rect x="408" y="94" width="24" height="6" rx="2"/><rect x="458" y="94" width="30" height="6" rx="2"/>
+     <rect x="280" y="122" width="40" height="6" rx="2"/><rect x="338" y="122" width="44" height="6" rx="2"/><rect x="408" y="122" width="24" height="6" rx="2"/><rect x="458" y="122" width="30" height="6" rx="2" fill="#e8a33d"/>
+     <rect x="280" y="150" width="40" height="6" rx="2"/><rect x="338" y="150" width="52" height="6" rx="2"/><rect x="408" y="150" width="24" height="6" rx="2" fill="#e8a33d"/><rect x="458" y="150" width="30" height="6" rx="2"/>
+     <rect x="280" y="178" width="40" height="6" rx="2"/><rect x="338" y="178" width="48" height="6" rx="2"/><rect x="408" y="178" width="24" height="6" rx="2"/><rect x="458" y="178" width="30" height="6" rx="2"/>
+     <rect x="280" y="206" width="40" height="6" rx="2"/><rect x="338" y="206" width="40" height="6" rx="2"/><rect x="408" y="206" width="24" height="6" rx="2"/><rect x="458" y="206" width="30" height="6" rx="2"/>
+    </g>
+    <text x="385" y="290" text-anchor="middle" font-size="13" fill="#5b6775" font-weight="700">要確認セルに色をつけて納品前に直す</text>
+   </svg>
+  </div>
+ </div>
+</div>
+
+<section id="tool">
+ <div class="wrap">
+  <span class="kicker">動く第一版</span>
+  <h2>読み取り → 整形 → 検算 → 貼り付け</h2>
+  <p class="sub">下の 4 ステップは、このページ上で実際に動きます。文字を書き換えると検算も追いかけます。</p>
+
+  <div class="two">
+  <div class="step">
+   <h3><span class="num">1</span>原本（スキャン PDF・画像）を置く</h3>
+   <p class="d">1 シート分のファイルをまとめて選びます。枚数と順番をここで確かめます。</p>
+   <div class="drop">
+    <strong>ここにファイルをドロップ</strong><br>
+    <label for="files">または、ファイルを選ぶ</label>
+    <input id="files" type="file" multiple accept="image/*,.pdf">
+    <div class="files" id="fileList">まだファイルはありません（選ばなくても下の見本で動きます）</div>
+   </div>
+   <div class="paper">
+    <svg viewBox="0 0 120 150" aria-hidden="true"><rect x="4" y="4" width="112" height="142" rx="4" fill="#fff" stroke="#c7d0dc"/><rect x="14" y="14" width="60" height="7" fill="#1f3a5f"/><g fill="#c7d0dc"><rect x="14" y="30" width="92" height="4"/><rect x="14" y="40" width="92" height="4"/><rect x="14" y="50" width="92" height="4"/><rect x="14" y="60" width="92" height="4"/><rect x="14" y="70" width="92" height="4"/><rect x="14" y="80" width="60" height="4"/></g><g stroke="#e3e8ee"><path d="M14 95h92M14 107h92M14 119h92M14 131h92M40 95v40M70 95v40M90 95v40"/></g></svg>
+    <div class="pt">
+     <button class="btn g sm" id="runOcr" type="button">OCR を実行する（仮）</button>
+     <div class="mock">本番では Google Cloud Vision（文字認識 API）とつなぎます。ここでは仮の読み取り結果をステップ 2 に流し込みます。</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="step">
+   <h3><span class="num">2</span>読み取った文字を表に整える</h3>
+   <p class="d">OCR の結果、またはお手元の文字データを貼り付けて「表にする」を押します。区切りは自動で判定します。</p>
+   <textarea id="ocrText" spellcheck="false" aria-label="OCR 結果の文字">日付	伝票番号	取引先	品名	数量	単価	金額
+2026/04/01	A-1001	サンプル商事	コピー用紙 A4	20	1,250	25,000
+2026/04/01	A-1002	サンプル工業	トナー BK	3	8,900	26,700
+2026/04/02	A-1OO3	サンプル物産	封筒 長3	50	45	2,250
+2026/04/02	A-1004	サンプル商事	クリアファイル	l5	180	2,700
+2026/04/03	A-1005	サンプル運輸	養生テープ	12	３２０	3,840
+2026/04/03	A-1006	サンプル建設	軍手 12双	30	95	2,580
+2026/04/04	A-1007	サンプル商事	付箋 75mm	8	260	2,080</textarea>
+   <div class="row">
+    <button class="btn p sm" id="parse" type="button">表にする</button>
+    <select id="delim" aria-label="区切り文字">
+     <option value="auto">区切り: 自動判定</option>
+     <option value="tab">タブ</option>
+     <option value="comma">カンマ</option>
+     <option value="space">空白 2 つ以上</option>
+    </select>
+    <button class="btn s sm" id="resetSample" type="button">見本の文字に戻す</button>
+   </div>
+  </div>
+  </div>
+
+  <div class="step">
+   <h3><span class="num">3</span>読み違いを洗い出して直す</h3>
+   <p class="d">色のついたセルだけ原本と見比べれば足ります。セルを押すとその場で書き換えられます。</p>
+   <div class="sum">
+    <div><b id="sRows">0</b><span>データ行</span></div>
+    <div><b id="sCols">0</b><span>列</span></div>
+    <div id="sIssueBox" class="bad"><b id="sIssues">0</b><span>要確認セル</span></div>
+   </div>
+   <div class="row" style="margin:0 0 12px">
+    <button class="btn g sm" id="normalize" type="button">全角の数字・記号を半角に直す</button>
+    <button class="btn s sm" id="recheck" type="button">検算をやり直す</button>
+   </div>
+   <div class="tbl">
+    <table id="grid">
+     <thead><tr><th></th><th>日付</th><th>伝票番号</th><th>取引先</th><th>品名</th><th>数量</th><th>単価</th><th>金額</th></tr></thead>
+     <tbody>
+      <tr><td class="n">1</td><td>2026/04/01</td><td>A-1001</td><td>サンプル商事</td><td>コピー用紙 A4</td><td>20</td><td>1,250</td><td>25,000</td></tr>
+      <tr><td class="n">2</td><td>2026/04/01</td><td>A-1002</td><td>サンプル工業</td><td>トナー BK</td><td>3</td><td>8,900</td><td>26,700</td></tr>
+      <tr><td class="n">3</td><td>2026/04/02</td><td>A-1OO3（O と 0 の読み違い）</td><td>サンプル物産</td><td>封筒 長3</td><td>50</td><td>45</td><td>2,250</td></tr>
+      <tr><td class="n">4</td><td>2026/04/02</td><td>A-1004</td><td>サンプル商事</td><td>クリアファイル</td><td>l5（l と 1 の読み違い）</td><td>180</td><td>2,700</td></tr>
+      <tr><td class="n">5</td><td>2026/04/03</td><td>A-1005</td><td>サンプル運輸</td><td>養生テープ</td><td>12</td><td>３２０（全角）</td><td>3,840</td></tr>
+      <tr><td class="n">6</td><td>2026/04/03</td><td>A-1006</td><td>サンプル建設</td><td>軍手 12双</td><td>30</td><td>95</td><td>2,580（30×95=2,850 と不一致）</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="legend">
+    <span><i style="background:#fcd9d9"></i>数量×単価と金額が合わない</span>
+    <span><i style="background:#ffe3a3"></i>数字と紛らわしい文字（O・l・I・S）</span>
+    <span><i style="background:#fff3cd"></i>全角の数字・記号</span>
+    <span><i style="background:#f0f2f5"></i>空欄</span>
+   </div>
+   <ul class="issues" id="issueList"></ul>
+  </div>
+
+  <div class="step">
+   <h3><span class="num">4</span>スプレッドシートへ渡す・途中保存</h3>
+   <p class="d">「コピー」のあと Google スプレッドシートの A1 を選んで貼り付けると、列がそのまま入ります。</p>
+   <div class="row" style="margin:0">
+    <button class="btn p sm" id="copyTsv" type="button">スプレッドシート用にコピー</button>
+    <button class="btn g sm" id="dlCsv" type="button">CSV をダウンロード</button>
+    <button class="btn s sm" id="save" type="button">この端末に途中保存</button>
+    <button class="btn s sm" id="restore" type="button">保存から戻す</button>
+   </div>
+   <div class="mock">本番では Google Sheets API で指定のシートに直接書き込みます（シート名 = 資料名、1 回分を 1 タブ）。</div>
+   <p id="saveInfo" style="font-size:12px;color:var(--mute);margin:10px 0 0"></p>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="flow">
+ <div class="wrap">
+  <span class="kicker">進め方</span>
+  <h2>初回に手順を固め、2 回目以降は同じ流れで</h2>
+  <p class="sub">資料が続くとのことなので、1 回目で「この資料はこう読む」を作っておき、次からはそれを流すだけにします。</p>
+  <div class="flow">
+   <div class="card">
+    <div class="t">初回（6 シート・約 39 ページ）</div>
+    <h3>形を合わせてから全部を仕上げる</h3>
+    <ol>
+     <li>データを受け取り、まず 2〜3 ページ分を上のツールで表にしてお見せする（列の並び・書式の確認）</li>
+     <li>OK をいただいたら残りのページを同じ設定で読み取る</li>
+     <li>色のついたセルを原本と突き合わせて直し、要確認が 0 になってから納品</li>
+     <li>スプレッドシートは 1 シート = 1 タブ。元ページ番号の列を付けて、あとから原本に戻れるようにする</li>
+    </ol>
+   </div>
+   <div class="card">
+    <div class="t">2 回目以降</div>
+    <h3>手順をそのまま流すだけ</h3>
+    <ul>
+     <li>同じ様式の資料なら、列の判定・検算のルールを再利用。読み取りの設定をやり直す手間がなくなる</li>
+     <li>様式が違う資料は、列の名前と検算ルールだけ足して対応</li>
+     <li>納品のたびに「読み取ったページ数・要確認だった件数・直した件数」を 1 行で報告</li>
+     <li>手書きや薄い印字が多いページは、その旨を先にお伝えして確認の仕方を相談</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <span class="kicker">この第一版について</span>
+  <h2>できること・足すこと・確認したい点</h2>
+  <div class="cols3">
+   <div class="card">
+    <h3>この第一版でできること</h3>
+    <ul>
+     <li>文字データを貼り付けて表にする（タブ・カンマ・空白を自動判定）</li>
+     <li>全角→半角の一括修正</li>
+     <li>O/0・l/1 などの紛らわしい文字、数量×単価と金額の不一致、空欄を色で表示</li>
+     <li>セルをその場で書き換え、検算が追従</li>
+     <li>スプレッドシートへ貼り付けられる形でコピー、CSV ダウンロード、端末への途中保存</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>本番までに足すこと</h3>
+    <ul>
+     <li>スキャン PDF・画像を OCR にかける処理（Google Cloud Vision。1 ページずつ結果を保存）</li>
+     <li>Google スプレッドシートへの直接書き込み（タブ分け・ページ番号列）</li>
+     <li>資料ごとの列名・検算ルールの登録（2 回目以降の再利用）</li>
+     <li>原本の画像と表を横に並べて見比べる確認画面</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>確認したい点</h3>
+    <div class="q">資料はスキャン済みの PDF や画像でいただけますか。紙の郵送ではなく、データでのやり取りを想定しています。</div>
+    <div class="q">スプレッドシートの列の並びや書式に指定はありますか。見本があればそれに合わせます。</div>
+    <div class="q">表の中に手書きの部分はありますか（手書きは読み取りの精度が下がるため、確認の仕方を変えます）。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">このページは応募に添えた動く試作です。内容・数字はすべて仮のものです。</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var ta=$('#ocrText'), grid=$('#grid'), toastEl=$('#toast');
+ var SAMPLE=ta.value;
+ var rows=[]; // rows[0] = header
+ var KEY='sample_tenki_v1';
+
+ function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){toastEl.classList.remove('on')},2400)}
+ function toHalf(s){return String(s).replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF0C\uFF0E\uFF0D\uFF0F\uFF1A]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/\u3000/g,' ')}
+ function num(v){var t=toHalf(v).replace(/,/g,'').trim();return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null}
+
+ function detect(lines){
+  var m=$('#delim').value;
+  if(m==='tab')return /\t/; if(m==='comma')return /,/; if(m==='space')return / {2,}/;
+  if(lines.some(function(l){return l.indexOf('\t')>=0}))return /\t/;
+  var cnt=lines.map(function(l){return (l.match(/,/g)||[]).length});
+  if(cnt[0]>0&&cnt.every(function(c){return c===cnt[0]}))return /,/;
+  if(lines.some(function(l){return / {2,}/.test(l)}))return / {2,}/;
+  return / +/;
+ }
+ function parse(text){
+  var lines=text.split(/\r?\n/).filter(function(l){return l.trim()!==''});
+  if(!lines.length)return [];
+  var d=detect(lines);
+  var out=lines.map(function(l){return l.split(d).map(function(c){return c.trim()})});
+  var w=Math.max.apply(null,out.map(function(r){return r.length}));
+  out.forEach(function(r){while(r.length<w)r.push('')});
+  return out;
+ }
+
+ function colIndex(name){
+  if(!rows.length)return -1;
+  for(var i=0;i<rows[0].length;i++){if(rows[0][i].indexOf(name)>=0)return i}
+  return -1;
+ }
+ function check(){
+  var issues={}; var list=[];
+  if(rows.length<2)return {map:issues,list:list};
+  var qi=colIndex('数量'),ui=colIndex('単価'),ai=colIndex('金額');
+  for(var r=1;r<rows.length;r++){
+   for(var c=0;c<rows[r].length;c++){
+    var v=rows[r][c], k=r+','+c, h=rows[0][c]||('列'+(c+1));
+    if(v===''){issues[k]={t:'empty',m:'空欄'};continue}
+    if(/\d[OolIS]|[OolIS]\d/.test(v)){issues[k]={t:'conf',m:'数字と紛らわしい文字'};list.push({t:'conf',r:r,h:h,m:'「'+v+'」に O・l・I・S が混ざっています。0・1・5 の読み違いの可能性'});continue}
+    if(/[\uFF10-\uFF19\uFF0C\uFF0E]/.test(v)){issues[k]={t:'fw',m:'全角の数字・記号'};list.push({t:'fw',r:r,h:h,m:'「'+v+'」が全角です。上のボタンで一括修正できます'})}
+   }
+   if(qi>=0&&ui>=0&&ai>=0){
+    var q=num(rows[r][qi]),u=num(rows[r][ui]),a=num(rows[r][ai]);
+    if(q!==null&&u!==null&&a!==null&&Math.abs(q*u-a)>0.001){
+     issues[r+','+ai]={t:'calc',m:'数量×単価と不一致'};
+     list.push({t:'calc',r:r,h:rows[0][ai],m:q+' × '+u+' = '+(q*u).toLocaleString()+' のはずが「'+rows[r][ai]+'」。桁の入れ違いか読み違い'});
+    }
+   }
+  }
+  return {map:issues,list:list};
+ }
+
+ function applyChecks(){
+  var res=check();
+  var tds=grid.querySelectorAll('td[data-r]');
+  for(var i=0;i<tds.length;i++){
+   var td=tds[i],k=td.getAttribute('data-r')+','+td.getAttribute('data-c');
+   td.className=res.map[k]?res.map[k].t:''; td.title=res.map[k]?res.map[k].m:'';
+  }
+  var n=Object.keys(res.map).filter(function(k){return res.map[k].t!=='empty'}).length;
+  $('#sRows').textContent=Math.max(rows.length-1,0);
+  $('#sCols').textContent=rows.length?rows[0].length:0;
+  $('#sIssues').textContent=n;
+  $('#sIssueBox').className=n?'bad':'good';
+  var ul=$('#issueList'); ul.innerHTML='';
+  if(!rows.length){return}
+  if(!res.list.length){
+   var li=document.createElement('li');li.innerHTML='<span class="tag ok">OK</span>要確認のセルはありません。このまま貼り付けできます。';ul.appendChild(li);return;
+  }
+  res.list.slice(0,30).forEach(function(it){
+   var li=document.createElement('li');
+   var tag=document.createElement('span');tag.className='tag '+it.t;tag.textContent=it.t==='calc'?'不一致':it.t==='conf'?'紛らわしい':'全角';
+   li.appendChild(tag);li.appendChild(document.createTextNode(it.r+' 行目「'+it.h+'」: '+it.m));
+   ul.appendChild(li);
+  });
+ }
+
+ function render(){
+  var thead=grid.querySelector('thead'),tbody=grid.querySelector('tbody');
+  thead.innerHTML='';tbody.innerHTML='';
+  if(!rows.length){applyChecks();return}
+  var tr=document.createElement('tr');tr.appendChild(document.createElement('th'));
+  rows[0].forEach(function(h,c){var th=document.createElement('th');th.textContent=h||('列'+(c+1));tr.appendChild(th)});
+  thead.appendChild(tr);
+  for(var r=1;r<rows.length;r++){
+   var row=document.createElement('tr');var n=document.createElement('td');n.className='n';n.textContent=r;row.appendChild(n);
+   for(var c=0;c<rows[r].length;c++){
+    var td=document.createElement('td');td.textContent=rows[r][c];td.contentEditable='true';td.setAttribute('data-r',r);td.setAttribute('data-c',c);td.spellcheck=false;
+    row.appendChild(td);
+   }
+   tbody.appendChild(row);
+  }
+  applyChecks();
+ }
+
+ grid.addEventListener('input',function(e){
+  var td=e.target.closest&&e.target.closest('td[data-r]');if(!td)return;
+  rows[+td.getAttribute('data-r')][+td.getAttribute('data-c')]=td.textContent.replace(/\n/g,'').trim();
+  applyChecks();
+ });
+ grid.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.hasAttribute('data-r')){e.preventDefault();e.target.blur()}});
+
+ $('#parse').addEventListener('click',function(){
+  rows=parse(ta.value);
+  if(!rows.length){toast('文字が入っていません');return}
+  render();toast(rows.length-1+' 行 × '+rows[0].length+' 列の表にしました');
+  $('#grid').scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+ $('#resetSample').addEventListener('click',function(){ta.value=SAMPLE;$('#delim').value='auto';rows=parse(SAMPLE);render();toast('見本の文字に戻しました')});
+ $('#normalize').addEventListener('click',function(){
+  if(!rows.length){toast('先に「表にする」を押してください');return}
+  var n=0;
+  for(var r=1;r<rows.length;r++)for(var c=0;c<rows[r].length;c++){var h=toHalf(rows[r][c]);if(h!==rows[r][c]){rows[r][c]=h;n++}}
+  render();toast(n?n+' セルを半角に直しました':'全角のセルはありませんでした');
+ });
+ $('#recheck').addEventListener('click',function(){applyChecks();toast('検算し直しました')});
+
+ function tsv(){return rows.map(function(r){return r.map(function(c){return String(c).replace(/\t/g,' ')}).join('\t')}).join('\n')}
+ function csv(){return rows.map(function(r){return r.map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n')}
+ function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t)}
+  return new Promise(function(res,rej){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');res()}catch(e){rej(e)}document.body.removeChild(x)});
+ }
+ $('#copyTsv').addEventListener('click',function(){
+  if(!rows.length){toast('先に「表にする」を押してください');return}
+  copyText(tsv()).then(function(){toast('コピーしました。スプレッドシートの A1 を選んで貼り付けてください')},function(){toast('コピーできませんでした。CSV ダウンロードをお使いください')});
+ });
+ $('#dlCsv').addEventListener('click',function(){
+  if(!rows.length){toast('先に「表にする」を押してください');return}
+  var blob=new Blob(['\uFEFF'+csv()],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tenki_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('CSV を保存しました（Excel でも開けます）');
+ });
+ $('#save').addEventListener('click',function(){
+  if(!rows.length){toast('保存する表がありません');return}
+  try{localStorage.setItem(KEY,JSON.stringify({at:new Date().toISOString(),rows:rows}));showSave();toast('この端末に保存しました')}catch(e){toast('保存できませんでした')}
+ });
+ $('#restore').addEventListener('click',function(){
+  try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d){toast('保存はありません');return}rows=d.rows;render();toast('保存した表に戻しました')}catch(e){toast('読み込めませんでした')}
+ });
+ function showSave(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');$('#saveInfo').textContent=d?'前回の保存: '+new Date(d.at).toLocaleString('ja-JP')+'（'+(d.rows.length-1)+' 行）':''}catch(e){}}
+
+ // file intake (names only; OCR itself is mocked)
+ var files=[];
+ function listFiles(fl){
+  files=Array.prototype.slice.call(fl);
+  var el=$('#fileList');
+  if(!files.length){el.textContent='まだファイルはありません';return}
+  el.textContent=files.length+' ファイルを受け取りました: '+files.map(function(f){return f.name}).slice(0,4).join('、')+(files.length>4?' ほか':'')+'（本番ではこれを OCR に送ります）';
+ }
+ $('#files').addEventListener('change',function(e){listFiles(e.target.files)});
+ var drop=$('.drop');
+ ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.background='#dbe5f3'})});
+ ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.background=''})});
+ drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)listFiles(e.dataTransfer.files)});
+
+ $('#runOcr').addEventListener('click',function(){
+  var b=this;b.disabled=true;b.textContent='読み取り中…';
+  setTimeout(function(){
+   ta.value=SAMPLE;$('#delim').value='auto';rows=parse(SAMPLE);render();
+   b.disabled=false;b.textContent='OCR を実行する（仮）';
+   toast((files.length?files.length+' ファイル':'見本 1 ページ')+'の読み取り結果（仮）を表にしました');
+   $('#grid').scrollIntoView({behavior:'smooth',block:'nearest'});
+  },700);
+ });
+
+ // initial
+ rows=parse(SAMPLE);render();showSave();
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-92b788c5c0?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

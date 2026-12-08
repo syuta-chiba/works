@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル珈琲店 | 公式サイト（第一版）</title>
+<style>
+:root{
+  --base:#2b1d16;
+  --base-2:#3d2b22;
+  --accent:#c9803f;
+  --accent-2:#e3a265;
+  --cream:#f7f1e8;
+  --cream-2:#efe5d6;
+  --ink:#2b1d16;
+  --muted:#7a6a5f;
+  --line:#e2d6c5;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+  color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden;
+  font-feature-settings:"palt";
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.notice{
+  background:#fff3cd;color:#5a4300;font-size:12px;line-height:1.5;padding:7px 14px;text-align:center;
+  border-bottom:1px solid #ecd9a0;
+}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(247,241,232,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}
+.logo small{display:block;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:.2em;line-height:1}
+nav.gnav ul{display:none;gap:26px;font-size:14px;font-weight:600}
+nav.gnav a{padding:6px 2px;border-bottom:2px solid transparent}
+nav.gnav a:hover{border-color:var(--accent)}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px}
+.menu-btn span{display:block;height:2px;background:var(--ink);border-radius:2px}
+#navtoggle{display:none}
+.mnav{display:none;background:var(--cream);border-top:1px solid var(--line)}
+.mnav a{display:block;padding:15px 20px;font-weight:600;border-bottom:1px solid var(--line)}
+#navtoggle:checked ~ .mnav{display:block}
+@media(min-width:900px){
+  nav.gnav ul{display:flex}
+  .menu-btn,.mnav{display:none!important}
+}
+
+/* hero */
+.hero{
+  background:var(--base);color:var(--cream);position:relative;overflow:hidden;
+  padding:64px 0 72px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(201,128,63,.28),transparent 42%),
+    radial-gradient(circle at 10% 90%,rgba(201,128,63,.14),transparent 40%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;display:grid;gap:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.25em;color:var(--accent-2);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent-2)}
+h1.hero-title{
+  font-size:clamp(34px,9vw,68px);line-height:1.15;font-weight:700;letter-spacing:.02em;margin:18px 0 20px;
+}
+h1.hero-title em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{font-size:16px;color:#e8dccb;max-width:30em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;
+  font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn-ghost{border-color:rgba(247,241,232,.6);color:var(--cream)}
+.btn-ghost:hover{background:rgba(247,241,232,.1)}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.fact{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 10px;text-align:center}
+.fact b{display:block;font-size:22px;color:var(--accent-2);line-height:1.1}
+.fact span{font-size:11px;color:#d8ccbb;letter-spacing:.05em}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(100%,360px);height:auto}
+@media(min-width:900px){
+  .hero{padding:96px 0 104px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+  .hero-art svg{width:420px}
+}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{margin-bottom:36px}
+.sec-head .en{font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:700}
+.sec-head h2{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:8px 0 12px;letter-spacing:.02em}
+.sec-head p{color:var(--muted);font-size:15px;max-width:38em}
+@media(min-width:900px){section{padding:104px 0}}
+
+/* concept */
+.concept-grid{display:grid;gap:18px}
+.card{background:#fff;border-radius:var(--radius);padding:26px 22px;border:1px solid var(--line)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--cream-2);display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:14px;color:#5a4b41}
+@media(min-width:900px){.concept-grid{grid-template-columns:repeat(3,1fr);gap:24px}.card{padding:34px 30px}}
+
+/* menu */
+.menu-sec{background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted)}
+.tab.is-on,.tab:hover{background:var(--base);color:#fff;border-color:var(--base)}
+.menu-grid{display:grid;gap:14px}
+.mi{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--cream)}
+.mi .th{width:72px;height:72px;border-radius:14px;display:grid;place-items:center;background:var(--cream-2)}
+.mi .th svg{width:40px;height:40px}
+.mi h4{font-size:16px;line-height:1.3}
+.mi p{font-size:12px;color:var(--muted);margin-top:4px}
+.mi .price{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mi .price small{font-size:11px;font-weight:400;color:var(--muted)}
+.mi.hide{display:none}
+.menu-note{font-size:12px;color:var(--muted);margin-top:18px}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-left:6px;vertical-align:middle;letter-spacing:.05em}
+@media(min-width:900px){.menu-grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+
+/* shop */
+.shop-grid{display:grid;gap:30px}
+.info-table{width:100%;border-collapse:collapse;font-size:15px}
+.info-table th,.info-table td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info-table th{width:7em;color:var(--muted);font-weight:600;font-size:13px;padding-right:12px}
+.hours{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.hours div{text-align:center;font-size:11px;padding:8px 2px;border-radius:10px;background:var(--cream-2)}
+.hours div b{display:block;font-size:13px;margin-bottom:2px}
+.hours div.off{background:#f0e4e4;color:#9b5a5a}
+.shop-art{background:var(--base);border-radius:var(--radius);padding:30px;display:grid;place-items:center;min-height:300px}
+.shop-art svg{width:100%;max-width:380px;height:auto}
+@media(min-width:900px){.shop-grid{grid-template-columns:1fr 1fr;align-items:start;gap:56px}}
+
+/* access */
+.access-sec{background:#fff}
+.map{background:var(--cream-2);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.route{display:grid;gap:12px;margin-top:24px}
+.route li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.route .n{width:40px;height:40px;border-radius:50%;background:var(--base);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.route b{display:block;font-size:15px}
+.route span{font-size:13px;color:var(--muted)}
+.map-note{font-size:12px;color:var(--muted);margin-top:14px}
+@media(min-width:900px){.access-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}.route{margin-top:0}}
+
+/* contact */
+.contact-sec{background:var(--base);color:var(--cream)}
+.contact-sec .sec-head .en{color:var(--accent-2)}
+.contact-sec .sec-head p{color:#d8ccbb}
+.form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:26px 20px;max-width:680px}
+.f{margin-bottom:18px}
+.f label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.f label .req{color:#c0392b;font-size:11px;margin-left:6px}
+.f input,.f select,.f textarea{
+  width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)
+}
+.f textarea{min-height:130px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+.f .err{display:none;font-size:12px;color:#c0392b;margin-top:5px}
+.f.bad .err{display:block}
+.f.bad input,.f.bad textarea,.f.bad select{border-color:#c0392b}
+.radio{display:flex;flex-wrap:wrap;gap:8px}
+.radio label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;margin:0}
+.radio input{width:auto;min-height:0}
+.form .btn{width:100%}
+.done{display:none;background:#eaf6ec;border:1px solid #bfe3c6;color:#1e5c2a;border-radius:12px;padding:16px;margin-top:16px;font-size:14px}
+.done.show{display:block}
+.demo-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+@media(min-width:900px){.form{padding:40px 44px}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}.form .btn{width:auto;min-width:220px}}
+.alt{margin-top:28px;display:grid;gap:12px}
+.alt li{display:flex;gap:12px;align-items:center;font-size:14px;color:#e8dccb}
+.alt svg{width:22px;height:22px;flex:none}
+
+/* footer */
+footer{background:#1d130e;color:#c9bcab;padding:36px 0 28px;font-size:13px}
+.ft{display:grid;gap:18px}
+.ft nav{display:flex;flex-wrap:wrap;gap:16px}
+.ft nav a:hover{color:#fff}
+.copy{color:#8a7b6e;font-size:12px}
+@media(min-width:900px){.ft{grid-template-columns:1fr auto;align-items:center}}
+
+/* about first version */
+.fv{background:var(--cream-2);padding:48px 0;border-top:1px solid var(--line)}
+.fv h2{font-size:20px;margin-bottom:18px}
+.fv-grid{display:grid;gap:16px}
+.fv .card{padding:20px}
+.fv .card h3{font-size:15px;color:var(--accent);margin-bottom:8px}
+.fv .card ul{font-size:13px;color:#5a4b41;display:grid;gap:5px}
+.fv .card li::before{content:"・"}
+@media(min-width:900px){.fv-grid{grid-template-columns:repeat(3,1fr)}}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.no-js .reveal{opacity:1;transform:none}
+</style>
+</head>
+<body class="no-js">
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#top" class="logo serif" aria-label="サンプル珈琲店 トップ">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M6 12h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-8z" fill="#c9803f"/>
+        <path d="M22 14h2a3 3 0 0 1 0 6h-2" stroke="#c9803f" stroke-width="2"/>
+        <path d="M11 4c0 2 2 2 2 4s-2 2-2 4M16 4c0 2 2 2 2 4s-2 2-2 4" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="4" y="27" width="20" height="2" rx="1" fill="#2b1d16"/>
+      </svg>
+      <span>サンプル珈琲店<small>SAMPLE COFFEE</small></span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#top">トップ</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#shop">店舗情報</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <label for="navtoggle" class="menu-btn" aria-label="メニューを開く"><span></span><span></span><span></span></label>
+  </div>
+  <input type="checkbox" id="navtoggle" aria-hidden="true">
+  <nav class="mnav" aria-label="スマートフォン用メニュー">
+    <a href="#top">トップ</a>
+    <a href="#menu">メニュー</a>
+    <a href="#shop">店舗情報</a>
+    <a href="#access">アクセス</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ファーストビュー -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">2026年 春 OPEN</p>
+      <h1 class="hero-title serif">一杯のために、<br>毎朝 <em>焙煎</em>する。</h1>
+      <p class="lead">駅から徒歩4分、席数14の小さなカフェ。自家焙煎の豆を注文ごとに挽き、ハンドドリップで1杯ずつ淹れます。朝8時から、焼きたてのスコーンと一緒に。</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#menu">メニューを見る</a>
+        <a class="btn btn-ghost" href="#access">アクセス・営業時間</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>8:00</b><span>朝8時オープン</span></div>
+        <div class="fact"><b>14席</b><span>電源・Wi-Fiあり</span></div>
+        <div class="fact"><b>6種</b><span>自家焙煎の豆</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 320" fill="none">
+        <ellipse cx="180" cy="280" rx="130" ry="14" fill="rgba(0,0,0,.35)"/>
+        <path d="M150 60c0 18 14 18 14 34s-14 16-14 32" stroke="#e3a265" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M180 44c0 18 14 18 14 34s-14 16-14 32" stroke="#e3a265" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+        <path d="M210 60c0 18 14 18 14 34s-14 16-14 32" stroke="#e3a265" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M100 150h160v60a60 60 0 0 1-60 60h-40a60 60 0 0 1-60-60v-60z" fill="#f7f1e8"/>
+        <path d="M100 150h160v14H100z" fill="#c9803f" opacity=".85"/>
+        <path d="M260 170h18a26 26 0 0 1 0 52h-18" stroke="#f7f1e8" stroke-width="14" stroke-linecap="round"/>
+        <path d="M70 272h220" stroke="#f7f1e8" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="52" cy="110" r="4" fill="#e3a265"/><circle cx="310" cy="90" r="3" fill="#e3a265"/><circle cx="300" cy="240" r="5" fill="#e3a265" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- こだわり -->
+<section id="concept">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="en">CONCEPT</p>
+      <h2 class="serif">3つの、小さなこだわり</h2>
+      <p>大きなことはできません。そのかわり、毎日同じ味を出すための手間は惜しみません。</p>
+    </div>
+    <div class="concept-grid">
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="14" rx="8" ry="11" fill="#c9803f"/><path d="M14 4c-3 4-3 16 0 20" stroke="#f7f1e8" stroke-width="2"/></svg></div>
+        <h3>焙煎は週3回、店内で</h3>
+        <p>焙煎後14日以内の豆だけを使います。深煎り・中煎り・浅煎りの3タイプ、合計6種類から選べます。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none"><path d="M6 8h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5V8z" fill="#c9803f"/><path d="M20 10h2a3 3 0 0 1 0 6h-2" stroke="#c9803f" stroke-width="2"/><path d="M5 24h16" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>注文ごとに挽いて、1杯ずつ</h3>
+        <p>ハンドドリップで約4分。お待たせしますが、香りが一番立つ瞬間をカップでお渡しします。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none"><path d="M4 18c0-7 5-12 10-12s10 5 10 12H4z" fill="#c9803f"/><path d="M3 18h22" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="12" r="1.3" fill="#f7f1e8"/><circle cx="16" cy="10" r="1.3" fill="#f7f1e8"/></svg></div>
+        <h3>焼き菓子は毎朝7時から</h3>
+        <p>スコーンとキャロットケーキは店で焼いています。売り切れ次第終了。土日は11時までに来てください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- メニュー -->
+<section id="menu" class="menu-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="en">MENU</p>
+      <h2 class="serif">メニュー</h2>
+      <p>価格はすべて税込。豆の種類はカウンターでご相談ください。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="メニューの分類">
+      <button class="tab is-on" type="button" data-cat="all">すべて</button>
+      <button class="tab" type="button" data-cat="coffee">コーヒー</button>
+      <button class="tab" type="button" data-cat="other">その他ドリンク</button>
+      <button class="tab" type="button" data-cat="food">フード・焼き菓子</button>
+      <button class="tab" type="button" data-cat="beans">コーヒー豆</button>
+    </div>
+    <div class="menu-grid">
+      <div class="mi" data-cat="coffee">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M8 12h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V12z" fill="#c9803f"/><path d="M28 15h2a4 4 0 0 1 0 8h-2" stroke="#c9803f" stroke-width="2.5"/><path d="M6 34h24" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>本日のハンドドリップ<span class="tag">人気</span></h4><p>6種の豆から1つ。浅煎りから深煎りまで</p></div>
+        <div class="price">¥550</div>
+      </div>
+      <div class="mi" data-cat="coffee">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><rect x="10" y="8" width="20" height="26" rx="4" fill="#f7f1e8" stroke="#2b1d16" stroke-width="2"/><rect x="10" y="20" width="20" height="14" rx="4" fill="#c9803f"/><path d="M14 14c2 1 10 1 12 0" stroke="#c9803f" stroke-width="2"/></svg></div>
+        <div><h4>カフェラテ</h4><p>エスプレッソ+ミルク。オーツミルク +¥60</p></div>
+        <div class="price">¥600</div>
+      </div>
+      <div class="mi" data-cat="coffee">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M12 8h16v20a8 8 0 0 1-16 0V8z" fill="#2b1d16"/><rect x="14" y="10" width="12" height="6" fill="#c9803f"/><path d="M20 4v4" stroke="#2b1d16" stroke-width="2"/></svg></div>
+        <div><h4>水出しアイスコーヒー</h4><p>12時間かけて抽出。すっきりした甘み</p></div>
+        <div class="price">¥580</div>
+      </div>
+      <div class="mi" data-cat="coffee">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M10 14h20v6a10 10 0 0 1-20 0v-6z" fill="#c9803f"/><path d="M8 12h24" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/><path d="M6 32h28" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>エスプレッソ</h4><p>ダブルショット。ロングブラック +¥50</p></div>
+        <div class="price">¥450</div>
+      </div>
+      <div class="mi" data-cat="other">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M10 10h20l-2 20a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4L10 10z" fill="#f7f1e8" stroke="#2b1d16" stroke-width="2"/><path d="M12 22h16" stroke="#c9803f" stroke-width="3"/><circle cx="20" cy="17" r="2" fill="#c9803f"/></svg></div>
+        <div><h4>自家製ジンジャーエール</h4><p>生姜とスパイスのシロップを炭酸で</p></div>
+        <div class="price">¥550</div>
+      </div>
+      <div class="mi" data-cat="other">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M8 14h22v8a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8v-8z" fill="#f7f1e8" stroke="#2b1d16" stroke-width="2"/><path d="M30 17h2a3 3 0 0 1 0 6h-2" stroke="#2b1d16" stroke-width="2"/><path d="M14 8c0 2 2 2 2 4" stroke="#c9803f" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>ほうじ茶ラテ</h4><p>ノンカフェイン。はちみつ入り</p></div>
+        <div class="price">¥580</div>
+      </div>
+      <div class="mi" data-cat="food">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M8 26c0-9 5-16 12-16s12 7 12 16H8z" fill="#c9803f"/><path d="M6 26h28" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="18" r="1.6" fill="#f7f1e8"/><circle cx="23" cy="15" r="1.6" fill="#f7f1e8"/></svg></div>
+        <div><h4>プレーンスコーン<span class="tag">朝7時焼き</span></h4><p>クロテッドクリーム・ジャム付き</p></div>
+        <div class="price">¥380</div>
+      </div>
+      <div class="mi" data-cat="food">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M8 30L20 10l12 20H8z" fill="#c9803f"/><path d="M12 24h16" stroke="#f7f1e8" stroke-width="2"/><path d="M6 30h28" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>キャロットケーキ</h4><p>クリームチーズフロスティング</p></div>
+        <div class="price">¥520</div>
+      </div>
+      <div class="mi" data-cat="food">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="12" width="24" height="16" rx="3" fill="#f7f1e8" stroke="#2b1d16" stroke-width="2"/><rect x="8" y="18" width="24" height="4" fill="#c9803f"/><path d="M12 16h16" stroke="#c9803f" stroke-width="1.5"/></svg></div>
+        <div><h4>ハムとチーズのホットサンド</h4><p>11:00〜14:00 限定。ドリンクとセットで −¥100</p></div>
+        <div class="price">¥680</div>
+      </div>
+      <div class="mi" data-cat="beans">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><path d="M12 10h16l2 22H10l2-22z" fill="#2b1d16"/><rect x="14" y="18" width="12" height="8" rx="1" fill="#f7f1e8"/><path d="M14 10V7h12v3" stroke="#2b1d16" stroke-width="2"/></svg></div>
+        <div><h4>コーヒー豆 100g</h4><p>6種類。挽き売りも承ります</p></div>
+        <div class="price">¥900<small>〜</small></div>
+      </div>
+      <div class="mi" data-cat="beans">
+        <div class="th"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="10" width="24" height="20" rx="3" fill="#c9803f"/><path d="M8 16h24" stroke="#f7f1e8" stroke-width="2"/><circle cx="20" cy="23" r="3" fill="#f7f1e8"/></svg></div>
+        <div><h4>ドリップバッグ 5個入</h4><p>ギフト包装 無料</p></div>
+        <div class="price">¥1,200</div>
+      </div>
+    </div>
+    <p class="menu-note">※ メニューと価格は仮のものです。納品時はいただいた内容に差し替え、後からご自身で書き換えられるようにします。</p>
+  </div>
+</section>
+
+<!-- 店舗情報 -->
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="en">SHOP</p>
+      <h2 class="serif">店舗情報</h2>
+      <p>14席の小さな店です。4名以上でのご来店は、お問い合わせからご一報いただけると助かります。</p>
+    </div>
+    <div class="shop-grid">
+      <div class="reveal">
+        <table class="info-table">
+          <tr><th>店名</th><td>サンプル珈琲店（サンプルコーヒー）</td></tr>
+          <tr><th>住所</th><td>〒000-0000<br>サンプル県サンプル市中央1-2-3 サンプルビル1F</td></tr>
+          <tr><th>電話</th><td>000-0000-0000</td></tr>
+          <tr><th>営業時間</th><td>8:00〜18:00（ラストオーダー 17:30）
+            <div class="hours">
+              <div><b>月</b>8-18</div><div><b>火</b>8-18</div><div class="off"><b>水</b>定休</div><div><b>木</b>8-18</div><div><b>金</b>8-18</div><div><b>土</b>8-18</div><div><b>日</b>8-17</div>
+            </div></td></tr>
+          <tr><th>席数</th><td>14席（カウンター6・テーブル8）／全席禁煙</td></tr>
+          <tr><th>設備</th><td>Wi-Fi・電源4席・テイクアウト可</td></tr>
+          <tr><th>支払い</th><td>現金・クレジットカード・交通系IC・QRコード決済</td></tr>
+        </table>
+      </div>
+      <div class="shop-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 380 300" fill="none">
+          <rect x="30" y="60" width="320" height="200" rx="6" fill="#3d2b22"/>
+          <rect x="30" y="60" width="320" height="26" fill="#c9803f"/>
+          <path d="M30 86h320l-10 18H40z" fill="#a8652e"/>
+          <rect x="60" y="120" width="110" height="110" rx="4" fill="#f7f1e8" opacity=".9"/>
+          <rect x="70" y="130" width="90" height="60" fill="#e3a265" opacity=".35"/>
+          <rect x="210" y="120" width="80" height="140" rx="4" fill="#2b1d16" stroke="#e3a265" stroke-width="3"/>
+          <circle cx="282" cy="195" r="4" fill="#e3a265"/>
+          <rect x="300" y="130" width="34" height="50" rx="3" fill="#f7f1e8" opacity=".85"/>
+          <rect x="90" y="40" width="200" height="22" rx="4" fill="#f7f1e8"/>
+          <text x="190" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1d16" letter-spacing="3">SAMPLE COFFEE</text>
+          <rect x="0" y="260" width="380" height="40" fill="#1d130e"/>
+          <rect x="100" y="236" width="10" height="24" fill="#c9803f"/><rect x="128" y="236" width="10" height="24" fill="#c9803f"/>
+          <rect x="96" y="228" width="46" height="8" rx="2" fill="#e3a265"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- アクセス -->
+<section id="access" class="access-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="en">ACCESS</p>
+      <h2 class="serif">アクセス</h2>
+      <p>サンプル駅 北口から徒歩4分。駐車場はありません。近隣のコインパーキングをご利用ください。</p>
+    </div>
+    <div class="access-grid">
+      <div class="reveal">
+        <div class="map" aria-label="周辺地図の見本">
+          <svg viewBox="0 0 640 400" fill="none">
+            <rect width="640" height="400" fill="#efe5d6"/>
+            <path d="M0 300h640" stroke="#fff" stroke-width="36"/>
+            <path d="M0 300h640" stroke="#d9cbb6" stroke-width="2" stroke-dasharray="12 12"/>
+            <path d="M160 0v400M420 0v400" stroke="#fff" stroke-width="22"/>
+            <path d="M0 150h640" stroke="#fff" stroke-width="18"/>
+            <path d="M0 330l640-40" stroke="#b5c9b5" stroke-width="10" opacity=".7"/>
+            <rect x="200" y="320" width="200" height="60" rx="6" fill="#d8cdbd"/>
+            <text x="300" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#2b1d16">サンプル駅 北口</text>
+            <rect x="60" y="60" width="70" height="60" rx="4" fill="#e2d6c5"/>
+            <rect x="480" y="190" width="90" height="70" rx="4" fill="#e2d6c5"/>
+            <text x="525" y="232" text-anchor="middle" font-size="12" fill="#7a6a5f">コインP</text>
+            <rect x="200" y="60" width="60" height="60" rx="4" fill="#e2d6c5"/>
+            <text x="230" y="95" text-anchor="middle" font-size="12" fill="#7a6a5f">郵便局</text>
+            <path d="M300 320V300H190v-80" stroke="#c9803f" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+            <path d="M190 180c0-16 13-28 28-28s28 12 28 28c0 22-28 48-28 48s-28-26-28-48z" fill="#c9803f"/>
+            <circle cx="218" cy="180" r="11" fill="#f7f1e8"/>
+            <text x="252" y="186" font-size="16" font-weight="700" fill="#2b1d16">サンプル珈琲店</text>
+            <text x="252" y="206" font-size="12" fill="#7a6a5f">駅から徒歩4分・約300m</text>
+          </svg>
+        </div>
+        <p class="map-note">※ 地図は見本の図です。本番では Google マップの埋め込みに置き換えます。</p>
+      </div>
+      <ol class="route reveal">
+        <li><span class="n">1</span><div><b>サンプル駅 北口を出る</b><span>改札を出て右、北口の階段を下ります</span></div></li>
+        <li><span class="n">2</span><div><b>駅前通りを直進 約200m</b><span>郵便局が見えたら手前の角を左へ</span></div></li>
+        <li><span class="n">3</span><div><b>左手1階、オレンジの看板</b><span>サンプルビルの1階。徒歩4分です</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section id="contact" class="contact-sec">
+  <div class="wrap contact-grid">
+    <div class="sec-head reveal">
+      <p class="en">CONTACT</p>
+      <h2 class="serif">お問い合わせ</h2>
+      <p>4名以上のご来店、豆のまとめ買い、貸切のご相談はこちらから。2営業日以内にお返事します。</p>
+      <ul class="alt">
+        <li><svg viewBox="0 0 22 22" fill="none"><path d="M5 3h4l2 5-3 2a9 9 0 0 0 4 4l2-3 5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z" stroke="#e3a265" stroke-width="1.8"/></svg>お電話 000-0000-0000（営業時間内）</li>
+        <li><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="4" stroke="#e3a265" stroke-width="1.8"/><circle cx="11" cy="11" r="4" stroke="#e3a265" stroke-width="1.8"/><circle cx="16" cy="6" r="1" fill="#e3a265"/></svg>Instagram・ネット予約へのリンクも、ここに置けます</li>
+      </ul>
+    </div>
+    <form class="form reveal" id="cform" novalidate>
+      <div class="f">
+        <label for="f-name">お名前<span class="req">必須</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="山田 花子">
+        <p class="err">お名前を入力してください</p>
+      </div>
+      <div class="f">
+        <label for="f-mail">メールアドレス<span class="req">必須</span></label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="example@sample.jp">
+        <p class="err">メールアドレスの形式で入力してください</p>
+      </div>
+      <div class="f">
+        <label>ご用件<span class="req">必須</span></label>
+        <div class="radio">
+          <label><input type="radio" name="kind" value="4名以上の来店">4名以上の来店</label>
+          <label><input type="radio" name="kind" value="豆のまとめ買い">豆のまとめ買い</label>
+          <label><input type="radio" name="kind" value="貸切">貸切</label>
+          <label><input type="radio" name="kind" value="その他">その他</label>
+        </div>
+        <p class="err">ご用件を1つ選んでください</p>
+      </div>
+      <div class="f">
+        <label for="f-date">ご希望日（任意）</label>
+        <input id="f-date" name="date" type="date">
+      </div>
+      <div class="f">
+        <label for="f-msg">内容<span class="req">必須</span></label>
+        <textarea id="f-msg" name="message" placeholder="例）12月20日（土）14時ごろ、6名で伺いたいです。"></textarea>
+        <p class="err">内容を入力してください（10文字以上）</p>
+      </div>
+      <button class="btn btn-accent" type="submit">送信する</button>
+      <div class="done" id="done"></div>
+      <p class="demo-note">送信の動作見本です。本番ではメールまたはフォームサービスに届くようにつなぎます。</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="fv">
+  <div class="wrap">
+    <h2>この第一版について</h2>
+    <div class="fv-grid">
+      <div class="card">
+        <h3>この第一版でできること</h3>
+        <ul>
+          <li>トップ・メニュー・店舗情報・アクセス・お問い合わせの5区画が、スマホとPCの両方で表示できます</li>
+          <li>メニューを分類で絞り込めます</li>
+          <li>お問い合わせフォームの入力チェックと送信までの動きを確認できます</li>
+          <li>画像・外部サービスなしの1ファイルなので、どのサーバーにも置けます</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>本番までに足すこと</h3>
+        <ul>
+          <li>いただく写真・ロゴ・文章への差し替え（ロゴの色に合わせて配色を調整）</li>
+          <li>Google マップの埋め込み、Instagram・ネット予約へのリンク</li>
+          <li>フォームの送信先（メール通知またはフォームサービス）</li>
+          <li>メニュー・営業時間をご自身で直すための手順書</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>確認したい点</h3>
+        <ul>
+          <li>5つの区画を1ページにまとめる形か、ページを分ける形か</li>
+          <li>Instagram や予約サイトへの導線は入れるか</li>
+          <li>お知らせ（季節メニュー・臨時休業）を更新する欄は必要か</li>
+          <li>公開先のサーバー・ドメインはお持ちか</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap ft">
+    <div>
+      <div class="logo serif" style="color:#fff">サンプル珈琲店</div>
+      <p style="margin-top:6px">サンプル県サンプル市中央1-2-3 ／ 8:00〜18:00 ／ 水曜定休</p>
+    </div>
+    <div>
+      <nav aria-label="フッターメニュー">
+        <a href="#top">トップ</a><a href="#menu">メニュー</a><a href="#shop">店舗情報</a><a href="#access">アクセス</a><a href="#contact">お問い合わせ</a>
+      </nav>
+      <p class="copy" style="margin-top:10px">© 2026 Sample Coffee（仮）</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+
+  // スマホのメニューを閉じる
+  var tgl=document.getElementById('navtoggle');
+  document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){tgl.checked=false;});});
+
+  // メニューの絞り込み
+  var tabs=document.querySelectorAll('.tab'),items=document.querySelectorAll('.mi');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('is-on');});
+      t.classList.add('is-on');
+      var c=t.getAttribute('data-cat');
+      items.forEach(function(it){it.classList.toggle('hide',c!=='all'&&it.getAttribute('data-cat')!==c);});
+    });
+  });
+
+  // フォーム（送信の動作見本）
+  var form=document.getElementById('cform'),done=document.getElementById('done');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var ok=true;
+      function mark(el,bad){var f=el.closest('.f');f.classList.toggle('bad',bad);if(bad)ok=false;}
+      var name=form.name,mail=form.email,msg=form.message;
+      mark(name,name.value.trim()==='');
+      mark(mail,!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim()));
+      var kind=form.querySelector('input[name=kind]:checked');
+      mark(form.querySelector('.radio input'),!kind);
+      mark(msg,msg.value.trim().length<10);
+      if(!ok){done.classList.remove('show');var first=form.querySelector('.f.bad');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return;}
+      done.innerHTML='<b>送信の動作見本です。</b>本番ではここで店のメールに届きます。<br>'
+        +'お名前: '+esc(name.value)+'／ご用件: '+esc(kind.value)+(form.date.value?'／希望日: '+esc(form.date.value):'')
+        +'<br>通常2営業日以内にお返事します。';
+      done.classList.add('show');
+      form.querySelectorAll('.f').forEach(function(f){f.classList.remove('bad');});
+      done.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    form.querySelectorAll('input,textarea').forEach(function(el){el.addEventListener('input',function(){el.closest('.f').classList.remove('bad');});});
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  // 控えめな出現アニメーション
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-d87f1b28cc?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

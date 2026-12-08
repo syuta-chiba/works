@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプルコーヒー 蔵前 ｜ カフェのデモサイト（第一版）</title>
+<style>
+:root{
+  --bg:#f7f1e7;
+  --card:#fffaf2;
+  --ink:#2a1c13;
+  --ink2:#5b4737;
+  --mute:#8a7563;
+  --line:#e3d6c3;
+  --accent:#c9742a;
+  --accent-d:#a95c1c;
+  --dark:#241810;
+  --dark2:#33231a;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","BIZ UDPMincho",Georgia,serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","BIZ UDPGothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.8;overflow-x:hidden;font-size:16px}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.notice{background:#3a2a1f;color:#f3e9da;font-size:12px;line-height:1.6;padding:8px 16px;text-align:center}
+.notice b{color:#ffd9b0;font-weight:600}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(247,241,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.04em}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:4px}
+.nav a{font-size:13px;padding:8px 10px;border-radius:999px;color:var(--ink2);white-space:nowrap}
+.nav a.cur,.nav a:hover{background:var(--ink);color:#fff}
+.nav .rsv{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.04em;cursor:pointer;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-ac{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-ac:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn-ol{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-ol:hover{background:rgba(255,255,255,.12)}
+.btn-dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-dk:hover{background:#000}
+
+/* hero: 背景は区画全体が濃い色 */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;padding:56px 0 64px}
+.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,116,42,.35),rgba(201,116,42,0) 70%)}
+.hero .wrap{position:relative;display:grid;gap:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;color:#e9b989;font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:#e9b989}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,9vw,64px);line-height:1.25;font-weight:700;letter-spacing:.02em;margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:#f0b77f}
+.hero .lead{font-size:16px;color:#e8dccb;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 30px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.facts div{text-align:center}
+.facts strong{display:block;font-family:var(--serif);font-size:clamp(24px,6vw,34px);line-height:1.1;color:#fff}
+.facts span{font-size:12px;color:#cdbca6;letter-spacing:.06em}
+.cta{display:flex;flex-direction:column;gap:12px}
+.cta .btn{width:100%}
+.cup{width:min(300px,78vw);margin:0 auto}
+
+/* section common */
+section{padding:72px 0}
+.sec-h{margin-bottom:36px}
+.sec-h .en{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.sec-h h2{font-family:var(--serif);font-size:clamp(28px,7vw,44px);line-height:1.3;font-weight:700;margin:8px 0 10px}
+.sec-h p{color:var(--ink2);max-width:36em}
+.blk{display:inline-block;margin-top:12px;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:2px 8px;letter-spacing:.04em;background:#fff}
+
+/* strengths */
+.cards{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+.card .ic{width:52px;height:52px;border-radius:14px;background:#f3e3cf;display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.card p{color:var(--ink2);font-size:15px}
+.card .num{font-family:var(--serif);font-size:34px;color:var(--accent);line-height:1;margin-bottom:4px}
+
+/* menu */
+.menu{background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mgrid{display:grid;gap:34px}
+.mcat h3{font-family:var(--serif);font-size:22px;display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.mcat h3 small{font-size:12px;letter-spacing:.2em;color:var(--mute);font-weight:400}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.mi .n{font-weight:700}
+.mi .d{grid-column:1;font-size:13px;color:var(--mute)}
+.mi .p{font-family:var(--serif);font-size:18px;white-space:nowrap;grid-row:1/3;align-self:center}
+.mi .tag{display:inline-block;font-size:10px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle;letter-spacing:.08em}
+.mcat.hide{display:none}
+.mnote{margin-top:22px;font-size:13px;color:var(--mute)}
+.season{margin-top:40px;background:var(--dark);color:#fff;border-radius:22px;padding:30px 24px;display:grid;gap:18px}
+.season .en{color:#e9b989;font-size:12px;letter-spacing:.2em;font-weight:700}
+.season h3{font-family:var(--serif);font-size:26px;line-height:1.3}
+.season p{color:#dccbb6;font-size:15px}
+.season .pr{font-family:var(--serif);font-size:30px;color:#f0b77f}
+.season .pr small{font-size:14px;color:#cdbca6;margin-left:8px}
+
+/* space */
+.space .wrap{display:grid;gap:30px}
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
+.seat strong{display:block;font-family:var(--serif);font-size:28px;line-height:1.1;color:var(--accent)}
+.seat span{font-size:12px;color:var(--ink2)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.plan svg{width:100%;height:auto}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px}
+.amen li{display:flex;gap:8px;align-items:center;color:var(--ink2)}
+.amen li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* voice */
+.voice{background:#fff}
+.vgrid{display:grid;gap:16px}
+.vc{background:var(--bg);border-radius:18px;padding:24px 22px;position:relative}
+.vc::before{content:"“";position:absolute;top:6px;left:16px;font-family:var(--serif);font-size:64px;line-height:1;color:#e3c9a8}
+.vc p{position:relative;font-size:15px;color:var(--ink)}
+.vc .who{margin-top:14px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.vc .who i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c9742a,#5b4737);flex:none}
+.stars{color:var(--accent);letter-spacing:2px;font-size:13px}
+
+/* access */
+.access .grid{display:grid;gap:28px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.hours th{width:38%;font-weight:600;color:var(--ink2)}
+.hours td b{font-family:var(--serif);font-size:18px}
+.map{background:#efe6d6;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map svg{width:100%;height:auto}
+.mapnote{font-size:12px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+.addr{font-size:15px;line-height:1.9}
+.addr b{font-family:var(--serif);font-size:20px;display:block;margin-bottom:6px}
+.route{margin-top:16px;display:grid;gap:8px}
+.route li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:14px;color:var(--ink2)}
+.route li span{display:inline-block;min-width:66px;text-align:center;background:var(--ink);color:#fff;border-radius:6px;font-size:12px;padding:2px 8px;font-weight:700}
+
+/* reserve: 区画全体を濃い色に */
+.reserve{background:var(--dark);color:#fff}
+.reserve .sec-h .en{color:#e9b989}
+.reserve .sec-h p{color:#dccbb6}
+.reserve .blk{background:transparent;color:#bfae98;border-color:rgba(255,255,255,.25)}
+.form{background:var(--dark2);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:26px 20px;display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;color:#e8dccb;font-weight:600}
+.f label i{font-style:normal;font-size:10px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#1b110b;color:#fff;padding:12px 14px;font-size:16px;font-family:inherit}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.f2{display:grid;gap:18px}
+.form .btn{width:100%}
+.form small{color:#bfae98;font-size:12px}
+.done{display:none;background:#163a2a;border:1px solid #2f8a5e;color:#d8f5e6;border-radius:12px;padding:16px;font-size:14px;line-height:1.7}
+.done.show{display:block}
+.done b{display:block;font-size:16px;margin-bottom:4px}
+
+/* footer */
+.ft{background:#150d08;color:#bfae98;padding:40px 0 32px;font-size:13px}
+.ft .wrap{display:grid;gap:18px}
+.ft .logo{color:#fff}
+.ft .pages{display:flex;gap:16px;flex-wrap:wrap}
+.ft .pages a{color:#e8dccb}
+.ft .memo{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12px;line-height:1.8}
+
+/* PC */
+@media (min-width:860px){
+  .hd .wrap{height:72px}
+  .nav a{font-size:14px;padding:10px 16px}
+  .nav .rsv{display:inline-flex;background:var(--accent);color:#fff;margin-left:6px}
+  .nav .rsv:hover{background:var(--accent-d)}
+  .hero{padding:96px 0 104px}
+  .hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:60px}
+  .hero .lead{font-size:18px}
+  .cta{flex-direction:row}
+  .cta .btn{width:auto;min-width:220px}
+  .cup{width:min(420px,100%)}
+  section{padding:104px 0}
+  .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:52px}
+  .sec-h p{margin-top:0}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card{padding:34px 30px}
+  .mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .mgrid.single{grid-template-columns:minmax(0,1fr);max-width:720px}
+  .season{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:44px 48px}
+  .space .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+  .space .sec-h{display:block;margin-bottom:28px}
+  .vgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .access .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+  .reserve .inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+  .reserve .sec-h{display:block}
+  .form{padding:40px}
+  .f2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form .btn{width:auto;min-width:260px;justify-self:start}
+  .ft .wrap{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .ft .pages{justify-content:flex-end}
+  .ft .memo{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<p class="notice"><b>ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</b>　カフェ業種のデモとして、トップ・メニュー・アクセスの 3 ページ分を 1 枚にまとめています。</p>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="サンプルコーヒー 蔵前">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 12h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-8Z" fill="#c9742a"/><path d="M23 14h2.5a3.5 3.5 0 0 1 0 7H23" stroke="#2a1c13" stroke-width="2.2"/><path d="M11 4c0 2-2 2-2 4M16 3c0 2-2 2-2 4" stroke="#2a1c13" stroke-width="2" stroke-linecap="round"/><path d="M5 29h19" stroke="#2a1c13" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>サンプルコーヒー 蔵前</span>
+    </a>
+    <nav class="nav" aria-label="ページ">
+      <a href="#top" class="cur">トップ</a>
+      <a href="#menu">メニュー</a>
+      <a href="#access">アクセス</a>
+      <a href="#reserve" class="rsv">席を予約</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ファーストビュー -->
+<section class="hero" style="padding-top:56px">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">蔵前・自家焙煎のコーヒースタンド</p>
+      <h1>朝 7 時、<br>豆を挽く音から<br><em>一日が始まる。</em></h1>
+      <p class="lead">毎朝店内で焙煎する 6 種類の豆と、焼きたてのパン。駅から徒歩 4 分、電源つきの席で、仕事の前のひと息にも。</p>
+      <div class="facts" aria-label="お店の数字">
+        <div><strong>7:00</strong><span>平日の開店</span></div>
+        <div><strong>6 種</strong><span>自家焙煎の豆</span></div>
+        <div><strong>24 席</strong><span>うち電源つき 10</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn btn-ac" href="#menu">メニューを見る</a>
+        <a class="btn btn-ol" href="#reserve">席を予約する</a>
+      </div>
+    </div>
+    <div class="cup" aria-hidden="true">
+      <svg viewBox="0 0 320 320" fill="none">
+        <circle cx="160" cy="170" r="140" fill="#33231a"/>
+        <path d="M118 62c-6 14 6 20 0 34M150 52c-6 14 6 20 0 34M182 62c-6 14 6 20 0 34" stroke="#e9b989" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <path d="M78 118h152v58c0 42-34 76-76 76s-76-34-76-76v-58Z" fill="#f7f1e7"/>
+        <path d="M86 126h136v14c0 6-20 14-68 14s-68-8-68-14v-14Z" fill="#6b4323"/>
+        <ellipse cx="154" cy="138" rx="60" ry="9" fill="#8a5a33"/>
+        <path d="M230 140h14a26 26 0 0 1 0 52h-18" stroke="#f7f1e7" stroke-width="12" stroke-linecap="round"/>
+        <path d="M62 262h196" stroke="#f7f1e7" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+        <path d="M120 270c40 10 80 10 120 0" stroke="#c9742a" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 強み -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="en">Why here</p>
+        <h2>小さな店だから<br>できること。</h2>
+        <span class="blk">ブロック: カラム ＋ 見出し ＋ 段落</span>
+      </div>
+      <p>大きなチェーンにはない、顔の見えるコーヒー。焙煎の日、パンの焼き上がり、席の空きまで、お店のことを全部お伝えします。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="14" rx="8" ry="11" fill="#c9742a"/><path d="M14 4c-3 6-3 14 0 20" stroke="#f7f1e7" stroke-width="2"/></svg></div>
+        <p class="num">毎朝</p>
+        <h3>店内で焙煎する 6 種の豆</h3>
+        <p>浅煎りから深煎りまで 6 種。焙煎日は豆袋と店内の黒板に書きます。100g 袋はお持ち帰りも。</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none"><rect x="4" y="10" width="20" height="12" rx="4" fill="#c9742a"/><path d="M8 10c0-4 3-6 6-6s6 2 6 6" stroke="#2a1c13" stroke-width="2"/><path d="M9 16h10" stroke="#f7f1e7" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <p class="num">8:30</p>
+        <h3>焼きたてのパンが並ぶ時間</h3>
+        <p>近所のベーカリーと共同で開発した厚切り食パン。毎朝 8 時半に 1 回目、12 時に 2 回目が焼き上がります。</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none"><path d="M15 3 7 16h7l-1 9 8-13h-7l1-9Z" fill="#c9742a"/></svg></div>
+        <p class="num">10 席</p>
+        <h3>電源と Wi-Fi、2 時間までの長居 OK</h3>
+        <p>窓側のカウンター 10 席は全席に電源。Wi-Fi はレシートに暗号を印字。混雑時はお声がけします。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- メニュー（下層 1） -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="en">Menu</p>
+        <h2>メニュー</h2>
+        <span class="blk">ブロック: ボタン群 ＋ カラム ＋ リスト（価格は表ブロックでも可）</span>
+      </div>
+      <p>価格はすべて税込です。ドリンクはテイクアウトで 30 円引き。豆の種類はカウンターでご相談ください。</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="カテゴリで絞り込み">
+      <button class="tab on" type="button" data-cat="all">すべて</button>
+      <button class="tab" type="button" data-cat="drink">ドリンク</button>
+      <button class="tab" type="button" data-cat="food">フード</button>
+      <button class="tab" type="button" data-cat="sweets">スイーツ</button>
+    </div>
+
+    <div class="mgrid" id="mgrid">
+      <div class="mcat" data-cat="drink">
+        <h3>ドリンク <small>DRINK</small></h3>
+        <div class="mi"><span class="n">本日のブレンド <span class="tag">人気</span></span><span class="d">中深煎り。おかわりは半額</span><span class="p">¥520</span></div>
+        <div class="mi"><span class="n">シングルオリジン</span><span class="d">6 種から選べます</span><span class="p">¥600</span></div>
+        <div class="mi"><span class="n">カフェラテ</span><span class="d">エスプレッソ 2 ショット</span><span class="p">¥600</span></div>
+        <div class="mi"><span class="n">水出しアイスコーヒー</span><span class="d">12 時間かけて抽出</span><span class="p">¥580</span></div>
+        <div class="mi"><span class="n">ほうじ茶ラテ</span><span class="d">コーヒーが苦手な方に</span><span class="p">¥620</span></div>
+      </div>
+      <div class="mcat" data-cat="food">
+        <h3>フード <small>FOOD</small></h3>
+        <div class="mi"><span class="n">厚切りトースト <span class="tag">朝 7〜11 時</span></span><span class="d">バター・あんこ・はちみつから 1 つ</span><span class="p">¥450</span></div>
+        <div class="mi"><span class="n">モーニングセット</span><span class="d">トースト ＋ ゆで卵 ＋ ドリンク</span><span class="p">¥850</span></div>
+        <div class="mi"><span class="n">クロックムッシュ</span><span class="d">ハムとチーズ、ミニサラダつき</span><span class="p">¥980</span></div>
+        <div class="mi"><span class="n">本日のスープとパン</span><span class="d">スープは週替わり</span><span class="p">¥1,100</span></div>
+      </div>
+      <div class="mcat" data-cat="sweets">
+        <h3>スイーツ <small>SWEETS</small></h3>
+        <div class="mi"><span class="n">バスクチーズケーキ <span class="tag">人気</span></span><span class="d">1 日 12 切れ限定</span><span class="p">¥600</span></div>
+        <div class="mi"><span class="n">季節のタルト</span><span class="d">12 月は洋梨とキャラメル</span><span class="p">¥680</span></div>
+        <div class="mi"><span class="n">カヌレ</span><span class="d">コーヒーに合う小さい甘さ</span><span class="p">¥320</span></div>
+        <div class="mi"><span class="n">ケーキセット</span><span class="d">お好きなケーキ ＋ ドリンク</span><span class="p">¥1,000</span></div>
+      </div>
+    </div>
+    <p class="mnote">※ 絞り込みボタンはこのページ上で動きます。本番では WordPress のクエリループ（カテゴリ別）で同じ表示を組みます。</p>
+
+    <div class="season">
+      <div>
+        <p class="en">December Special</p>
+        <h3>冬のスパイスラテと洋梨のタルト</h3>
+        <p>シナモンとカルダモンを効かせたラテに、キャラメルで煮た洋梨のタルトを合わせました。12 月 1 日から 1 月 15 日まで。</p>
+      </div>
+      <p class="pr">¥1,180<small>セット価格・単品より 120 円お得</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- 空間 -->
+<section class="space" id="space">
+  <div class="wrap">
+    <div>
+      <div class="sec-h">
+        <p class="en">Space</p>
+        <h2>席の案内</h2>
+        <p>全 24 席。窓側のカウンターは電源つきで、1 人でも座りやすい配置です。ベビーカーはそのまま入れます。</p>
+        <span class="blk">ブロック: メディアとテキスト ＋ リスト</span>
+      </div>
+      <div class="seats">
+        <div class="seat"><strong>10</strong><span>カウンター<br>電源つき</span></div>
+        <div class="seat"><strong>12</strong><span>テーブル<br>2 名 × 6 卓</span></div>
+        <div class="seat"><strong>2</strong><span>ソファ<br>窓ぎわ</span></div>
+      </div>
+      <ul class="amen" style="margin-top:20px">
+        <li>Wi-Fi 無料</li><li>全席禁煙</li><li>キャッシュレス対応</li><li>ベビーカー入店可</li><li>テイクアウト可</li><li>ペットはテラスのみ</li>
+      </ul>
+    </div>
+    <div class="plan" aria-label="店内の見取り図（簡略）">
+      <svg viewBox="0 0 480 360" fill="none">
+        <rect x="10" y="10" width="460" height="340" rx="14" fill="#fff" stroke="#e3d6c3" stroke-width="2"/>
+        <rect x="24" y="24" width="432" height="26" rx="6" fill="#f3e3cf"/>
+        <text x="240" y="43" text-anchor="middle" font-size="12" fill="#8a7563" font-family="sans-serif">窓（通り側）　カウンター 10 席・全席電源</text>
+        <g fill="#c9742a">
+          <circle cx="56" cy="76" r="9"/><circle cx="98" cy="76" r="9"/><circle cx="140" cy="76" r="9"/><circle cx="182" cy="76" r="9"/><circle cx="224" cy="76" r="9"/>
+          <circle cx="266" cy="76" r="9"/><circle cx="308" cy="76" r="9"/><circle cx="350" cy="76" r="9"/><circle cx="392" cy="76" r="9"/><circle cx="434" cy="76" r="9"/>
+        </g>
+        <g stroke="#2a1c13" stroke-width="2" fill="#f7f1e7">
+          <rect x="40" y="130" width="56" height="40" rx="6"/><rect x="130" y="130" width="56" height="40" rx="6"/><rect x="220" y="130" width="56" height="40" rx="6"/>
+          <rect x="40" y="220" width="56" height="40" rx="6"/><rect x="130" y="220" width="56" height="40" rx="6"/><rect x="220" y="220" width="56" height="40" rx="6"/>
+        </g>
+        <g fill="#5b4737">
+          <circle cx="68" cy="118" r="6"/><circle cx="68" cy="182" r="6"/><circle cx="158" cy="118" r="6"/><circle cx="158" cy="182" r="6"/><circle cx="248" cy="118" r="6"/><circle cx="248" cy="182" r="6"/>
+          <circle cx="68" cy="208" r="6"/><circle cx="68" cy="272" r="6"/><circle cx="158" cy="208" r="6"/><circle cx="158" cy="272" r="6"/><circle cx="248" cy="208" r="6"/><circle cx="248" cy="272" r="6"/>
+        </g>
+        <rect x="330" y="120" width="120" height="48" rx="12" fill="#c9742a" opacity=".85"/>
+        <text x="390" y="149" text-anchor="middle" font-size="12" fill="#fff" font-family="sans-serif">ソファ 2 席</text>
+        <rect x="310" y="200" width="146" height="120" rx="10" fill="#2a1c13"/>
+        <text x="383" y="252" text-anchor="middle" font-size="13" fill="#f7f1e7" font-family="sans-serif">焙煎機・カウンター</text>
+        <text x="383" y="274" text-anchor="middle" font-size="11" fill="#e9b989" font-family="sans-serif">注文とお会計</text>
+        <rect x="24" y="300" width="80" height="34" rx="6" fill="#efe6d6"/>
+        <text x="64" y="322" text-anchor="middle" font-size="11" fill="#5b4737" font-family="sans-serif">入口</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 声 -->
+<section class="voice" id="voice">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="en">Voice</p>
+        <h2>お客さまの声</h2>
+        <span class="blk">ブロック: カラム ＋ 引用（または投稿一覧）</span>
+      </div>
+      <p>口コミサイトに寄せられた声から、許可を得て 3 件を載せています。（この第一版では仮の文章です）</p>
+    </div>
+    <div class="vgrid">
+      <article class="vc">
+        <p>出勤前に 7 時から開いているのが本当にありがたい。ブレンドのおかわり半額で、月に 15 回は来ています。</p>
+        <div class="who"><i></i><span>30 代・会社員<br><span class="stars">★★★★★</span></span></div>
+      </article>
+      <article class="vc">
+        <p>電源席でリモート作業。2 時間の目安があるので、逆に気兼ねなく使えます。スープとパンのセットが週替わりで飽きない。</p>
+        <div class="who"><i></i><span>40 代・フリーランス<br><span class="stars">★★★★★</span></span></div>
+      </article>
+      <article class="vc">
+        <p>ベビーカーのまま入れて、テーブルの間も広い。子どもにはほうじ茶ラテのミルク多めを作ってくれました。</p>
+        <div class="who"><i></i><span>30 代・近所にお住まい<br><span class="stars">★★★★☆</span></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- アクセス（下層 2） -->
+<section class="access" id="access">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="en">Access</p>
+        <h2>アクセス・営業時間</h2>
+        <span class="blk">ブロック: カラム ＋ 表 ＋ 埋め込み（地図）</span>
+      </div>
+      <p>蔵前駅から徒歩 4 分。角にオレンジの日よけが出ているビルの 1 階です。駐車場はありません。</p>
+    </div>
+    <div class="grid">
+      <div>
+        <p class="addr"><b>サンプルコーヒー 蔵前</b>〒111-0051 東京都台東区蔵前 1-2-3 サンプルビル 1F<br>電話 03-0000-0000（仮）</p>
+        <ul class="route">
+          <li><span>大江戸線</span>蔵前駅 A1 出口から徒歩 4 分</li>
+          <li><span>浅草線</span>蔵前駅 A4 出口から徒歩 6 分</li>
+          <li><span>バス</span>都営バス「蔵前一丁目」から徒歩 2 分</li>
+        </ul>
+        <table class="hours" style="margin-top:26px">
+          <tr><th>月・火・木・金</th><td><b>7:00 – 19:00</b>（ラストオーダー 18:30）</td></tr>
+          <tr><th>土・日・祝</th><td><b>8:00 – 18:00</b>（ラストオーダー 17:30）</td></tr>
+          <tr><th>定休日</th><td>水曜日・年末年始（12/30 – 1/3）</td></tr>
+          <tr><th>支払い</th><td>現金・クレジット・交通系 IC・QR 決済</td></tr>
+        </table>
+      </div>
+      <div class="map" aria-label="周辺の略図">
+        <svg viewBox="0 0 560 400" fill="none">
+          <rect width="560" height="400" fill="#efe6d6"/>
+          <path d="M0 150h560M0 290h560" stroke="#fff" stroke-width="34"/>
+          <path d="M150 0v400M400 0v400" stroke="#fff" stroke-width="26"/>
+          <path d="M0 150h560M0 290h560" stroke="#dccbb6" stroke-width="2" stroke-dasharray="10 10"/>
+          <rect x="430" y="0" width="130" height="118" fill="#cfe3ee"/>
+          <text x="495" y="64" text-anchor="middle" font-size="13" fill="#4a6b7a" font-family="sans-serif">隅田川</text>
+          <rect x="178" y="170" width="70" height="40" rx="6" fill="#2a1c13"/>
+          <text x="213" y="195" text-anchor="middle" font-size="12" fill="#fff" font-family="sans-serif">蔵前駅</text>
+          <text x="213" y="226" text-anchor="middle" font-size="11" fill="#5b4737" font-family="sans-serif">A1 出口</text>
+          <path d="M248 190 L300 190 L300 290 L380 290" stroke="#c9742a" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <text x="318" y="250" font-size="11" fill="#a95c1c" font-family="sans-serif">徒歩 4 分</text>
+          <g transform="translate(400 300)">
+            <path d="M0-44c-14 0-24 10-24 24 0 18 24 44 24 44s24-26 24-44c0-14-10-24-24-24Z" fill="#c9742a"/>
+            <circle cx="0" cy="-20" r="9" fill="#fff"/>
+          </g>
+          <rect x="330" y="312" width="140" height="30" rx="6" fill="#fff" stroke="#e3d6c3"/>
+          <text x="400" y="332" text-anchor="middle" font-size="12" fill="#2a1c13" font-weight="700" font-family="sans-serif">サンプルコーヒー</text>
+          <rect x="40" y="40" width="80" height="70" rx="6" fill="#e3d6c3"/><text x="80" y="80" text-anchor="middle" font-size="11" fill="#8a7563" font-family="sans-serif">郵便局</text>
+          <rect x="40" y="320" width="80" height="50" rx="6" fill="#e3d6c3"/><text x="80" y="350" text-anchor="middle" font-size="11" fill="#8a7563" font-family="sans-serif">公園</text>
+          <rect x="440" y="170" width="90" height="60" rx="6" fill="#e3d6c3"/><text x="485" y="205" text-anchor="middle" font-size="11" fill="#8a7563" font-family="sans-serif">コンビニ</text>
+        </svg>
+        <p class="mapnote">略図です。本番では Google マップの埋め込みブロックに置き換えます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 予約 -->
+<section class="reserve" id="reserve">
+  <div class="wrap inner">
+    <div class="sec-h">
+      <p class="en">Reservation</p>
+      <h2>席の予約</h2>
+      <p>4 名以上・土日の 10 時以降は予約をおすすめします。前日 18 時まで受け付け、当日はお電話で。</p>
+      <span class="blk">ブロック: フォーム（プラグイン無しなら問い合わせ先への導線で代替）</span>
+    </div>
+    <form class="form" id="rf" novalidate>
+      <div class="f2">
+        <div class="f"><label for="nm">お名前<i>必須</i></label><input id="nm" name="nm" type="text" placeholder="山田 花子" required autocomplete="name"></div>
+        <div class="f"><label for="tel">電話番号<i>必須</i></label><input id="tel" name="tel" type="tel" placeholder="090-0000-0000" required autocomplete="tel"></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="dt">ご希望日<i>必須</i></label><input id="dt" name="dt" type="date" required></div>
+        <div class="f"><label for="tm">時間</label>
+          <select id="tm" name="tm">
+            <option>8:00</option><option>9:00</option><option selected>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="pp">人数</label>
+          <select id="pp" name="pp"><option>1 名</option><option>2 名</option><option>3 名</option><option selected>4 名</option><option>5 名</option><option>6 名</option><option>7 名以上（要相談）</option></select>
+        </div>
+        <div class="f"><label for="st">席の希望</label>
+          <select id="st" name="st"><option>おまかせ</option><option>カウンター（電源あり）</option><option>テーブル</option><option>ソファ</option></select>
+        </div>
+      </div>
+      <div class="f"><label for="ms">ご要望（任意）</label><textarea id="ms" name="ms" placeholder="ベビーカーで伺います、誕生日のケーキにろうそくを、など"></textarea></div>
+      <button class="btn btn-ac" type="submit">この内容で予約する</button>
+      <small>送信の動作見本です。実際には送信されません。本番ではフォームの送信先（メール・予約台帳）につなぎます。</small>
+      <div class="done" id="done" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 12h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-8Z" fill="#c9742a"/><path d="M23 14h2.5a3.5 3.5 0 0 1 0 7H23" stroke="#f7f1e7" stroke-width="2.2"/><path d="M5 29h19" stroke="#f7f1e7" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>サンプルコーヒー 蔵前</span>
+    </a>
+    <ul class="pages"><li><a href="#top">トップ</a></li><li><a href="#menu">メニュー</a></li><li><a href="#access">アクセス</a></li><li><a href="#reserve">予約</a></li></ul>
+    <p class="memo">このデモはトップ・メニュー・アクセスの 3 ページ分を 1 枚にまとめた第一版です。本番は WordPress のブロックエディタとテーマの設定（カラー・フォント・パターン）だけで同じ構成を組み、テーマ本体には触れません。各区画の小さなラベルは、使う予定のブロックです。写真は商用利用可の素材に差し替えます。<br>© 2026 サンプルコーヒー（仮）</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // メニューの絞り込み
+  var tabs=document.querySelectorAll('.tab'),cats=document.querySelectorAll('.mcat'),grid=document.getElementById('mgrid');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      var c=t.getAttribute('data-cat');
+      cats.forEach(function(m){m.classList.toggle('hide',c!=='all'&&m.getAttribute('data-cat')!==c)});
+      grid.classList.toggle('single',c!=='all');
+    });
+  });
+
+  // 予約フォーム（送信の動作見本）
+  var f=document.getElementById('rf'),done=document.getElementById('done');
+  if(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var nm=f.nm.value.trim(),tel=f.tel.value.trim(),dt=f.dt.value;
+      if(!nm||!tel||!dt){
+        done.className='done show';
+        done.innerHTML='<b>入力をご確認ください</b>お名前・電話番号・ご希望日は必須です。';
+        return;
+      }
+      var d=dt.split('-');
+      done.className='done show';
+      done.innerHTML='<b>送信の動作見本です（実際には送信されません）</b>'+nm+' さま、'+d[0]+'年'+Number(d[1])+'月'+Number(d[2])+'日 '+f.tm.value+' から '+f.pp.value+'・'+f.st.value+' で受け付けました。本番ではこの内容がお店のメールと予約台帳に届き、確認の自動返信が送られます。';
+      done.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  }
+
+  // 見ている位置でナビを強調
+  var links=document.querySelectorAll('.nav a:not(.rsv)');
+  var map={top:links[0],menu:links[1],access:links[2]};
+  var ids=['top','menu','access'];
+  function upd(){
+    var y=window.scrollY+120,cur='top';
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
+    links.forEach(function(a){a.classList.remove('cur')});
+    if(map[cur])map[cur].classList.add('cur');
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-47f4152b2c?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

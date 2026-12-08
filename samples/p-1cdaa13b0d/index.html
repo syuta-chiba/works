@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル空調設備株式会社｜業務用空調の施工・保守（第一版）</title>
+<style>
+:root{--navy:#0f2a44;--navy2:#173b5e;--acc:#f28c28;--acc2:#d9761a;--bg:#f4f6f9;--ink:#1b2430;--mute:#5d6977;--line:#dfe4ea;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--w);line-height:1.8;font-size:16px}
+svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+ul{list-style:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.note{background:#fff6e5;color:#6b4a12;font-size:12px;line-height:1.6;padding:7px 14px;text-align:center;border-bottom:1px solid #f1dcb3}
+
+/* header */
+.hd{background:var(--w);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--navy)}
+.logo svg{width:30px;height:30px;flex:none}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:4px}
+.nav a{display:block;text-align:center;font-size:13px;font-weight:700;padding:9px 2px;border-radius:8px;color:var(--navy);line-height:1.3}
+.nav a.on{background:var(--bg)}
+.nav a.nav-cta{background:var(--acc);color:#fff}
+.nav a.nav-cta.on{background:var(--acc2)}
+
+/* pages */
+.js .page{display:none}
+.js .page.active{display:block}
+.pg-head{background:var(--navy);color:#fff;padding:44px 0 40px}
+.pg-head .en{font-size:12px;letter-spacing:.2em;color:#f7b36b;font-weight:700}
+.pg-head h2{font-size:30px;line-height:1.3;margin-top:6px;font-weight:800}
+.pg-head p{margin-top:10px;color:#cfdae6;font-size:15px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+.hero-in{display:grid;gap:28px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#f7b36b;border:1px solid rgba(247,179,107,.5);border-radius:999px;padding:3px 12px}
+h1{font-size:clamp(34px,9vw,60px);line-height:1.2;font-weight:900;letter-spacing:.01em;margin-top:16px}
+.lead{margin-top:16px;font-size:15px;color:#d7e1ec;line-height:1.9}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:10px;font-weight:800;font-size:16px;transition:background .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:var(--acc2)}
+.btn-ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-art{max-width:420px;margin:0 auto;width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:36px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:900;color:#fff}
+.stat b small{font-size:13px;margin-left:2px}
+.stat span{display:block;font-size:11px;color:#c6d3e0;margin-top:6px;line-height:1.4}
+
+/* sections */
+.sec{padding:56px 0}
+.sec.alt{background:var(--bg)}
+.sec-h{margin-bottom:28px}
+.sec-h .en{font-size:12px;letter-spacing:.2em;color:var(--acc);font-weight:800}
+.sec-h h2{font-size:26px;line-height:1.3;font-weight:800;margin-top:4px;color:var(--navy)}
+.sec-h p{color:var(--mute);margin-top:8px;font-size:15px}
+.grid3{display:grid;gap:16px}
+.card{background:var(--w);border:1px solid var(--line);border-radius:14px;padding:24px 20px}
+.alt .card{border-color:transparent;box-shadow:0 2px 10px rgba(15,42,68,.06)}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--navy);margin-bottom:14px}
+.ico svg{width:26px;height:26px}
+.card h3{font-size:18px;font-weight:800;color:var(--navy);line-height:1.4}
+.card p{font-size:14px;color:var(--mute);margin-top:8px}
+.card .num{font-size:13px;color:var(--acc);font-weight:800;letter-spacing:.1em}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;font-size:14px;margin-top:14px;border-bottom:2px solid var(--acc);padding-bottom:1px}
+.more svg{width:14px;height:14px}
+.voice{position:relative;padding-top:30px}
+.voice:before{content:"“";position:absolute;top:8px;left:18px;font-size:48px;line-height:1;color:var(--acc);font-family:Georgia,serif;opacity:.7}
+.voice p{color:var(--ink);font-size:15px}
+.voice .who{margin-top:14px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.voice .who i{width:34px;height:34px;border-radius:50%;background:var(--navy);flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:13px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--w);border:1px solid var(--line);border-radius:12px;padding:16px}
+.step i{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-style:normal}
+.step h3{font-size:16px;font-weight:800;color:var(--navy)}
+.step p{font-size:14px;color:var(--mute);margin-top:4px}
+.cta{background:var(--navy);color:#fff;padding:52px 0;text-align:center}
+.cta h2{font-size:26px;font-weight:800;line-height:1.35}
+.cta p{color:#cfdae6;margin-top:10px;font-size:15px}
+.cta .btns{align-items:center}
+.cta .tel{font-size:28px;font-weight:900;letter-spacing:.03em}
+.cta .tel small{display:block;font-size:12px;font-weight:400;color:#cfdae6;letter-spacing:0}
+
+/* service */
+.svc{display:grid;gap:20px;background:var(--w);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+.svc .ico{margin-bottom:0}
+.svc h3{font-size:22px;font-weight:800;color:var(--navy);margin-top:12px}
+.svc p{font-size:15px;color:var(--mute);margin-top:8px}
+.chk{margin-top:12px;display:grid;gap:6px}
+.chk li{position:relative;padding-left:26px;font-size:14px}
+.chk li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--acc)}
+.chk li:after{content:"";position:absolute;left:5px;top:10px;width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.svc-fig{background:var(--bg);border-radius:12px;padding:16px;display:grid;place-items:center}
+.svc-fig svg{width:100%;max-width:300px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;background:var(--w);border-radius:12px;overflow:hidden}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-all}
+th{background:var(--navy);color:#fff;font-weight:700;font-size:13px}
+td b{color:var(--navy);font-size:15px}
+.tnote{font-size:12px;color:var(--mute);margin-top:10px}
+.area{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.area li{background:var(--w);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;color:var(--navy)}
+
+/* company */
+.dl{display:grid;grid-template-columns:6.5em 1fr;border-top:1px solid var(--line)}
+.dl dt,.dl dd{padding:13px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.dl dt{font-weight:700;color:var(--navy);background:var(--bg)}
+.msg{background:var(--w);border-left:4px solid var(--acc);padding:20px;border-radius:0 12px 12px 0}
+.msg h3{font-size:20px;font-weight:800;color:var(--navy);line-height:1.4}
+.msg p{font-size:15px;margin-top:10px}
+.msg .sign{margin-top:14px;font-size:13px;color:var(--mute);text-align:right}
+.tl{border-left:2px solid var(--line);margin-left:6px;display:grid;gap:14px}
+.tl li{position:relative;padding-left:22px;font-size:14px}
+.tl li:before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid #fff}
+.tl b{color:var(--navy);display:block;font-size:13px}
+.map{background:var(--bg);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map svg{width:100%}
+
+/* contact */
+.form{background:var(--w);border:1px solid var(--line);border-radius:16px;padding:24px 20px;display:grid;gap:16px}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.fld label em{font-style:normal;color:var(--acc);font-size:11px;margin-left:6px;border:1px solid var(--acc);border-radius:4px;padding:0 5px}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #c7d0db;border-radius:10px;background:#fff;color:var(--ink)}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.form .btn{width:100%}
+.ok{background:#eaf7ee;border:1px solid #9bd3ad;color:#1d5a32;border-radius:10px;padding:14px 16px;font-size:14px}
+.ok b{display:block;font-size:15px}
+.side{display:grid;gap:16px}
+.telbox{background:var(--navy);color:#fff;border-radius:14px;padding:22px 20px}
+.telbox .tel{font-size:30px;font-weight:900;letter-spacing:.03em;line-height:1.2}
+.telbox small{display:block;color:#cfdae6;font-size:13px;margin-top:6px}
+.faq{background:var(--w);border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:700;color:var(--navy);font-size:15px;cursor:pointer;list-style:none;position:relative;padding-right:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:-2px;font-size:22px;color:var(--acc);font-weight:400}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:14px;color:var(--mute);margin-top:8px}
+
+/* footer */
+.ft{background:var(--navy);color:#cfdae6;padding:40px 0 100px;font-size:13px}
+.ft .logo{color:#fff;margin-bottom:12px}
+.ft-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0}
+.ft-nav a{font-weight:700;color:#fff}
+.ft .copy{margin-top:18px;color:#8ea2b8;font-size:12px}
+
+/* memo */
+.memo{background:#eef1f5;border-top:4px solid var(--acc);padding:44px 0 120px}
+.memo .tag{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px}
+.memo h2{font-size:22px;font-weight:800;color:var(--navy);margin-top:10px}
+.memo .in{color:var(--mute);font-size:14px;margin-top:6px}
+.memo .cols{display:grid;gap:14px;margin-top:22px}
+.memo .box{background:var(--w);border-radius:12px;padding:20px}
+.memo .box h3{font-size:16px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px}
+.memo .box h3 i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-style:normal;font-weight:800;flex:none}
+.memo .box ul{margin-top:10px;display:grid;gap:8px}
+.memo .box li{font-size:14px;padding-left:16px;position:relative;line-height:1.7}
+.memo .box li:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.memo code{font-size:12px;background:var(--bg);padding:1px 6px;border-radius:4px;color:var(--navy)}
+
+/* edit mode */
+.ebtn{position:fixed;right:14px;bottom:14px;z-index:40;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(15,42,68,.35)}
+.ebtn svg{width:16px;height:16px}
+.js .ebtn{display:inline-flex}
+.ebtn{display:none}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#2b2f36;color:#fff;font-size:13px;padding:10px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;border-top:3px solid var(--acc)}
+.ebar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:6px 12px;font-size:13px}
+.ebar button.p{background:var(--acc);border-color:var(--acc)}
+.editing [data-edit]{outline:2px dashed var(--acc);outline-offset:4px;border-radius:4px;cursor:text;min-width:2em}
+.editing [data-edit]:focus{outline-style:solid;background:rgba(242,140,40,.08)}
+[hidden]{display:none!important}
+
+@media(min-width:760px){
+ .hd-in{flex-wrap:nowrap;padding-top:14px;padding-bottom:14px}
+ .nav{width:auto;grid-template-columns:repeat(4,auto);gap:6px}
+ .nav a{font-size:15px;padding:10px 16px}
+ .logo{font-size:20px}
+ .hero{padding:80px 0 64px}
+ .hero-in{grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+ .lead{font-size:17px}
+ .btns{flex-direction:row}
+ .btn{min-width:200px}
+ .stats{gap:16px;margin-top:56px}
+ .stat{padding:20px}
+ .stat b{font-size:36px}
+ .stat span{font-size:13px}
+ .sec{padding:80px 0}
+ .sec-h h2{font-size:34px}
+ .grid3{grid-template-columns:repeat(3,1fr);gap:20px}
+ .grid2{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(4,1fr)}
+ .step{grid-template-columns:1fr;gap:10px}
+ .pg-head{padding:72px 0 64px}
+ .pg-head h2{font-size:40px}
+ .svc{grid-template-columns:1.2fr .8fr;align-items:center;padding:36px}
+ .svc.rev{grid-template-columns:.8fr 1.2fr}
+ .svc.rev .svc-fig{order:-1}
+ .two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+ .dl{grid-template-columns:10em 1fr}
+ .dl dt,.dl dd{padding:16px 14px;font-size:15px}
+ .cta h2{font-size:34px}
+ .memo .cols{grid-template-columns:repeat(3,1fr)}
+ .ft{padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="note">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="hd">
+ <div class="wrap hd-in">
+  <a href="#top" class="logo" data-nav aria-label="サンプル空調設備 トップへ">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a44"/><path d="M7 11h13a3 3 0 1 0-3-3" fill="none" stroke="#f28c28" stroke-width="2.4" stroke-linecap="round"/><path d="M7 16h17a3 3 0 1 1-3 3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M7 21h10a3 3 0 1 0-3 3" fill="none" stroke="#f28c28" stroke-width="2.4" stroke-linecap="round"/></svg>
+   <span data-edit="site">サンプル空調設備</span>
+  </a>
+  <nav class="nav" aria-label="メイン">
+   <a href="#top" data-nav>トップ</a>
+   <a href="#service" data-nav>サービス</a>
+   <a href="#company" data-nav>会社概要</a>
+   <a href="#contact" data-nav class="nav-cta">お問い合わせ</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- ============ トップ ============ -->
+<section class="page" id="top">
+ <div class="hero">
+  <div class="wrap">
+   <div class="hero-in">
+    <div>
+     <p class="eyebrow" data-edit="eyebrow">業務用エアコン・空調設備の施工と保守｜東京・千葉・埼玉</p>
+     <h1 data-edit="h1">工場・店舗の空調を、止めない。</h1>
+     <p class="lead" data-edit="lead">新設・入替から年 2 回の定期点検、故障時の駆けつけまで。創業 25 年、施工 1,200 件の現場経験で、お客様の営業を止めない空調を支えます。</p>
+     <div class="btns">
+      <a href="#contact" class="btn btn-acc" data-nav>無料で現地調査を頼む</a>
+      <a href="#service" class="btn btn-ghost" data-nav>サービスを見る</a>
+     </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+     <svg viewBox="0 0 400 300">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a75"/><stop offset="1" stop-color="#173b5e"/></linearGradient></defs>
+      <rect x="40" y="40" width="200" height="200" rx="10" fill="#dfe6ee"/>
+      <rect x="40" y="40" width="200" height="34" rx="10" fill="#c5d0dc"/>
+      <rect x="40" y="62" width="200" height="12" fill="#c5d0dc"/>
+      <rect x="56" y="88" width="168" height="134" rx="8" fill="#f1f4f8"/>
+      <circle cx="140" cy="155" r="58" fill="#0f2a44"/>
+      <circle cx="140" cy="155" r="48" fill="none" stroke="#2a5b8a" stroke-width="2"/>
+      <g fill="#f28c28">
+       <path d="M140 155 L140 112 Q165 120 160 148 Z"/>
+       <path d="M140 155 L178 176 Q158 196 140 178 Z"/>
+       <path d="M140 155 L102 176 Q98 150 122 140 Z"/>
+      </g>
+      <circle cx="140" cy="155" r="10" fill="#fff"/>
+      <rect x="56" y="232" width="20" height="10" rx="2" fill="#c5d0dc"/><rect x="204" y="232" width="20" height="10" rx="2" fill="#c5d0dc"/>
+      <g fill="none" stroke="#f7b36b" stroke-width="5" stroke-linecap="round" opacity=".9">
+       <path d="M262 120 h52 a12 12 0 1 1 -12 12"/>
+       <path d="M262 155 h78 a12 12 0 1 0 -12 -12"/>
+       <path d="M262 190 h60 a12 12 0 1 1 -12 12"/>
+      </g>
+      <g fill="#1d4a75">
+       <rect x="290" y="226" width="16" height="30"/><rect x="312" y="206" width="22" height="50"/><rect x="340" y="216" width="16" height="40"/><rect x="362" y="196" width="24" height="60"/>
+      </g>
+      <rect x="20" y="256" width="370" height="4" rx="2" fill="#2a5b8a"/>
+     </svg>
+    </div>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>25<small>年</small></b><span>創業からの実績</span></div>
+    <div class="stat"><b>1,200<small>件</small></b><span>累計の施工件数</span></div>
+    <div class="stat"><b>24<small>時間</small></b><span>故障時の現地到着</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="wrap">
+   <div class="sec-h"><p class="en">REASON</p><h2 data-edit="r-h2">選ばれる 3 つの理由</h2><p>設計・施工・保守を自社の職人が一貫して担当します。</p></div>
+   <div class="grid3">
+    <div class="card">
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 11h6"/></svg></div>
+     <p class="num">01</p><h3>工場・店舗で 1,200 件の施工</h3>
+     <p>食品工場、飲食店、クリニック、事務所。現場ごとの熱源や粉じん、営業時間に合わせて機種と工程を選びます。</p>
+    </div>
+    <div class="card">
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+     <p class="num">02</p><h3>故障の連絡から 24 時間以内に現地へ</h3>
+     <p>夏場の真っ只中でも、保守契約のお客様には優先で駆けつけます。応急の代替機も 3 台を常備しています。</p>
+    </div>
+    <div class="card">
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+     <p class="num">03</p><h3>電気代を平均 18% 削減</h3>
+     <p>入替のご提案では、現状の機器と電気料金の明細を見てから試算します。省エネ補助金の申請書類もお手伝いします。</p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec alt">
+  <div class="wrap">
+   <div class="sec-h"><p class="en">SERVICE</p><h2>サービス</h2><p>調査・見積りは無料です。小さな修理 1 台からお受けします。</p></div>
+   <div class="grid3">
+    <div class="card">
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="10" rx="2"/><path d="M7 19h2M11 19h2M15 19h2M3 11h18"/></svg></div>
+     <h3>空調設備工事</h3><p>業務用エアコンの新設・入替・移設。ダクト、換気、電源工事まで一式。</p>
+     <a href="#service" class="more" data-nav>詳しく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="card">
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L13 18a3 3 0 0 1-4.2 0l-.8-.8a3 3 0 0 1 0-4.2l6.7-6.7z"/><path d="M4 20l4-4"/></svg></div>
+     <h3>保守・メンテナンス</h3><p>年 2 回の定期点検とフィルター・熱交換器の洗浄。法定点検の報告書も作成。</p>
+     <a href="#service" class="more" data-nav>詳しく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="card">
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.3-1 2.1h-5c0-.8-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></div>
+     <h3>省エネ・入替のご提案</h3><p>電気料金の明細から削減額を試算。補助金の活用も含めて 3 日以内にご提案。</p>
+     <a href="#service" class="more" data-nav>詳しく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="wrap">
+   <div class="sec-h"><p class="en">VOICE</p><h2>お客様の声</h2></div>
+   <div class="grid3 grid2">
+    <div class="card voice">
+     <p>7 月の繁忙期に厨房のエアコンが止まり、朝 8 時に電話。当日 13 時には応急の機器が動いていて、ランチ営業を休まずに済みました。</p>
+     <div class="who"><i>飲</i>飲食店（都内・3 店舗）店長</div>
+    </div>
+    <div class="card voice">
+     <p>20 年使った 12 台をまとめて入替。工事は休日 2 日で完了し、翌月の電気代が前年の同じ月より 21% 下がりました。補助金の書類もお任せでした。</p>
+     <div class="who"><i>工</i>食品加工工場（千葉県）総務担当</div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec alt">
+  <div class="wrap">
+   <div class="sec-h"><p class="en">FLOW</p><h2>ご依頼の流れ</h2><p>お問い合わせから工事完了まで、最短 10 日です。</p></div>
+   <div class="steps">
+    <div class="step"><i>1</i><div><h3>お問い合わせ</h3><p>フォームか電話で。現状の機器の型番と台数がわかると早く進みます。</p></div></div>
+    <div class="step"><i>2</i><div><h3>現地調査（無料）</h3><p>2 営業日以内に訪問。設置場所、電源、配管の経路を確認します。</p></div></div>
+    <div class="step"><i>3</i><div><h3>お見積り・ご提案</h3><p>調査から 3 日以内に。機種は 2 案以上、電気代の試算つきで出します。</p></div></div>
+    <div class="step"><i>4</i><div><h3>工事・引き渡し</h3><p>営業時間外や休日の工事も可能。完了後に試運転と使い方の説明を行います。</p></div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="cta">
+  <div class="wrap">
+   <h2 data-edit="cta-h2">まずは無料の現地調査から。</h2>
+   <p>「見積りだけ」「相談だけ」でも構いません。2 営業日以内にお返事します。</p>
+   <div class="btns">
+    <a href="#contact" class="btn btn-acc" data-nav>フォームで問い合わせる</a>
+    <p class="tel">000-0000-0000<small>平日 8:30〜18:00（故障の受付は 24 時間）</small></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ サービス ============ -->
+<section class="page" id="service">
+ <div class="pg-head"><div class="wrap"><p class="en">SERVICE</p><h2>サービス</h2><p>業務用空調の「つける・守る・減らす」を 1 社で。</p></div></div>
+
+ <div class="sec alt">
+  <div class="wrap" style="display:grid;gap:20px">
+   <div class="svc">
+    <div>
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="10" rx="2"/><path d="M7 19h2M11 19h2M15 19h2M3 11h18"/></svg></div>
+     <h3>空調設備工事</h3>
+     <p>業務用エアコン（天井カセット・天吊・床置・ビル用マルチ）の新設、入替、移設。電源の増設や換気ダクトも自社で施工します。</p>
+     <ul class="chk">
+      <li>主要メーカー 4 社の機器を取り扱い、価格と納期で比較</li>
+      <li>営業時間外・休日の工事に対応（追加料金なしの枠を月 4 件）</li>
+      <li>既存機器の撤去・フロン回収・産廃処理まで一式</li>
+     </ul>
+    </div>
+    <div class="svc-fig" aria-hidden="true">
+     <svg viewBox="0 0 300 200"><rect x="20" y="30" width="260" height="60" rx="8" fill="#0f2a44"/><rect x="34" y="44" width="232" height="10" rx="5" fill="#2a5b8a"/><rect x="34" y="62" width="232" height="14" rx="4" fill="#f28c28"/><g stroke="#8ea2b8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M70 100v40M150 100v60M230 100v40"/></g><rect x="40" y="140" width="60" height="30" rx="4" fill="#dfe6ee"/><rect x="120" y="160" width="60" height="30" rx="4" fill="#dfe6ee"/><rect x="200" y="140" width="60" height="30" rx="4" fill="#dfe6ee"/></svg>
+    </div>
+   </div>
+
+   <div class="svc rev">
+    <div>
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L13 18a3 3 0 0 1-4.2 0l-.8-.8a3 3 0 0 1 0-4.2l6.7-6.7z"/><path d="M4 20l4-4"/></svg></div>
+     <h3>保守・メンテナンス</h3>
+     <p>年 2 回（冷房前・暖房前）の定期点検と洗浄で、故障を防ぎ寿命を延ばします。契約のお客様は故障時に優先で対応します。</p>
+     <ul class="chk">
+      <li>フィルター・熱交換器・ドレンの洗浄、冷媒圧力と電流値の記録</li>
+      <li>フロン排出抑制法の簡易点検・定期点検の報告書を作成</li>
+      <li>故障の連絡から 24 時間以内に現地へ。代替機 3 台を常備</li>
+     </ul>
+    </div>
+    <div class="svc-fig" aria-hidden="true">
+     <svg viewBox="0 0 300 200"><circle cx="150" cy="100" r="70" fill="#0f2a44"/><circle cx="150" cy="100" r="54" fill="none" stroke="#2a5b8a" stroke-width="3"/><path d="M150 100 L150 48 Q180 58 174 92 Z M150 100 L195 126 Q171 150 150 128 Z M150 100 L105 126 Q100 96 128 82 Z" fill="#f28c28"/><circle cx="150" cy="100" r="12" fill="#fff"/><g fill="none" stroke="#1d5a32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="240" cy="50" r="22" fill="#eaf7ee"/><path d="M230 50l7 7 13-14"/></g></svg>
+    </div>
+   </div>
+
+   <div class="svc">
+    <div>
+     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.3-1 2.1h-5c0-.8-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></div>
+     <h3>省エネ・入替のご提案</h3>
+     <p>直近 12 か月の電気料金の明細と現状の機器から、入替後の削減額を試算します。省エネ補助金の申請書類の作成も対応します。</p>
+     <ul class="chk">
+      <li>試算は無料。調査から 3 日以内に 2 案以上をご提示</li>
+      <li>これまでの入替で電気代は平均 18% 削減（2024 年度・当社実績 42 件）</li>
+      <li>リースやレンタルでの導入も相談できます</li>
+     </ul>
+    </div>
+    <div class="svc-fig" aria-hidden="true">
+     <svg viewBox="0 0 300 200"><g fill="#c5d0dc"><rect x="40" y="60" width="40" height="110"/><rect x="100" y="80" width="40" height="90"/><rect x="160" y="95" width="40" height="75"/></g><rect x="220" y="120" width="40" height="50" fill="#f28c28"/><path d="M30 170h250" stroke="#0f2a44" stroke-width="3"/><path d="M60 50 C120 60, 180 80, 240 105" fill="none" stroke="#0f2a44" stroke-width="3" stroke-dasharray="6 6"/><text x="200" y="45" font-size="22" font-weight="800" fill="#0f2a44" font-family="sans-serif">-18%</text></svg>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="wrap">
+   <div class="sec-h"><p class="en">PRICE</p><h2>料金の目安</h2><p>機器代を含む税込の目安です。現地調査のあと正式なお見積りを出します。</p></div>
+   <table>
+    <thead><tr><th>内容</th><th>目安</th><th>工期</th></tr></thead>
+    <tbody>
+     <tr><td>天井カセット 4 馬力 1 台の入替</td><td><b>48 万円</b>〜</td><td>1 日</td></tr>
+     <tr><td>店舗 30 坪の新設（3 台）</td><td><b>150 万円</b>〜</td><td>2〜3 日</td></tr>
+     <tr><td>定期点検・洗浄（1 台）</td><td><b>1.2 万円</b>／回</td><td>約 1 時間</td></tr>
+     <tr><td>年間保守契約（5 台まで）</td><td><b>9.8 万円</b>／年</td><td>年 2 回訪問</td></tr>
+     <tr><td>故障修理の出張点検</td><td><b>8,800 円</b></td><td>当日〜翌日</td></tr>
+    </tbody>
+   </table>
+   <p class="tnote">※ 高所作業、クレーン、夜間工事は別途。保守契約のお客様は出張点検費が無料です。</p>
+  </div>
+ </div>
+
+ <div class="sec alt">
+  <div class="wrap">
+   <div class="sec-h"><p class="en">AREA</p><h2>対応エリア</h2><p>本社から車で 90 分圏内を標準エリアとしています。</p></div>
+   <ul class="area"><li>東京 23 区</li><li>東京 多摩地域</li><li>千葉 北西部</li><li>埼玉 南部</li><li>神奈川 川崎・横浜（要相談）</li></ul>
+  </div>
+ </div>
+
+ <div class="cta">
+  <div class="wrap">
+   <h2>台数・型番がわかれば、概算を 1 営業日でお返しします。</h2>
+   <div class="btns"><a href="#contact" class="btn btn-acc" data-nav>概算を頼む</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 会社概要 ============ -->
+<section class="page" id="company">
+ <div class="pg-head"><div class="wrap"><p class="en">COMPANY</p><h2>会社概要</h2><p>2001 年創業。社員 14 名のうち 10 名が現場の技術者です。</p></div></div>
+
+ <div class="sec">
+  <div class="wrap two">
+   <div>
+    <div class="sec-h"><p class="en">MESSAGE</p><h2>代表メッセージ</h2></div>
+    <div class="msg">
+     <h3 data-edit="msg-h3">「止まらない」を、設計の段階からつくる。</h3>
+     <p data-edit="msg-p">空調が止まると、工場はラインが止まり、店は客席が空きます。私たちは機器を売る会社ではなく、止まらない状態を保つ会社でありたいと考えています。だから、入替のご提案では必ず電気料金の明細を見せていただき、点検では数値を記録して次回と比べます。地味な仕事ですが、25 年続けてきた理由です。</p>
+     <p class="sign">サンプル空調設備株式会社 代表取締役</p>
+    </div>
+   </div>
+   <div>
+    <div class="sec-h"><p class="en">HISTORY</p><h2>沿革</h2></div>
+    <ul class="tl">
+     <li><b>2001 年</b>東京都〇〇区で創業。業務用エアコンの修理から始める</li>
+     <li><b>2006 年</b>法人化。空調設備工事を本格化</li>
+     <li><b>2013 年</b>千葉営業所を開設。保守契約が 100 社を超える</li>
+     <li><b>2019 年</b>フロン排出抑制法の点検サービスを開始</li>
+     <li><b>2024 年</b>累計施工 1,200 件。省エネ入替の実績 42 件</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec alt">
+  <div class="wrap two">
+   <div>
+    <div class="sec-h"><p class="en">PROFILE</p><h2>会社情報</h2></div>
+    <dl class="dl">
+     <dt>会社名</dt><dd>サンプル空調設備株式会社</dd>
+     <dt>所在地</dt><dd>東京都〇〇区〇〇 1-2-3 サンプルビル 2F</dd>
+     <dt>設立</dt><dd>2006 年 4 月（創業 2001 年）</dd>
+     <dt>資本金</dt><dd>1,000 万円</dd>
+     <dt>従業員</dt><dd>14 名（うち現場技術者 10 名）</dd>
+     <dt>事業内容</dt><dd>空調設備工事、換気設備工事、保守点検、省エネ提案</dd>
+     <dt>許認可</dt><dd>建設業許可（管工事業）、第一種フロン類充填回収業者</dd>
+     <dt>取引銀行</dt><dd>〇〇銀行 〇〇支店</dd>
+    </dl>
+   </div>
+   <div>
+    <div class="sec-h"><p class="en">ACCESS</p><h2>アクセス</h2><p>〇〇駅 東口から徒歩 6 分。来客用の駐車場 2 台。</p></div>
+    <div class="map" aria-label="地図の見本">
+     <svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#e9eef3"/><g stroke="#fff" stroke-width="14" fill="none"><path d="M0 80h400M0 190h400M120 0v260M300 0v260"/></g><g stroke="#d8dfe6" stroke-width="4" fill="none"><path d="M0 135h400M210 0v260"/></g><rect x="130" y="90" width="70" height="36" rx="4" fill="#c5d0dc"/><rect x="310" y="200" width="60" height="40" rx="4" fill="#c5d0dc"/><rect x="20" y="200" width="90" height="40" rx="4" fill="#c5d0dc"/><rect x="0" y="60" width="400" height="10" fill="#8ea2b8"/><text x="12" y="52" font-size="13" fill="#5d6977" font-family="sans-serif">〇〇駅</text><g transform="translate(250 125)"><path d="M0 0c-16 0-28 12-28 28 0 20 28 46 28 46s28-26 28-46C28 12 16 0 0 0z" fill="#f28c28"/><circle cx="0" cy="27" r="10" fill="#fff"/></g><text x="222" y="212" font-size="12" font-weight="700" fill="#0f2a44" font-family="sans-serif">当社</text><text x="300" y="250" font-size="11" fill="#5d6977" font-family="sans-serif">本番では Google マップを埋め込み</text></svg>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="cta">
+  <div class="wrap">
+   <h2>現場のことは、現場に来た人が一番わかります。</h2>
+   <p>調査・お見積りは無料です。</p>
+   <div class="btns"><a href="#contact" class="btn btn-acc" data-nav>お問い合わせ</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ お問い合わせ ============ -->
+<section class="page" id="contact">
+ <div class="pg-head"><div class="wrap"><p class="en">CONTACT</p><h2>お問い合わせ</h2><p>2 営業日以内にお返事します。故障の連絡はお電話が早いです。</p></div></div>
+
+ <div class="sec alt">
+  <div class="wrap two">
+   <form class="form" id="form" novalidate>
+    <div class="fld"><label for="f-co">会社名・店舗名</label><input id="f-co" type="text" name="company" placeholder="サンプル食品株式会社" autocomplete="organization"></div>
+    <div class="fld"><label for="f-name">お名前<em>必須</em></label><input id="f-name" type="text" name="name" required placeholder="山田 太郎" autocomplete="name"></div>
+    <div class="fld"><label for="f-mail">メールアドレス<em>必須</em></label><input id="f-mail" type="email" name="email" required placeholder="info@example.com" autocomplete="email" inputmode="email"></div>
+    <div class="fld"><label for="f-tel">電話番号</label><input id="f-tel" type="tel" name="tel" placeholder="000-0000-0000" autocomplete="tel" inputmode="tel"></div>
+    <div class="fld"><label for="f-kind">ご相談の種類<em>必須</em></label>
+     <select id="f-kind" name="kind" required>
+      <option value="">選んでください</option><option>新設・入替の見積り</option><option>保守・点検の相談</option><option>故障・不具合</option><option>省エネ・補助金の相談</option><option>その他</option>
+     </select></div>
+    <div class="fld"><label for="f-body">ご相談内容<em>必須</em></label><textarea id="f-body" name="body" required placeholder="機器の台数・型番・設置場所など、わかる範囲でお書きください。"></textarea></div>
+    <button type="submit" class="btn btn-acc">送信する</button>
+    <p class="ok" id="ok" hidden><b>送信の動作見本です。実際には送信されていません。</b>本番では Contact Form 7 で管理者への通知メールと、お客様への自動返信メールが届きます。</p>
+    <p class="tnote">いただいた情報はお問い合わせへの返答にのみ使います。</p>
+   </form>
+   <div class="side">
+    <div class="telbox">
+     <p style="font-size:13px;font-weight:700;color:#f7b36b">お電話でのお問い合わせ</p>
+     <p class="tel">000-0000-0000</p>
+     <small>平日 8:30〜18:00（故障の受付は 24 時間・年中無休）</small>
+    </div>
+    <div class="faq">
+     <details><summary>見積りだけでも頼めますか？</summary><p>はい。現地調査とお見積りは無料です。他社との比較にお使いいただいて構いません。</p></details>
+     <details><summary>1 台の修理でも来てもらえますか？</summary><p>はい。出張点検 8,800 円でお伺いします。修理に進む場合は点検費を工事代に含めます。</p></details>
+     <details><summary>営業時間外の工事はできますか？</summary><p>夜間・休日の工事に対応しています。月 4 件まで追加料金なしの枠があります。</p></details>
+     <details><summary>対応エリア外ですが相談できますか？</summary><p>内容により対応します。まずはフォームから所在地をお知らせください。</p></details>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="ft">
+ <div class="wrap">
+  <a href="#top" class="logo" data-nav>
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M7 11h13a3 3 0 1 0-3-3" fill="none" stroke="#f28c28" stroke-width="2.4" stroke-linecap="round"/><path d="M7 16h17a3 3 0 1 1-3 3" fill="none" stroke="#0f2a44" stroke-width="2.4" stroke-linecap="round"/><path d="M7 21h10a3 3 0 1 0-3 3" fill="none" stroke="#f28c28" stroke-width="2.4" stroke-linecap="round"/></svg>
+   <span>サンプル空調設備株式会社</span>
+  </a>
+  <p>東京都〇〇区〇〇 1-2-3 サンプルビル 2F ／ TEL 000-0000-0000</p>
+  <nav class="ft-nav" aria-label="フッター"><a href="#top" data-nav>トップ</a><a href="#service" data-nav>サービス</a><a href="#company" data-nav>会社概要</a><a href="#contact" data-nav>お問い合わせ</a></nav>
+  <p class="copy">© 2026 Sample Air Conditioning Co., Ltd.</p>
+ </div>
+</footer>
+
+<aside class="memo" aria-label="制作メモ">
+ <div class="wrap">
+  <span class="tag">制作メモ（応募用・納品時は消します）</span>
+  <h2>この第一版の考え方</h2>
+  <p class="in">上のサイトは WordPress で組む前提の構成見本です。ページ上部のメニューで 4 ページが切り替わり、右下の「文章を編集してみる」で管理画面からの差し替えを体験できます。</p>
+  <div class="cols">
+   <div class="box">
+    <h3><i>1</i>なぜこの構成か</h3>
+    <ul>
+     <li>トップは「何の会社か → 強み → サービス → 声 → 流れ → 問い合わせ」。初めて見る人が抱く疑問の順に並べています。</li>
+     <li>問い合わせへの入口は、全ページの右上と各ページの末尾の 2 か所。スマホでは幅いっぱいのボタンにしています。</li>
+     <li>色は紺 1 色とオレンジ 1 色。押してほしいボタンだけをオレンジにして、迷わせません。</li>
+     <li>数字（年数・件数・時間・料金）を各所に置き、宣伝文句ではなく事実で伝えます。</li>
+    </ul>
+   </div>
+   <div class="box">
+    <h3><i>2</i>WordPress での作り方</h3>
+    <ul>
+     <li>固定ページ 4 枚を子テーマのテンプレート（<code>front-page.php</code> など）で実装。親テーマを更新しても壊れません。</li>
+     <li>文章・数字・画像は管理画面のブロックとカスタムフィールドから差し替え。右下の編集機能がその動作見本です。</li>
+     <li>プラグインは問い合わせフォームと SEO の 2 つまでに絞り、表示速度と更新の手間を優先します。</li>
+     <li>指示書やデザインがある案件では、それに合わせて組み直します。この試作は構成の一例です。</li>
+    </ul>
+   </div>
+   <div class="box">
+    <h3><i>3</i>確認したい点</h3>
+    <ul>
+     <li>トライアル 1 件は「構築のみ」か「構成〜実装」のどちらか。</li>
+     <li>使用テーマの指定（Lightning・SWELL・Cocoon など）があるか。</li>
+     <li>納品の形（サーバーへ直接設置か、テーマ一式の受け渡しか）。</li>
+     <li>進捗報告の頻度（毎日 1 回、Chatwork での報告を想定）。</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</aside>
+
+<button type="button" class="ebtn" id="ebtn" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+ <span id="ebtn-t">文章を編集してみる</span>
+</button>
+<div class="ebar" id="ebar" hidden>
+ <span>編集中。点線の文字をタップして書き換えられます（この端末だけに保存）。本番では WordPress の管理画面から同じことができます。</span>
+ <button type="button" id="ereset">元に戻す</button>
+ <button type="button" class="p" id="eend">編集を終える</button>
+</div>
+
+<script>
+(function(){
+ var d=document,b=d.body;
+ b.classList.add('js');
+
+ /* ページ切替（4 ページを 1 ファイルで再現） */
+ var pages=[].slice.call(d.querySelectorAll('.page'));
+ var ids=pages.map(function(p){return p.id});
+ var titles={top:'トップ',service:'サービス',company:'会社概要',contact:'お問い合わせ'};
+ function cur(){var h=(location.hash||'#top').slice(1);return ids.indexOf(h)<0?'top':h}
+ function show(id,scroll){
+  pages.forEach(function(p){p.classList.toggle('active',p.id===id)});
+  [].forEach.call(d.querySelectorAll('.nav a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  d.title=titles[id]+'｜サンプル空調設備株式会社（第一版）';
+  if(scroll)window.scrollTo(0,0);
+ }
+ show(cur(),false);
+ window.addEventListener('hashchange',function(){show(cur(),true)});
+ [].forEach.call(d.querySelectorAll('[data-nav]'),function(a){
+  a.addEventListener('click',function(){if(a.getAttribute('href')==='#'+cur())window.scrollTo(0,0)});
+ });
+
+ /* フォーム（送信の動作見本） */
+ var f=d.getElementById('form'),ok=d.getElementById('ok');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return}
+  ok.hidden=false;f.reset();ok.scrollIntoView({block:'nearest'});
+ });
+ f.addEventListener('input',function(){ok.hidden=true});
+
+ /* 編集モード（管理画面からの差し替えの動作見本） */
+ var KEY='sample-ac:',eds=[].slice.call(d.querySelectorAll('[data-edit]'));
+ var store;try{store=window.localStorage}catch(e){store=null}
+ eds.forEach(function(el){
+  var k=el.getAttribute('data-edit'),v=store&&store.getItem(KEY+k);
+  if(v!=null&&v.trim())el.textContent=v;
+  el.addEventListener('input',function(){if(store)store.setItem(KEY+k,el.textContent)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();el.blur()}});
+ });
+ var on=false,btn=d.getElementById('ebtn'),bar=d.getElementById('ebar'),t=d.getElementById('ebtn-t');
+ function setMode(v){
+  on=v;b.classList.toggle('editing',on);bar.hidden=!on;
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  t.textContent=on?'編集を終える':'文章を編集してみる';
+  eds.forEach(function(el){el.contentEditable=on?'true':'false'});
+ }
+ btn.addEventListener('click',function(){setMode(!on)});
+ d.getElementById('eend').addEventListener('click',function(){setMode(false)});
+ d.getElementById('ereset').addEventListener('click',function(){
+  eds.forEach(function(el){if(store)store.removeItem(KEY+el.getAttribute('data-edit'))});
+  location.reload();
+ });
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-1cdaa13b0d?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

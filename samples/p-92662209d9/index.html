@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプルSNSラボ｜TikTok・Instagramで地方企業の採用を動かす</title>
+<meta name="description" content="TikTok・Instagramを使った地方中小企業の採用支援・ブランディング支援。地域特化の求人紹介メディア運営の実績をもとに、応募が集まる動画を企画から運用まで一括で。">
+<!-- ===== 計測タグの置き場 =====
+     本番ではこの位置に GA4 の gtag.js（測定 ID: G-XXXXXXXXXX）を設置します。
+     広告のコンバージョンタグ（TikTok Pixel / Meta Pixel / Google 広告）も同じ位置に設置します。
+     この第一版では外部を読み込まないため、位置だけコメントで示しています。 -->
+<style>
+:root{
+  --ink:#0b1220;--ink2:#131b2e;--ink3:#1c2740;
+  --acc:#ff4d6d;--acc-d:#e63c5c;--acc-l:#ffe4ea;
+  --bg:#f6f7fb;--white:#fff;--text:#1b2233;--mute:#5b6478;--line:#e3e7ef;
+  --r:16px;--max:1100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.75;overflow-x:hidden;font-feature-settings:"palt"}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.sec{padding:72px 0}
+.sec-h{margin-bottom:36px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--acc);margin-bottom:10px}
+h2{font-size:clamp(1.7rem,5.6vw,2.6rem);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:800;line-height:1.4}
+.lead{color:var(--mute);margin-top:14px;font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:800;font-size:1.02rem;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,color .15s;line-height:1.2;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn-acc:hover{background:var(--acc-d);border-color:var(--acc-d)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-dark:hover{background:var(--ink3)}
+
+/* 帯 */
+.notice{background:#fff8e1;color:#6b5300;font-size:.78rem;line-height:1.5;padding:7px 14px;text-align:center;border-bottom:1px solid #f1e3a6}
+
+/* ヘッダー */
+.header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);color:#fff}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),#ff9a6c);display:grid;place-items:center}
+.nav{display:none;gap:28px;font-size:.92rem;font-weight:600;color:rgba(255,255,255,.85)}
+.nav a:hover{color:#fff}
+.header .btn{min-height:42px;padding:0 18px;font-size:.9rem}
+
+/* ヒーロー：全面を濃色に */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:64px 0 72px}
+.hero::before{content:"";position:absolute;inset:auto -20% -40% auto;width:70vw;height:70vw;max-width:720px;max-height:720px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,109,.35),rgba(255,77,109,0) 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:40px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.hero h1{font-size:clamp(2.2rem,9.4vw,4.4rem);line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.sub{color:rgba(255,255,255,.82);font-size:1.02rem;max-width:34em}
+.hero-cta{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.hero-cta .btn{width:100%}
+.hero-note{margin-top:12px;font-size:.8rem;color:rgba(255,255,255,.6)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:36px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 10px;text-align:center}
+.kpi b{display:block;font-size:clamp(1.3rem,5.2vw,2.1rem);line-height:1.1;font-weight:900;color:#fff}
+.kpi b small{font-size:.55em;font-weight:800}
+.kpi span{display:block;font-size:.7rem;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.4}
+.phone-wrap{display:flex;justify-content:center}
+.phone-wrap svg{width:min(78%,300px);height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+
+/* 課題 */
+.pain{background:var(--bg)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+.card .ico{width:48px;height:48px;border-radius:12px;background:var(--acc-l);display:grid;place-items:center;margin-bottom:16px}
+.card p{color:var(--mute);font-size:.95rem;margin-top:8px}
+.pain-answer{margin-top:28px;background:var(--ink);color:#fff;border-radius:var(--r);padding:28px 22px}
+.pain-answer h3{font-size:1.3rem}
+.pain-answer p{color:rgba(255,255,255,.8);margin-top:10px;font-size:.98rem}
+.pain-answer .btn{margin-top:18px}
+
+/* 実績 */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:var(--acc)}
+.stat b{display:block;font-size:clamp(1.9rem,7vw,2.8rem);font-weight:900;line-height:1;letter-spacing:-.02em}
+.stat b small{font-size:.5em;font-weight:800;margin-left:2px}
+.stat span{display:block;color:var(--mute);font-size:.82rem;margin-top:8px;line-height:1.4}
+.cases{display:grid;gap:16px}
+.case{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.case-top{background:var(--ink2);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.case-top .tag{font-size:.72rem;background:var(--acc);padding:3px 10px;border-radius:999px;font-weight:800;white-space:nowrap}
+.case-top h3{font-size:1.05rem}
+.case-body{padding:20px 22px}
+.case-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:8px 0 14px}
+.case-row .v{text-align:center}
+.case-row .v small{display:block;font-size:.72rem;color:var(--mute)}
+.case-row .v b{font-size:1.5rem;font-weight:900;line-height:1.1}
+.case-row .v.after b{color:var(--acc)}
+.case-row .arrow{color:var(--mute)}
+.case p{font-size:.92rem;color:var(--mute)}
+
+/* 支援内容 */
+.service{background:var(--bg)}
+.plans{display:grid;gap:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column}
+.plan.rec{border:2px solid var(--acc);position:relative}
+.plan.rec .badge{position:absolute;top:-14px;left:22px;background:var(--acc);color:#fff;font-size:.74rem;font-weight:800;padding:4px 12px;border-radius:999px}
+.plan .for{font-size:.8rem;color:var(--acc);font-weight:800;letter-spacing:.06em}
+.plan h3{font-size:1.35rem;margin-top:6px}
+.plan .desc{color:var(--mute);font-size:.94rem;margin-top:10px}
+.plan ul{margin:18px 0 22px;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.plan li svg{flex:none;margin-top:5px}
+.plan .price{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.plan .price small{display:block;font-size:.76rem;color:var(--mute)}
+.plan .price b{font-size:1.5rem;font-weight:900}
+.plan .price b small{display:inline;font-size:.8rem;margin-left:4px;font-weight:700}
+.price-note{font-size:.8rem;color:var(--mute);margin-top:16px}
+
+/* 流れ */
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .num{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.step .num small{font-size:.6rem;display:block;line-height:1;margin-bottom:2px;font-weight:700;opacity:.7}
+.step h3{font-size:1.1rem}
+.step p{color:var(--mute);font-size:.94rem;margin-top:6px}
+.step .dur{display:inline-block;font-size:.74rem;background:var(--acc-l);color:var(--acc-d);font-weight:800;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+/* FAQ */
+.faq{background:var(--bg)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font-weight:800;position:relative;font-size:.98rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 20px 18px;color:var(--mute);font-size:.94rem}
+
+/* お問い合わせ：全面を濃色に */
+.contact{background:var(--ink);color:#fff}
+.contact .eyebrow{color:var(--acc)}
+.contact .lead{color:rgba(255,255,255,.78)}
+.contact-grid{display:grid;gap:28px}
+.contact-points{display:grid;gap:14px;margin-top:24px}
+.contact-points li{display:flex;gap:12px;align-items:flex-start;font-size:.96rem}
+.contact-points li svg{flex:none;margin-top:4px}
+.form-box{background:#fff;color:var(--text);border-radius:var(--r);padding:26px 22px;position:relative}
+.form-box .embed-note{font-size:.76rem;color:var(--mute);background:var(--bg);border:1px dashed #c6ccd8;border-radius:10px;padding:10px 12px;margin-bottom:18px;line-height:1.5}
+.field{margin-bottom:16px}
+.field label,.field .lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field .req{font-size:.7rem;color:#fff;background:var(--acc);padding:1px 7px;border-radius:4px;margin-left:8px;vertical-align:middle;font-weight:800}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;padding:14px 14px;border:1px solid #c9cfdb;border-radius:10px;background:#fff;color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.field textarea{min-height:110px;resize:vertical}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.94rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin:0}
+.checks input{width:20px;height:20px;accent-color:var(--acc)}
+.form-box .btn{width:100%;margin-top:6px}
+.form-box .small{font-size:.76rem;color:var(--mute);margin-top:12px;text-align:center}
+.done{display:none;background:var(--acc-l);color:var(--acc-d);border-radius:10px;padding:14px 16px;font-weight:800;margin-top:16px;text-align:center}
+.done.show{display:block}
+
+/* フッター */
+.footer{background:#070c18;color:rgba(255,255,255,.65);padding:32px 0;font-size:.82rem}
+.footer .wrap{display:flex;flex-direction:column;gap:12px}
+.footer .logo{color:#fff}
+.footer .tag-note{font-size:.74rem;color:rgba(255,255,255,.4)}
+
+/* 控えめな表示アニメーション（JS なしでも全部見える） */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* 固定 CTA（スマホのみ） */
+.fixcta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.fixcta .btn{width:100%;min-height:52px}
+body{padding-bottom:84px}
+
+@media (min-width:768px){
+  .nav{display:flex}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .cases{grid-template-columns:repeat(3,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .hero-cta{flex-direction:row}
+  .hero-cta .btn{width:auto;min-width:220px}
+  .contact-grid{grid-template-columns:1fr 1.2fr;align-items:start}
+  .fixcta{display:none}
+  body{padding-bottom:0}
+  .footer .wrap{flex-direction:row;justify-content:space-between;align-items:center}
+}
+@media (min-width:1024px){
+  .sec{padding:104px 0}
+  .hero{padding:96px 0 104px}
+  .hero .wrap{grid-template-columns:1.25fr 1fr;align-items:center;gap:48px}
+  .phone-wrap svg{width:min(100%,340px)}
+  .kpis{gap:14px}
+  .kpi{padding:18px 14px}
+  .kpi span{font-size:.8rem}
+  .pain-answer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;padding:36px 40px}
+  .pain-answer .btn{margin-top:0}
+  .steps{grid-template-columns:repeat(4,1fr);gap:24px}
+  .step{grid-template-columns:1fr;border-bottom:0;border-top:3px solid var(--line);padding:24px 0 0}
+  .step .num{margin-bottom:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="サンプルSNSラボ">
+      <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
+      サンプルSNSラボ
+    </a>
+    <nav class="nav" aria-label="ページ内">
+      <a href="#results">実績</a>
+      <a href="#service">支援内容</a>
+      <a href="#flow">進め方</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-acc" href="#contact">無料相談</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ファーストビュー -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="hero-tag"><i></i>地方中小企業の採用に特化した TikTok・Instagram 支援</span>
+      <h1>求人票では届かない<br>20代に、<em>動画で届く。</em></h1>
+      <p class="sub">地域特化の求人紹介TikTokを自社で運営し、最大70万回再生・1投稿で10件以上の応募を実現してきたチームが、あなたの会社の採用動画を企画から投稿、応募対応まで引き受けます。</p>
+      <div class="hero-cta">
+        <a class="btn btn-acc" href="#contact">30分の無料相談を申し込む</a>
+        <a class="btn btn-ghost" href="#results">実績を見る</a>
+      </div>
+      <p class="hero-note">相談は無料。しつこい営業はしません。オンラインで全国対応。</p>
+      <div class="kpis" aria-label="主な実績">
+        <div class="kpi"><b>70<small>万回</small></b><span>1本の動画の<br>最大再生数</span></div>
+        <div class="kpi"><b>10<small>件+</small></b><span>1投稿で獲得した<br>応募数</span></div>
+        <div class="kpi"><b>自社<small>運営</small></b><span>地域特化の求人紹介<br>TikTokメディア</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap" aria-hidden="true">
+      <svg viewBox="0 0 300 600" role="img" aria-label="採用動画の画面イメージ">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#0d1326"/>
+          </linearGradient>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="288" height="588" rx="42" fill="#1b2235" stroke="#3a4661" stroke-width="3"/>
+        <rect x="20" y="20" width="260" height="560" rx="32" fill="url(#scr)"/>
+        <rect x="105" y="26" width="90" height="22" rx="11" fill="#0b1220"/>
+        <circle cx="150" cy="225" r="46" fill="#3b4a6b"/>
+        <path d="M70 380c0-50 36-90 80-90s80 40 80 90v40H70z" fill="#3b4a6b"/>
+        <rect x="112" y="300" width="76" height="14" rx="7" fill="#ff4d6d"/>
+        <rect x="20" y="330" width="260" height="250" fill="url(#fade)"/>
+        <circle cx="248" cy="372" r="18" fill="rgba(255,255,255,.12)"/><path d="M248 381s-13-8-13-16a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 8-13 16-13 16z" fill="#ff4d6d"/>
+        <text x="248" y="407" font-size="11" fill="#fff" text-anchor="middle" font-weight="700" font-family="sans-serif">48.2K</text>
+        <circle cx="248" cy="438" r="18" fill="rgba(255,255,255,.12)"/><path d="M238 432h20a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-10l-7 5v-5h-3a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#fff"/>
+        <text x="248" y="473" font-size="11" fill="#fff" text-anchor="middle" font-weight="700" font-family="sans-serif">1,206</text>
+        <text x="36" y="470" font-size="12" fill="#fff" font-weight="700" font-family="sans-serif">@sample_recruit_tokai</text>
+        <text x="36" y="492" font-size="12" fill="rgba(255,255,255,.85)" font-family="sans-serif">未経験OK・残業月5h の工場の1日</text>
+        <text x="36" y="510" font-size="12" fill="rgba(255,255,255,.85)" font-family="sans-serif">#地元で働く #工場勤務 #転職</text>
+        <rect x="36" y="528" width="228" height="38" rx="19" fill="#ff4d6d"/>
+        <text x="150" y="553" font-size="14" fill="#fff" text-anchor="middle" font-weight="800" font-family="sans-serif">この会社に応募する</text>
+        <rect x="36" y="64" width="118" height="30" rx="15" fill="rgba(0,0,0,.45)"/>
+        <path d="M50 73v12l10-6z" fill="#fff"/>
+        <text x="66" y="84" font-size="12" fill="#fff" font-weight="700" font-family="sans-serif">703,581 回再生</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 課題 -->
+<section class="sec pain" id="pain">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">こんなお悩みはありませんか</span>
+      <h2>求人媒体に月20万円。<br>でも、若い応募が来ない。</h2>
+    </div>
+    <div class="cards">
+      <div class="card rv">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 15l4-5 4 3 4-6"/></svg></div>
+        <h3>媒体費をかけても応募ゼロの月がある</h3>
+        <p>大手求人サイトでは都市部の大企業と同じ土俵。地方の中小企業は条件面で埋もれてしまいます。</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h3>20代に会社の存在を知られていない</h3>
+        <p>20代の情報源はTikTok・Instagram。そこに会社の姿がないと、選択肢に入る前に終わります。</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div>
+        <h3>SNSを始めたが、担当者が続かない</h3>
+        <p>撮影・編集・投稿を本業の片手間でやるのは無理があります。3か月で止まるアカウントが大半です。</p>
+      </div>
+    </div>
+    <div class="pain-answer rv">
+      <div>
+        <h3>解決策は「会社の日常」を、地域の若者が毎日見る場所に流すこと。</h3>
+        <p>私たちは地域特化の求人紹介メディアを自社で運営し、どんな動画が再生され、どんな動画が応募につながるかを数字で把握しています。その知見を、あなたの会社の採用にそのまま使います。</p>
+      </div>
+      <a class="btn btn-acc" href="#service">支援内容を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- 実績 -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">実績</span>
+      <h2>数字で見る、動画採用の成果</h2>
+      <p class="lead">自社メディアとクライアント支援の実績です。社名は許可をいただいた範囲で公開します。</p>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b>70<small>万回</small></b><span>1本の動画の最大再生数</span></div>
+      <div class="stat rv"><b>10<small>件以上</small></b><span>1投稿で獲得した応募数</span></div>
+      <div class="stat rv"><b>1/3</b><span>採用単価の削減例（媒体費と比較）</span></div>
+      <div class="stat rv"><b>72<small>%</small></b><span>応募者のうち20代の割合（支援先平均）</span></div>
+    </div>
+    <div class="cases">
+      <article class="case rv">
+        <div class="case-top"><h3>金属加工・従業員40名</h3><span class="tag">愛知県</span></div>
+        <div class="case-body">
+          <div class="case-row">
+            <div class="v"><small>導入前の月間応募</small><b>0〜1件</b></div>
+            <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="v after"><small>導入3か月目</small><b>月8件</b></div>
+          </div>
+          <p>「残業月5時間の工場の1日」動画が28万回再生。求人媒体の掲載を止め、採用コストは3分の1に。</p>
+        </div>
+      </article>
+      <article class="case rv">
+        <div class="case-top"><h3>介護施設・2拠点</h3><span class="tag">新潟県</span></div>
+        <div class="case-body">
+          <div class="case-row">
+            <div class="v"><small>紹介会社からの採用単価</small><b>80万円</b></div>
+            <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="v after"><small>動画経由の採用単価</small><b>9万円</b></div>
+          </div>
+          <p>職員インタビュー12本を投稿し、半年で応募14件・採用4名。応募者の7割が20代でした。</p>
+        </div>
+      </article>
+      <article class="case rv">
+        <div class="case-top"><h3>飲食チェーン・6店舗</h3><span class="tag">福岡県</span></div>
+        <div class="case-body">
+          <div class="case-row">
+            <div class="v"><small>フォロワー</small><b>0人</b></div>
+            <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="v after"><small>8か月後</small><b>8,400人</b></div>
+          </div>
+          <p>アルバイト採用に加え、来店客も増加。「動画を見て来た」というお客様が月30組以上に。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 支援内容 -->
+<section class="sec service" id="service">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">支援内容</span>
+      <h2>企画・撮影・投稿・応募対応まで、<br>まるごと引き受けます</h2>
+      <p class="lead">御社にお願いするのは、月1回の撮影日の確保と、応募者との面接だけです。</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <span class="for">まず試したい方へ</span>
+        <h3>自社メディア掲載</h3>
+        <p class="desc">当社が運営する地域特化の求人紹介TikTokで、御社の求人を動画1本から紹介します。</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>取材・撮影・編集を当社が実施</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>すでにフォロワーがいる場で配信</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>応募の一次受付と御社への引き継ぎ</li>
+        </ul>
+        <div class="price"><small>1本あたり（税込）</small><b>55,000<small>円〜</small></b></div>
+      </div>
+      <div class="plan rec rv">
+        <span class="badge">いちばん選ばれています</span>
+        <span class="for">採用を本気で変えたい方へ</span>
+        <h3>採用動画 運用プラン</h3>
+        <p class="desc">御社のTikTok・Instagramを立ち上げ、月4本の採用動画を企画から投稿まで運用します。</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>月1回の撮影日で4本を制作</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>自社メディアでの同時紹介つき</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>応募フォーム設計とコメント対応</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>毎月の数字レポートと改善提案</li>
+        </ul>
+        <div class="price"><small>月額（税込・最低3か月）</small><b>198,000<small>円</small></b></div>
+      </div>
+      <div class="plan rv">
+        <span class="for">会社の知名度を上げたい方へ</span>
+        <h3>ブランディング運用</h3>
+        <p class="desc">採用だけでなく、地域での認知と来店・問い合わせの増加を狙う月8本の運用です。</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>アカウント設計と世界観づくり</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>月2回の撮影で8本を制作・投稿</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>広告配信の設計と運用（広告費別）</li>
+        </ul>
+        <div class="price"><small>月額（税込・最低3か月）</small><b>330,000<small>円</small></b></div>
+      </div>
+    </div>
+    <p class="price-note">※ 金額は仮の表示です。実際の料金・プラン名・内容はヒアリングのうえで差し替えます。</p>
+  </div>
+</section>
+
+<!-- 流れ -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">進め方</span>
+      <h2>お問い合わせから初回投稿まで、約3週間</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <div class="num"><small>STEP</small>1</div>
+        <div><h3>無料相談<span class="dur">30分</span></h3><p>現状の採用の数字と、欲しい人物像をお聞きします。オンラインで全国対応。</p></div>
+      </div>
+      <div class="step rv">
+        <div class="num"><small>STEP</small>2</div>
+        <div><h3>企画と撮影計画<span class="dur">1週間</span></h3><p>再生と応募につながる切り口を3案ご提案。撮影日と出演いただく方を決めます。</p></div>
+      </div>
+      <div class="step rv">
+        <div class="num"><small>STEP</small>3</div>
+        <div><h3>撮影・編集・投稿<span class="dur">半日の撮影</span></h3><p>当社スタッフが訪問し、半日で4本分を撮影。編集後、御社の確認を経て投稿します。</p></div>
+      </div>
+      <div class="step rv">
+        <div class="num"><small>STEP</small>4</div>
+        <div><h3>応募対応と改善<span class="dur">毎月</span></h3><p>応募の一次対応を当社が行い、御社には面接日程だけお渡しします。数字を見て翌月の企画を調整。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">よくある質問</span>
+      <h2>はじめる前の不安にお答えします</h2>
+    </div>
+    <details class="rv">
+      <summary>社員が顔出しを嫌がります。出演なしでも効果はありますか？</summary>
+      <p>あります。手元・作業風景・社内の様子だけで構成した動画でも、応募につながった事例が複数あります。出演いただける方がいる場合は、その方の負担が少ない形で進めます。</p>
+    </details>
+    <details class="rv">
+      <summary>TikTokのアカウントも持っていません。開設からお願いできますか？</summary>
+      <p>はい。アカウント開設、プロフィール設計、応募フォームへの導線づくりまで当社が行います。御社にはログイン情報を共有し、いつでも確認いただけます。</p>
+    </details>
+    <details class="rv">
+      <summary>どのくらいで応募が来はじめますか？</summary>
+      <p>目安は投稿開始から1〜2か月です。最初の4〜8本で反応の良い切り口を見つけ、3か月目から安定して応募が入る形を目指します。</p>
+    </details>
+    <details class="rv">
+      <summary>対応エリアは？遠方でも撮影に来てもらえますか？</summary>
+      <p>全国対応です。撮影のための交通費は実費をご負担いただきます。遠方の場合は撮影を月1回にまとめ、2か月分を一度に撮る形もご提案します。</p>
+    </details>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="rv">
+        <span class="eyebrow">お問い合わせ</span>
+        <h2>まず30分、採用の現状を<br>聞かせてください</h2>
+        <p class="lead">無料相談では、御社の求人に合う動画の切り口と、見込める応募数の目安をお伝えします。契約の有無に関わらず、その場で持ち帰れる内容にします。</p>
+        <ul class="contact-points">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>営業日1日以内にご返信します</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>オンライン会議で全国対応</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>相談後の電話営業・訪問営業はしません</li>
+        </ul>
+      </div>
+      <div class="form-box rv">
+        <p class="embed-note">この枠は、本番では Google フォームの埋め込み（iframe）に置き換えます。下は見た目と動きの見本です。送信ボタンを押すとコンバージョン計測（GA4 イベント・広告タグ）が動く設計にします。</p>
+        <form id="demoForm" action="#contact" method="get" novalidate>
+          <div class="field">
+            <label for="company">会社名<span class="req">必須</span></label>
+            <input id="company" name="company" type="text" placeholder="例）サンプル製作所" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="name">お名前<span class="req">必須</span></label>
+            <input id="name" name="name" type="text" placeholder="例）山田 太郎" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス<span class="req">必須</span></label>
+            <input id="email" name="email" type="email" placeholder="example@company.jp" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="pref">所在地（都道府県）</label>
+            <select id="pref" name="pref">
+              <option value="">選択してください</option>
+              <option>北海道・東北</option><option>関東</option><option>北陸・甲信越</option><option>東海</option><option>関西</option><option>中国・四国</option><option>九州・沖縄</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="lbl">ご興味のある内容</span>
+            <div class="checks">
+              <label><input type="checkbox" name="interest" value="recruit">採用動画の運用</label>
+              <label><input type="checkbox" name="interest" value="media">自社メディアへの掲載</label>
+              <label><input type="checkbox" name="interest" value="brand">ブランディング運用</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="msg">ご相談内容</label>
+            <textarea id="msg" name="msg" placeholder="例）製造スタッフを年3名採用したい。求人媒体に月15万円かけているが応募が少ない。"></textarea>
+          </div>
+          <button class="btn btn-acc" type="submit">無料相談を申し込む</button>
+          <p class="small">送信後、担当者から営業日1日以内にメールでご連絡します。</p>
+          <div class="done" id="done" role="status" aria-live="polite">送信の動作見本です。本番では Google フォームに送信され、計測タグが発火します。</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="logo"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>サンプルSNSラボ</div>
+    <div>
+      <div>© 2026 サンプルSNSラボ（仮称）　TikTok・Instagram を活用した地方企業の採用支援・ブランディング支援</div>
+      <div class="tag-note">※ GA4・広告コンバージョンタグは head 内の指定位置に設置します（この第一版ではコメントで位置だけ示しています）</div>
+    </div>
+  </div>
+</footer>
+
+<div class="fixcta"><a class="btn btn-acc" href="#contact">30分の無料相談を申し込む</a></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // 控えめな表示アニメーション（JS が動かない環境ではすべて表示されたまま）
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  }else{
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+  // フォームは送信せず、見本の表示だけ
+  var f=document.getElementById('demoForm'), d=document.getElementById('done');
+  if(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      d.classList.add('show');
+      d.scrollIntoView({behavior:'smooth',block:'nearest'});
+      // 本番ではここで GA4 イベント（generate_lead）と広告コンバージョンを送信します
+    });
+  }
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-92662209d9?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

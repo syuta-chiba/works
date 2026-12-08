@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ショート未投稿の企業 YouTube チャンネル リスト作成ツール（第一版）</title>
+<style>
+:root{
+  --navy:#14213d; --navy-2:#1f3160; --acc:#e63946; --acc-soft:#fde8ea;
+  --bg:#f5f6fa; --card:#fff; --ink:#1b1f2a; --mute:#687084; --line:#e3e6ee; --soft:#eef0f6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden;word-break:break-word}
+img{max-width:100%}
+a{color:var(--navy-2)}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+.notice{background:#fff8e1;color:#5a4300;font-size:12px;text-align:center;padding:6px 12px;border-bottom:1px solid #f1e2a6;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.brand svg{flex:none}
+.tag{font-size:12px;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:999px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy) 55%,var(--bg) 55%);color:#fff;padding:36px 0 0}
+.hero-grid{display:grid;gap:28px}
+.hero h1{font-size:30px;line-height:1.3;font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#ffb3b9}
+.hero p.lead{margin-top:14px;font-size:15px;color:#d7dcea}
+.cond{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cond span{font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;border:0;font-weight:800;font-size:15px;text-decoration:none;transition:transform .08s ease,opacity .15s}
+.btn:active{transform:translateY(1px)}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn-sm{min-height:40px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.stats{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.12);padding:20px;color:var(--ink);display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--soft);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:var(--navy)}
+.stat.acc b{color:var(--acc)}
+.stat small{color:var(--mute);font-size:12px}
+.stats .flow{grid-column:1/-1;font-size:12px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+
+section{padding:40px 0}
+h2{font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+h2 .num{display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:10px;vertical-align:middle}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+.note{font-size:12px;color:var(--mute);background:var(--soft);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--navy)}
+.field input,.field textarea,.field select{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff;width:100%}
+.field input:focus,.field textarea:focus{outline:2px solid var(--navy-2);outline-offset:1px;border-color:transparent}
+.grid2{display:grid;gap:14px}
+.grid3{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px!important}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--mute);min-height:40px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* result list */
+.list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.thead{display:none}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:1fr;position:relative}
+.item.excl{opacity:.62}
+.item .c-use{display:flex;align-items:center;gap:8px}
+.item .c-use input{width:22px;height:22px;accent-color:var(--acc)}
+.item .name input,.item .site input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.item .name input{font-weight:700}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-size:14px;font-weight:700}
+.meta .bad b{color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.b-ok{background:var(--acc-soft);color:#9b1c27}
+.b-chk{background:#e9edf7;color:var(--navy)}
+.b-ng{background:#eceef3;color:#5c6478}
+.reasons{font-size:12px;color:var(--mute)}
+.reasons span{display:inline-block;margin-right:8px}
+.url{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.url a{color:var(--navy-2)}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px;border:1.5px dashed var(--line);border-radius:14px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* steps */
+.steps{display:grid;gap:12px;margin-top:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px}
+.step .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.step h3{font-size:15px;font-weight:800}
+.step p{font-size:13px;color:var(--mute);margin-top:4px}
+
+.three{display:grid;gap:14px;margin-top:18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:15px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px}
+.box h3 i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--acc)}
+.box ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.box li{font-size:13.5px;padding-left:18px;position:relative}
+.box li::before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+footer{padding:28px 0 40px;color:var(--mute);font-size:12px;text-align:center}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--soft);padding:2px 6px;border-radius:5px}
+
+@media (min-width:760px){
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .hero h1{font-size:40px}
+}
+@media (min-width:1000px){
+  .hero{padding-top:56px}
+  .hero-grid{grid-template-columns:1.15fr .85fr;align-items:end}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:46px}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .thead,.item{display:grid;grid-template-columns:56px 1.4fr 1.2fr 88px 110px 70px 120px 1.3fr;gap:12px;align-items:center}
+  .thead{padding:0 14px;font-size:12px;color:var(--mute);font-weight:700;margin-top:14px}
+  .item{padding:10px 14px;border-radius:12px}
+  .item .meta{display:contents}
+  .meta > div{font-size:12px}
+  .meta b{font-size:14px}
+  .meta span.lbl{display:none}
+  .item .stat-col{display:flex;flex-direction:column;gap:4px}
+  .url{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="5" fill="#e63946"/><path d="M12 10v8l7-4z" fill="#fff"/></svg>
+      <span>ショート未投稿チャンネル 抽出ツール</span>
+    </div>
+    <span class="tag">第一版・ブラウザだけで動きます</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>ショートを出していない<br><em>企業チャンネル</em>だけを、<br>条件で機械的に絞り込む</h1>
+      <p class="lead">候補チャンネルを読み込み、登録者数・直近の長尺投稿・ショートの本数・運営主体を自動で判定。結果はそのまま Google スプレッドシートに貼れる形で書き出します。</p>
+      <div class="cond">
+        <span>登録者 1,000〜30,000 人</span>
+        <span>直近 3 か月に長尺投稿あり</span>
+        <span>ショートタブ 0 本</span>
+        <span>法人運営・個人/芸能は除外</span>
+      </div>
+      <div class="cta">
+        <button class="btn btn-acc" id="btnDemo" type="button">仮データ 24 件で動かしてみる</button>
+        <a class="btn btn-ghost" href="#input">手元の表を貼り付ける</a>
+      </div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><small>読み込んだ候補</small><b id="stTotal">0</b></div>
+      <div class="stat acc"><small>条件を満たす</small><b id="stOk">0</b></div>
+      <div class="stat"><small>目で確認したい</small><b id="stChk">0</b></div>
+      <div class="stat"><small>除外</small><b id="stNg">0</b></div>
+      <div class="flow">候補を集める → 4 条件で判定 → 公式サイトを補う → 採用にチェック → CSV / コピーでスプレッドシートへ</div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="setting">
+  <div class="wrap">
+    <h2><span class="num">1</span>抽出条件</h2>
+    <p class="sub">募集内容の条件を初期値にしています。変えるとすぐ判定し直します。</p>
+    <div class="card">
+      <div class="grid3">
+        <div class="field"><label for="minSubs">登録者数 下限</label><input id="minSubs" type="number" inputmode="numeric" value="1000" min="0"></div>
+        <div class="field"><label for="maxSubs">登録者数 上限</label><input id="maxSubs" type="number" inputmode="numeric" value="30000" min="0"></div>
+        <div class="field"><label for="months">長尺動画の投稿が「直近 n か月」以内</label><input id="months" type="number" inputmode="numeric" value="3" min="1" max="24"></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="field"><label for="exclKw">運営主体で除外する言葉（概要欄・名前に含まれたら除外候補）</label><input id="exclKw" type="text" value="個人,副業,ゲーム実況,Vlog,芸能,アイドル,お笑い,タレント,事務所,エンタメ"></div>
+        <div class="field"><label for="exclInd">業種で除外する言葉（任意。例: 不動産,医療,学校）</label><input id="exclInd" type="text" value="" placeholder="空なら業種で除外しません"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="chk"><input type="checkbox" id="needShortsZero" checked> ショート本数が 0 のものだけ残す</label>
+        <label class="chk"><input type="checkbox" id="needSite"> 公式サイトもメールも無いものは「要確認」にする</label>
+      </div>
+      <div class="note">運営主体（法人か、個人・副業・芸能か）の判定は、この第一版では「株式会社・有限会社・合同会社・法人・公式」などの言葉の有無で簡易に見ています。本番では、概要欄と公式サイトの本文を Claude に読ませて判定し、迷ったものは「要確認」に寄せて人が最後に見ます。</div>
+    </div>
+  </div>
+</section>
+
+<section id="input" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="num">2</span>候補チャンネルを読み込む</h2>
+    <p class="sub">キーワードから集める方法と、手元の表を貼り付ける方法の 2 つ。</p>
+    <div class="card grid2">
+      <div>
+        <div class="field">
+          <label for="kw">検索キーワード（業種や「公式チャンネル」など）</label>
+          <input id="kw" type="text" value="株式会社 公式チャンネル, 工務店 施工事例, 税理士法人">
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-navy btn-sm" id="btnSearch" type="button">候補を集める（仮データ）</button>
+          <button class="btn btn-line btn-sm" id="btnClear" type="button">全部消す</button>
+        </div>
+        <div class="note">本番では YouTube Data API（公式）の search / channels / playlistItems / videos で、キーワードごとに候補を集めて登録者数・最終投稿日・動画の長さを取得します。ここでは同じ形の仮データ 24 件を読み込みます。</div>
+      </div>
+      <div>
+        <div class="field">
+          <label for="paste">表を貼り付け（Excel / スプレッドシートからコピーしたまま可。1 行目は見出し）</label>
+          <textarea id="paste" placeholder="チャンネル名	チャンネルURL	登録者数	最終長尺投稿日	ショート本数	概要	公式サイト	メール
+サンプル株式会社	https://www.youtube.com/@sample	5200	2026-11-15	0	株式会社サンプルの公式チャンネル	https://sample.example.jp	"></textarea>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-navy btn-sm" id="btnPaste" type="button">貼り付けた表を追加する</button>
+          <button class="btn btn-line btn-sm" id="btnSample" type="button">貼り付け見本を入れる</button>
+        </div>
+        <p class="sub" style="font-size:12px">見出しに「チャンネル名 / URL / 登録者 / 最終投稿 / ショート / 概要 / 公式サイト / メール」の言葉が含まれていれば列の順番は自由です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="num">3</span>判定結果</h2>
+    <p class="sub">企業名と公式サイトはその場で直せます。「採用」にチェックしたものだけが書き出されます。</p>
+    <div class="chips" role="tablist" id="chips">
+      <button class="chip on" data-f="all" type="button">すべて <span id="cAll">0</span></button>
+      <button class="chip" data-f="ok" type="button">条件を満たす <span id="cOk">0</span></button>
+      <button class="chip" data-f="chk" type="button">要確認 <span id="cChk">0</span></button>
+      <button class="chip" data-f="ng" type="button">除外 <span id="cNg">0</span></button>
+    </div>
+    <div class="thead">
+      <div>採用</div><div>企業名（編集可）</div><div>チャンネル</div><div>登録者</div><div>最終長尺投稿</div><div>ショート</div><div>判定</div><div>公式サイト / メール（編集可）</div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty">まだ候補がありません。上の「候補を集める（仮データ）」か、表の貼り付けで読み込んでください。</div>
+    <noscript>
+      <div class="card">
+        <p style="font-size:14px">この画面の判定と書き出しは JavaScript で動きます。動かない環境でも、ツールの内容は次のとおりです。</p>
+        <ul style="font-size:14px;margin:10px 0 0 20px">
+          <li>候補チャンネルを読み込み、登録者数・最終長尺投稿日・ショート本数・運営主体の 4 条件で「条件を満たす / 要確認 / 除外」に分ける</li>
+          <li>企業名と公式サイト URL をその場で直し、採用にチェックしたものだけを CSV またはクリップボードでスプレッドシートに渡す</li>
+        </ul>
+      </div>
+    </noscript>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <strong style="font-size:15px">書き出し</strong>
+          <p class="sub" style="font-size:13px">採用チェック <b id="stUse">0</b> 件を、企業名・チャンネル URL・公式サイト URL（メール）の順で出します。</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-acc btn-sm" id="btnCsv" type="button">CSV をダウンロード</button>
+          <button class="btn btn-navy btn-sm" id="btnCopy" type="button">表をコピー（スプレッドシートに貼る）</button>
+          <button class="btn btn-line btn-sm" id="btnSave" type="button">この状態を保存</button>
+        </div>
+      </div>
+      <div class="note">納品は Google スプレッドシートです。本番では Google Sheets API で指定のシートに直接書き込み、ここでは CSV と「コピーして貼り付け」で同じ結果を渡します。保存はこのブラウザの中（localStorage）だけです。</div>
+      <textarea id="fallback" style="display:none;margin-top:10px" aria-label="コピー用の表"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="num">4</span>本番の進め方</h2>
+    <div class="steps">
+      <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><div><h3>候補を広く集める</h3><p>業種 × 「公式」などのキーワードで YouTube Data API から 2,000〜3,000 件の候補を取得。</p></div></div>
+      <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><div><h3>数字で機械的に絞る</h3><p>登録者数、直近 3 か月の長尺投稿、ショートの有無をプログラムで判定。人の目は使いません。</p></div></div>
+      <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>運営主体を下読み</h3><p>概要欄と公式サイトを Claude が読み、法人か・個人や芸能かを判定。迷いは「要確認」へ。</p></div></div>
+      <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><div><h3>見直して納品</h3><p>まず 20 件をスプレッドシートで共有し、条件の解釈を合わせてから 200 件まで進めます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="scope" style="padding-top:0">
+  <div class="wrap">
+    <div class="three">
+      <div class="box"><h3><i></i>この第一版でできること</h3>
+        <ul>
+          <li>候補の読み込み（仮データ・表の貼り付け）</li>
+          <li>4 条件での自動判定と、理由の表示</li>
+          <li>企業名・公式サイトのその場編集、採用の選別</li>
+          <li>CSV ダウンロード／コピーでスプレッドシートへ</li>
+          <li>条件と編集内容をブラウザに保存</li>
+        </ul>
+      </div>
+      <div class="box"><h3><i></i>本番までに足すこと</h3>
+        <ul>
+          <li>YouTube Data API で候補の自動取得（登録者数・最終投稿日・ショート判定）</li>
+          <li>概要欄・公式サイトを Claude で読み、法人かどうかの下読み</li>
+          <li>公式サイトが無いチャンネルの検索での補完</li>
+          <li>Google スプレッドシートへの直接書き込み</li>
+          <li>同じ企業の重複チャンネルの除去</li>
+        </ul>
+      </div>
+      <div class="box"><h3><i></i>確認したい点</h3>
+        <ul>
+          <li>「企業」の範囲。不動産・医療・学校・士業などに除外や優先はありますか</li>
+          <li>公式サイトとメールの両方が見つかったら、両方書きますか</li>
+          <li>ショートは「ショートタブに 0 本」で見ます。1 分以内の横動画は長尺扱いでよいですか</li>
+          <li>登録者数が非公開のチャンネルは除外でよいですか</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>表示している企業名・URL・数値はすべて仮のものです。実在の企業・チャンネルとは関係ありません。</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){return document.getElementById(id);};
+  var DAY = 86400000;
+  function ago(d){return new Date(Date.now()-d*DAY).toISOString().slice(0,10);}
+
+  var MOCK = [
+    {name:"サンプル工務店 株式会社",url:"https://www.youtube.com/@sample-koumuten",subs:8400,last:ago(18),shorts:0,desc:"株式会社サンプル工務店の公式チャンネル。注文住宅の施工事例と家づくりの解説を配信しています。",site:"https://sample-koumuten.example.jp",email:""},
+    {name:"税理士法人サンプル会計",url:"https://www.youtube.com/@sample-kaikei",subs:12600,last:ago(9),shorts:0,desc:"税理士法人サンプル会計。中小企業向けに節税・資金調達・インボイスの解説動画を毎週投稿。",site:"https://sample-kaikei.example.jp",email:"info@sample-kaikei.example.jp"},
+    {name:"サンプル精密工業",url:"https://www.youtube.com/@sample-seimitsu",subs:45200,last:ago(5),shorts:0,desc:"株式会社サンプル精密工業の公式チャンネル。切削加工の技術紹介と工場見学。",site:"https://sample-seimitsu.example.jp",email:""},
+    {name:"サンプル保険サービス",url:"https://www.youtube.com/@sample-hoken",subs:6700,last:ago(21),shorts:12,desc:"サンプル保険サービス株式会社。生命保険・損害保険の選び方を解説。ショートも配信中。",site:"https://sample-hoken.example.jp",email:""},
+    {name:"さんぷる農園チャンネル",url:"https://www.youtube.com/@sample-nouen",subs:3900,last:ago(30),shorts:0,desc:"千葉県でトマトを作っています。栽培の様子と直売所のお知らせ。",site:"",email:"sample-nouen@example.jp"},
+    {name:"ヒマのゲーム部屋",url:"https://www.youtube.com/@hima-game",subs:15800,last:ago(2),shorts:0,desc:"個人でゲーム実況をしています。毎晩 21 時から配信。",site:"",email:""},
+    {name:"サンプル運送 株式会社",url:"https://www.youtube.com/@sample-unsou",subs:2300,last:ago(44),shorts:0,desc:"株式会社サンプル運送の採用チャンネル。ドライバーの一日や社員インタビュー。",site:"",email:"saiyo@sample-unsou.example.jp"},
+    {name:"医療法人サンプル会 サンプルクリニック",url:"https://www.youtube.com/@sample-clinic",subs:9100,last:ago(12),shorts:0,desc:"医療法人サンプル会サンプルクリニックの公式チャンネル。内科・生活習慣病の解説。",site:"https://sample-clinic.example.jp",email:""},
+    {name:"サンプル印刷 公式",url:"https://www.youtube.com/@sample-print",subs:4400,last:ago(170),shorts:0,desc:"株式会社サンプル印刷。名刺・チラシ・パッケージ印刷の裏側を紹介。",site:"https://sample-print.example.jp",email:""},
+    {name:"サンプル社会保険労務士法人",url:"https://www.youtube.com/@sample-sr",subs:21500,last:ago(6),shorts:0,desc:"サンプル社会保険労務士法人の公式チャンネル。労務管理・助成金の最新情報を解説。",site:"https://sample-sr.example.jp",email:""},
+    {name:"サンプル金属 株式会社",url:"https://www.youtube.com/@sample-kinzoku",subs:640,last:ago(15),shorts:0,desc:"株式会社サンプル金属。板金加工・溶接の技術動画。",site:"https://sample-kinzoku.example.jp",email:""},
+    {name:"サンプル物流センター",url:"https://www.youtube.com/@sample-logi",subs:5600,last:ago(27),shorts:0,desc:"サンプル物流株式会社の公式チャンネル。倉庫の自動化と採用情報。",site:"https://sample-logi.example.jp",email:""},
+    {name:"サンプルプロダクション公式",url:"https://www.youtube.com/@sample-pro",subs:28000,last:ago(3),shorts:0,desc:"芸能事務所サンプルプロダクションの公式チャンネル。所属タレントの出演情報。",site:"https://sample-pro.example.jp",email:""},
+    {name:"サンプル進学ゼミナール",url:"https://www.youtube.com/@sample-zemi",subs:7800,last:ago(10),shorts:0,desc:"株式会社サンプル進学ゼミナール。高校受験の勉強法と授業動画。",site:"https://sample-zemi.example.jp",email:""},
+    {name:"副業で月 10 万 サンプル塾",url:"https://www.youtube.com/@fukugyo-sample",subs:11200,last:ago(4),shorts:0,desc:"副業・せどり・アフィリエイトで稼ぐ方法を発信。",site:"https://fukugyo.example.jp",email:""},
+    {name:"サンプル歯科医院",url:"https://www.youtube.com/@sample-dental",subs:3200,last:ago(33),shorts:0,desc:"医療法人サンプル歯科医院。インプラント・矯正治療の解説と院内紹介。",site:"https://sample-dental.example.jp",email:""},
+    {name:"サンプル食品 株式会社",url:"https://www.youtube.com/@sample-foods",subs:18900,last:ago(7),shorts:0,desc:"株式会社サンプル食品の公式チャンネル。商品を使ったレシピと工場の紹介。",site:"https://sample-foods.example.jp",email:""},
+    {name:"サンプル電設工業",url:"https://www.youtube.com/@sample-densetsu",subs:2900,last:ago(13),shorts:3,desc:"株式会社サンプル電設工業。電気工事の現場と資格取得の解説。",site:"https://sample-densetsu.example.jp",email:""},
+    {name:"サンプルシステムズ",url:"https://www.youtube.com/@sample-systems",subs:6100,last:ago(22),shorts:0,desc:"株式会社サンプルシステムズ。業務システム開発・kintone 活用のセミナー動画。",site:"https://sample-systems.example.jp",email:""},
+    {name:"サンプル不動産 公式チャンネル",url:"https://www.youtube.com/@sample-fudosan",subs:14300,last:ago(8),shorts:0,desc:"サンプル不動産株式会社の公式チャンネル。物件のルームツアーと住宅ローンの解説。",site:"https://sample-fudosan.example.jp",email:""},
+    {name:"ミナトの日常 Vlog",url:"https://www.youtube.com/@minato-vlog",subs:9900,last:ago(1),shorts:0,desc:"一人暮らしの日常 Vlog。カフェ巡りと料理。",site:"",email:""},
+    {name:"社会福祉法人サンプル福祉会",url:"https://www.youtube.com/@sample-fukushi",subs:1800,last:ago(40),shorts:0,desc:"社会福祉法人サンプル福祉会の公式チャンネル。介護施設の紹介と職員採用。",site:"https://sample-fukushi.example.jp",email:""},
+    {name:"サンプル建機レンタル",url:"https://www.youtube.com/@sample-kenki",subs:7300,last:ago(16),shorts:0,desc:"サンプル建機レンタル株式会社。重機の操作説明と安全講習。",site:"https://sample-kenki.example.jp",email:""},
+    {name:"サンプル珈琲焙煎所",url:"https://www.youtube.com/@sample-coffee",subs:2600,last:ago(25),shorts:0,desc:"自家焙煎のコーヒー豆を販売しています。焙煎の様子と淹れ方。",site:"https://sample-coffee.example.jp",email:""}
+  ];
+
+  var rows = [];      // {id,name,url,subs,last,shorts,desc,site,email,use,status,reasons}
+  var filter = 'all';
+  var toastTimer;
+
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},2600);
+  }
+  function num(v,def){var n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?def:n;}
+  function fmt(n){return n==null?'—':n.toLocaleString('ja-JP');}
+  function splitKw(s){return String(s||'').split(/[,、，\s]+/).map(function(x){return x.trim();}).filter(Boolean);}
+  var CORP = ['株式会社','有限会社','合同会社','法人','公式','Inc','Co.','Ltd','（株）','(株)'];
+
+  function judge(r){
+    var min=num($('minSubs').value,0), max=num($('maxSubs').value,1e12), months=num($('months').value,3);
+    var excl=splitKw($('exclKw').value), ind=splitKw($('exclInd').value);
+    var needZero=$('needShortsZero').checked, needSite=$('needSite').checked;
+    var reasons=[], status='ok';
+    var text=(r.name+' '+r.desc);
+
+    if(r.subs==null){reasons.push('登録者数が不明');status='chk';}
+    else if(r.subs<min||r.subs>max){reasons.push('登録者 '+fmt(r.subs)+' 人は範囲外');status='ng';}
+
+    var lastDate=r.last?new Date(r.last):null;
+    if(!lastDate||isNaN(lastDate)){reasons.push('最終投稿日が不明');if(status!=='ng')status='chk';}
+    else{
+      var limit=new Date(); limit.setMonth(limit.getMonth()-months);
+      if(lastDate<limit){reasons.push('長尺の最終投稿が '+months+' か月より前');status='ng';}
+    }
+    if(needZero){
+      if(r.shorts==null){reasons.push('ショート本数が不明');if(status!=='ng')status='chk';}
+      else if(r.shorts>0){reasons.push('ショート '+r.shorts+' 本あり');status='ng';}
+    }
+    var hitEx=excl.filter(function(k){return text.indexOf(k)>=0;});
+    var hitCorp=CORP.some(function(k){return text.indexOf(k)>=0;});
+    if(hitEx.length){reasons.push('除外語「'+hitEx[0]+'」');status='ng';}
+    else if(!hitCorp){reasons.push('法人の言葉が見つからず（要・目で確認）');if(status!=='ng')status='chk';}
+    var hitInd=ind.filter(function(k){return text.indexOf(k)>=0;});
+    if(hitInd.length){reasons.push('業種除外「'+hitInd[0]+'」');status='ng';}
+    if(needSite&&!r.site&&!r.email){reasons.push('公式サイト・メールなし');if(status!=='ng')status='chk';}
+    if(!needSite&&!r.site&&!r.email&&status==='ok'){reasons.push('公式サイトは本番で検索補完');}
+
+    r.status=status; r.reasons=reasons;
+  }
+
+  function rejudgeAll(keepUse){
+    rows.forEach(function(r){
+      var before=r.status; judge(r);
+      if(!keepUse||r.useAuto){ r.use=(r.status==='ok'); r.useAuto=true; }
+      else if(before!==r.status&&r.status==='ng'){ r.use=false; }
+    });
+    render();
+  }
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function handle(u){var m=String(u||'').match(/@[^\/?#]+/);return m?m[0]:String(u||'').replace(/^https?:\/\/(www\.)?/,'').slice(0,28);}
+
+  function render(){
+    var list=$('list'); list.innerHTML='';
+    var cnt={all:rows.length,ok:0,chk:0,ng:0,use:0};
+    rows.forEach(function(r){cnt[r.status]++; if(r.use)cnt.use++;});
+    $('stTotal').textContent=cnt.all; $('stOk').textContent=cnt.ok; $('stChk').textContent=cnt.chk; $('stNg').textContent=cnt.ng; $('stUse').textContent=cnt.use;
+    $('cAll').textContent=cnt.all; $('cOk').textContent=cnt.ok; $('cChk').textContent=cnt.chk; $('cNg').textContent=cnt.ng;
+    var shown=rows.filter(function(r){return filter==='all'||r.status===filter;});
+    $('empty').style.display=shown.length?'none':'block';
+    if(!shown.length&&rows.length){$('empty').textContent='この区分に該当する候補はありません。';}
+    else if(!rows.length){$('empty').textContent='まだ候補がありません。上の「候補を集める（仮データ）」か、表の貼り付けで読み込んでください。';}
+    document.querySelector('.thead').style.visibility=shown.length?'visible':'hidden';
+
+    var badge={ok:'<span class="badge b-ok">● 条件を満たす</span>',chk:'<span class="badge b-chk">▲ 要確認</span>',ng:'<span class="badge b-ng">× 除外</span>'};
+    shown.forEach(function(r){
+      var el=document.createElement('div'); el.className='item'+(r.status==='ng'?' excl':''); el.dataset.id=r.id;
+      var subsBad=r.reasons.some(function(x){return x.indexOf('登録者')===0;});
+      var lastBad=r.reasons.some(function(x){return x.indexOf('長尺')===0||x.indexOf('最終投稿')===0;});
+      var shBad=r.reasons.some(function(x){return x.indexOf('ショート')===0;});
+      el.innerHTML=
+        '<div class="c-use"><input type="checkbox" data-k="use" '+(r.use?'checked':'')+' aria-label="採用"><span class="lbl" style="font-size:12px;color:var(--mute)">採用</span></div>'+
+        '<div class="name"><input type="text" data-k="name" value="'+esc(r.name)+'" aria-label="企業名"></div>'+
+        '<div class="url"><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(handle(r.url))+'</a></div>'+
+        '<div class="meta">'+
+          '<div class="'+(subsBad?'bad':'')+'"><span class="lbl">登録者</span><b>'+fmt(r.subs)+'</b></div>'+
+          '<div class="'+(lastBad?'bad':'')+'"><span class="lbl">最終長尺</span><b>'+esc(r.last||'—')+'</b></div>'+
+          '<div class="'+(shBad?'bad':'')+'"><span class="lbl">ショート</span><b>'+(r.shorts==null?'—':r.shorts+' 本')+'</b></div>'+
+        '</div>'+
+        '<div class="stat-col">'+badge[r.status]+'<div class="reasons">'+r.reasons.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>'+
+        '<div class="site"><input type="text" data-k="site" value="'+esc(r.site||r.email||'')+'" placeholder="https:// または メール" aria-label="公式サイトまたはメール"></div>';
+      list.appendChild(el);
+    });
+  }
+
+  $('list').addEventListener('change',function(e){
+    var t=e.target, item=t.closest('.item'); if(!item)return;
+    var r=rows.find(function(x){return String(x.id)===item.dataset.id;}); if(!r)return;
+    var k=t.dataset.k;
+    if(k==='use'){r.use=t.checked; r.useAuto=false; render();}
+    else if(k==='name'){r.name=t.value.trim();}
+    else if(k==='site'){var v=t.value.trim(); if(/@/.test(v)&&!/^https?:/.test(v)){r.email=v;r.site='';}else{r.site=v;}}
+  });
+
+  $('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b)return;
+    filter=b.dataset.f;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b);});
+    render();
+  });
+
+  ['minSubs','maxSubs','months','exclKw','exclInd','needShortsZero','needSite'].forEach(function(id){
+    $(id).addEventListener('input',function(){rejudgeAll(true);});
+    $(id).addEventListener('change',function(){rejudgeAll(true);});
+  });
+
+  var seq=1;
+  function addRows(arr){
+    var urls={}; rows.forEach(function(r){urls[r.url]=1;});
+    var added=0;
+    arr.forEach(function(x){
+      if(!x.url||urls[x.url])return; urls[x.url]=1;
+      x.id=seq++; x.useAuto=true; rows.push(x); added++;
+    });
+    rejudgeAll(true);
+    return added;
+  }
+
+  function loadMock(){
+    var added=addRows(MOCK.map(function(m){return Object.assign({},m);}));
+    toast(added?added+' 件を読み込みました（仮データ）':'すでに読み込み済みです');
+    $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('btnDemo').addEventListener('click',loadMock);
+  $('btnSearch').addEventListener('click',loadMock);
+  $('btnClear').addEventListener('click',function(){rows=[];render();toast('候補を全部消しました');});
+
+  function parseTable(text){
+    var lines=text.replace(/\r/g,'').split('\n').filter(function(l){return l.trim();});
+    if(lines.length<2)return [];
+    var sep=lines[0].indexOf('\t')>=0?'\t':',';
+    function cells(l){
+      if(sep==='\t')return l.split('\t');
+      var out=[],cur='',q=false;
+      for(var i=0;i<l.length;i++){var c=l[i];
+        if(c==='"'){if(q&&l[i+1]==='"'){cur+='"';i++;}else q=!q;}
+        else if(c===','&&!q){out.push(cur);cur='';}else cur+=c;}
+      out.push(cur);return out;
+    }
+    var head=cells(lines[0]).map(function(h){return h.trim();});
+    function col(re){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return -1;}
+    var ci={name:col(/企業名|チャンネル名|名前|name/i),url:col(/url|リンク/i),subs:col(/登録者|subs/i),last:col(/最終|投稿日|last/i),shorts:col(/ショート|short/i),desc:col(/概要|説明|desc/i),site:col(/公式|サイト|site|hp/i),email:col(/メール|mail/i)};
+    if(ci.url>=0&&ci.site===ci.url)ci.site=-1;
+    var out=[];
+    for(var i=1;i<lines.length;i++){var c=cells(lines[i]);
+      function g(k){return ci[k]>=0?String(c[ci[k]]||'').trim():'';}
+      var url=g('url'); if(!url)continue;
+      var subsRaw=g('subs'), shRaw=g('shorts');
+      out.push({name:g('name')||handle(url),url:url,subs:subsRaw?num(subsRaw,null):null,last:g('last')?g('last').replace(/\//g,'-'):'',shorts:shRaw===''?null:num(shRaw,null),desc:g('desc'),site:g('site'),email:g('email')});
+    }
+    return out;
+  }
+  $('btnPaste').addEventListener('click',function(){
+    var parsed=parseTable($('paste').value);
+    if(!parsed.length){toast('読み取れる行がありません。1 行目を見出しにして、URL の列を入れてください');return;}
+    var added=addRows(parsed);
+    toast(added+' 件を追加しました（重複 '+(parsed.length-added)+' 件は飛ばしました）');
+    $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('btnSample').addEventListener('click',function(){
+    $('paste').value='チャンネル名\tチャンネルURL\t登録者数\t最終長尺投稿日\tショート本数\t概要\t公式サイト\tメール\n'+
+      'サンプル設計事務所\thttps://www.youtube.com/@sample-sekkei\t4100\t'+ago(11)+'\t0\t株式会社サンプル設計事務所の公式チャンネル。店舗設計の事例紹介。\thttps://sample-sekkei.example.jp\t\n'+
+      'サンプル製菓\thttps://www.youtube.com/@sample-seika\t2200\t'+ago(60)+'\t0\t創業 70 年の和菓子店。季節の商品を紹介。\t\tinfo@sample-seika.example.jp\n'+
+      'サンプル自動車整備\thttps://www.youtube.com/@sample-seibi\t13400\t'+ago(3)+'\t5\t株式会社サンプル自動車整備。車検・整備の解説。\thttps://sample-seibi.example.jp\t';
+  });
+
+  function exportRows(){return rows.filter(function(r){return r.use;});}
+  function toTable(sep){
+    var head=['企業名','チャンネルURL','公式サイトURL','メールアドレス','登録者数','最終長尺投稿日','ショート本数','判定','備考'];
+    var q=function(v){v=String(v==null?'':v);return sep===','?'"'+v.replace(/"/g,'""')+'"':v.replace(/\t/g,' ');};
+    var lab={ok:'条件を満たす',chk:'要確認',ng:'除外'};
+    var lines=[head.map(q).join(sep)];
+    exportRows().forEach(function(r){lines.push([r.name,r.url,r.site,r.email,r.subs==null?'':r.subs,r.last,r.shorts==null?'':r.shorts,lab[r.status],r.reasons.join(' / ')].map(q).join(sep));});
+    return lines.join('\r\n');
+  }
+  $('btnCsv').addEventListener('click',function(){
+    if(!exportRows().length){toast('採用にチェックした候補がありません');return;}
+    var blob=new Blob(['\ufeff'+toTable(',')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='youtube_企業チャンネル_'+new Date().toISOString().slice(0,10)+'.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    toast(exportRows().length+' 件を CSV にしました。スプレッドシートの「ファイル → インポート」で開けます');
+  });
+  $('btnCopy').addEventListener('click',function(){
+    if(!exportRows().length){toast('採用にチェックした候補がありません');return;}
+    var tsv=toTable('\t'); var fb=$('fallback');
+    function fallback(){fb.style.display='block';fb.value=tsv;fb.focus();fb.select();toast('下の枠を全選択してコピーし、スプレッドシートの A1 に貼ってください');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tsv).then(function(){toast(exportRows().length+' 件をコピーしました。スプレッドシートの A1 を選んで貼り付けてください');},fallback);}
+    else fallback();
+  });
+
+  var KEY='yt-corp-list-v1';
+  $('btnSave').addEventListener('click',function(){
+    try{
+      var cond={};['minSubs','maxSubs','months','exclKw','exclInd'].forEach(function(id){cond[id]=$(id).value;});
+      cond.needShortsZero=$('needShortsZero').checked; cond.needSite=$('needSite').checked;
+      localStorage.setItem(KEY,JSON.stringify({cond:cond,rows:rows,seq:seq,at:new Date().toISOString()}));
+      toast('このブラウザに保存しました（候補 '+rows.length+' 件）。次に開いたとき復元します');
+    }catch(e){toast('保存できませんでした（ブラウザの設定で保存が無効の可能性）');}
+  });
+  (function restore(){
+    try{
+      var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(!s)return;
+      Object.keys(s.cond||{}).forEach(function(id){var el=$(id);if(!el)return;if(el.type==='checkbox')el.checked=!!s.cond[id];else el.value=s.cond[id];});
+      rows=(s.rows||[]).map(function(r){return Object.assign({},r);}); seq=s.seq||rows.length+1;
+      rejudgeAll(true);
+      if(rows.length)toast('前回保存した候補 '+rows.length+' 件を復元しました');
+    }catch(e){}
+  })();
+  render();
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-3845273877?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル探偵社｜愛知・岐阜・三重の探偵事務所（第一版）</title>
+<style>
+:root{
+  --navy:#17294a;--navy2:#0f1d36;--navy3:#223a66;
+  --green:#cfe8d5;--green2:#5fae86;--green3:#3f8f69;
+  --grey:#f3f5f7;--grey2:#dfe3e8;--line:#d4dae2;
+  --text:#232a35;--muted:#5d6775;--white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;color:var(--text);background:var(--white);line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:72px}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.3;letter-spacing:.01em;font-weight:800}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green3);margin-bottom:10px}
+.sec{padding:64px 0}
+.sec h2{font-size:28px;margin-bottom:12px}
+.sec .lead{color:var(--muted);margin-bottom:32px;max-width:640px}
+.bg-grey{background:var(--grey)}
+.bg-navy{background:var(--navy);color:var(--white)}
+.bg-navy .eyebrow{color:var(--green)}
+.bg-navy .lead{color:#c7d0de}
+
+/* 帯 */
+.notice{background:#fff5d6;color:#5a4a12;font-size:12px;line-height:1.5;padding:7px 14px;text-align:center;border-bottom:1px solid #ecd98f}
+
+/* ヘッダー */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--navy);white-space:nowrap}
+.logo svg{width:32px;height:32px;flex:none}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.1em;line-height:1}
+.nav{display:none;gap:4px}
+.nav a{padding:8px 14px;border-radius:8px;font-size:14px;font-weight:700;color:var(--navy)}
+.nav a:hover,.nav a.is-active{background:var(--green);color:var(--navy2)}
+.head-cta{display:flex;align-items:center;gap:8px}
+.head-cta .tel{display:none;font-weight:800;color:var(--navy);font-size:18px;letter-spacing:.02em;line-height:1.1}
+.head-cta .tel small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.drawer{display:none;background:#fff;border-bottom:1px solid var(--line)}
+.drawer.open{display:block}
+.drawer a{display:block;padding:14px 20px;font-weight:700;border-top:1px solid var(--grey2);color:var(--navy)}
+.drawer a.is-active{background:var(--green)}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border-radius:12px;font-weight:800;font-size:16px;border:2px solid transparent;cursor:pointer;transition:transform .15s,opacity .15s;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy3)}
+.btn-green{background:var(--green);color:var(--navy2)}
+.btn-green:hover{background:#bfe0c8}
+.btn-outline-dark{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.btn-outline-dark:hover{background:rgba(255,255,255,.1)}
+.btn-outline{background:#fff;border-color:var(--navy);color:var(--navy)}
+.btn-outline:hover{background:var(--grey)}
+.btn-sm{min-height:44px;padding:8px 18px;font-size:14px}
+.btn-block{width:100%}
+
+/* ヒーロー */
+.hero{background:var(--navy2);color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 85% 20%,rgba(95,174,134,.22),transparent 40%),
+  radial-gradient(circle at 10% 90%,rgba(255,255,255,.06),transparent 35%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:32px}
+.hero .area{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--green);letter-spacing:.08em;margin-bottom:16px;padding:6px 12px;border:1px solid rgba(207,232,213,.45);border-radius:999px}
+.hero .area svg{width:14px;height:14px}
+.hero h1{font-size:32px;line-height:1.35;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.sub{color:#c7d0de;font-size:16px;margin-bottom:28px;max-width:520px}
+.hero .btns{display:grid;gap:12px}
+.hero .fig{display:flex;justify-content:center}
+.hero .fig svg{width:280px;height:280px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:8px}
+.stats li{background:var(--navy2);padding:16px 14px}
+.stats b{display:block;font-size:24px;line-height:1.1;color:#fff}
+.stats b small{font-size:13px;margin-left:2px}
+.stats span{display:block;font-size:12px;color:#aeb9ca;margin-top:4px}
+
+/* 入口 3 つ */
+.entr{display:grid;gap:14px}
+.entr a{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .15s,transform .15s}
+.entr a:hover{border-color:var(--green2);transform:translateY(-2px)}
+.entr .ic{width:52px;height:52px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:var(--navy)}
+.entr .ic svg{width:28px;height:28px}
+.entr b{display:block;font-size:17px;color:var(--navy)}
+.entr span{display:block;font-size:13px;color:var(--muted)}
+.entr .arw{color:var(--green3)}
+.entr .arw svg{width:24px;height:24px}
+
+/* カード */
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--green3)}
+.card .ic{width:56px;height:56px;border-radius:16px;background:var(--navy);display:grid;place-items:center;color:var(--green);margin:10px 0 14px}
+.card .ic svg{width:30px;height:30px}
+.card h3{font-size:19px;margin-bottom:8px;color:var(--navy)}
+.card p{font-size:15px;color:var(--muted)}
+.card .fact{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--navy);font-weight:700}
+.bg-grey .card{border-color:transparent}
+
+/* サービス */
+.svc{display:grid;gap:12px}
+.svc li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:var(--navy)}
+.svc .ic svg{width:24px;height:24px}
+.svc b{display:block;font-size:16px;color:var(--navy)}
+.svc span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.svc .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--navy);color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+
+/* 流れ */
+.flow{display:grid;gap:12px;counter-reset:step}
+.flow li{position:relative;padding:18px 18px 18px 64px;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.flow li::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--green);font-weight:800;font-size:14px;display:grid;place-items:center}
+.flow b{display:block;color:var(--navy);font-size:16px}
+.flow span{display:block;font-size:14px;color:var(--muted)}
+
+/* 声 */
+.voice{display:grid;gap:14px}
+.voice li{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line);position:relative}
+.voice li::before{content:"“";position:absolute;right:18px;top:4px;font-size:56px;line-height:1;color:var(--green);font-family:Georgia,serif}
+.voice .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.voice .av{width:40px;height:40px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:14px}
+.voice .who b{display:block;font-size:14px;color:var(--navy)}
+.voice .who span{display:block;font-size:12px;color:var(--muted)}
+.voice p{font-size:15px}
+
+/* CTA 帯（全体が濃色） */
+.cta{background:var(--navy);color:#fff;padding:48px 0}
+.cta h2{font-size:24px;margin-bottom:8px}
+.cta p{color:#c7d0de;margin-bottom:24px}
+.cta .btns{display:grid;gap:12px}
+
+/* 代表 */
+.rep{display:grid;gap:24px;background:#fff;border-radius:20px;border:1px solid var(--line);padding:24px}
+.rep .photo{aspect-ratio:4/5;max-width:300px;border-radius:16px;background:linear-gradient(160deg,#2a4474,#17294a);display:grid;place-items:center;color:#c7d0de;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}
+.rep .photo svg{width:120px;height:120px;margin-bottom:12px;color:var(--green)}
+.rep h3{font-size:22px;color:var(--navy);margin-bottom:4px}
+.rep .role{font-size:13px;color:var(--green3);font-weight:700;margin-bottom:12px}
+.rep p{font-size:15px;color:var(--muted);margin-bottom:10px}
+.rep ul{margin-top:14px;display:grid;gap:6px}
+.rep ul li{font-size:14px;padding-left:22px;position:relative}
+.rep ul li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:3px;background:var(--green2)}
+
+/* 機材・バイク */
+.feat{display:grid;gap:24px;align-items:center}
+.feat .pic{border-radius:20px;background:var(--navy2);padding:28px;display:grid;place-items:center;min-height:240px}
+.feat .pic svg{width:100%;max-width:360px;height:auto}
+.feat h3{font-size:22px;color:var(--navy);margin-bottom:10px}
+.feat p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.spec li{background:var(--grey);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font-size:20px;color:var(--navy);line-height:1.2}
+.spec span{font-size:12px;color:var(--muted)}
+
+/* 料金 */
+.price-tabs{display:grid;gap:16px}
+.pt{background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.pt.hot{border:2px solid var(--green2)}
+.pt .ph{padding:18px 20px;background:var(--navy);color:#fff}
+.pt.hot .ph{background:var(--navy2)}
+.pt .ph b{font-size:18px;display:block}
+.pt .ph span{font-size:12px;color:#c7d0de}
+.pt .ph .badge{display:inline-block;background:var(--green);color:var(--navy2);font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.pt .pb{padding:20px}
+.pt .amt{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.pt .amt small{font-size:14px;font-weight:700;margin-left:2px}
+.pt .per{font-size:13px;color:var(--muted);margin-bottom:12px}
+.pt ul li{font-size:14px;padding:6px 0 6px 24px;position:relative;border-top:1px solid var(--grey2)}
+.pt ul li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--green3);border-bottom:2.5px solid var(--green3);transform:rotate(-45deg)}
+.calc{background:#fff;border-radius:18px;border:1px solid var(--line);padding:24px;margin-top:24px}
+.calc h3{font-size:18px;color:var(--navy);margin-bottom:4px}
+.calc .note{font-size:13px;color:var(--muted);margin-bottom:16px}
+.calc .row{display:grid;gap:12px}
+.calc label{font-size:13px;font-weight:700;color:var(--navy)}
+.calc select,.calc input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff;color:var(--text);margin-top:4px}
+.calc .out{margin-top:16px;background:var(--navy2);color:#fff;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.calc .out .lbl{font-size:13px;color:#c7d0de;width:100%}
+.calc .out b{font-size:30px;line-height:1.1}
+.calc .out span{font-size:13px;color:#c7d0de}
+.calc .out .in-notice{font-size:11px;color:#aeb9ca;width:100%;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:24px}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;border-top:1px solid var(--grey2)}
+.tbl th{background:var(--grey);color:var(--navy);font-weight:700;width:38%}
+.tbl tr:first-child th,.tbl tr:first-child td{border-top:0}
+
+/* FAQ */
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:700;color:var(--navy);position:relative;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:18px;top:16px;color:var(--green3);font-weight:800}
+.faq summary{padding-left:44px}
+.faq summary::after{content:"";position:absolute;right:20px;top:20px;width:10px;height:10px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:24px}
+.faq .a{padding:0 18px 18px 44px;font-size:14px;color:var(--muted);position:relative}
+.faq .a::before{content:"A";position:absolute;left:18px;top:0;color:var(--navy);font-weight:800}
+
+/* フォーム */
+.form-wrap{display:grid;gap:24px}
+.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.form .f{margin-bottom:18px}
+.form label.t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.req{font-size:10px;background:#c8463f;color:#fff;border-radius:4px;padding:1px 6px;font-weight:700}
+.opt{font-size:10px;background:var(--grey2);color:var(--muted);border-radius:4px;padding:1px 6px;font-weight:700}
+.form input[type=text],.form input[type=tel],.form input[type=email],.form select,.form textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--green2);outline-offset:1px;border-color:var(--green2)}
+.form .radios{display:flex;flex-wrap:wrap;gap:10px}
+.form .radios label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;min-height:48px}
+.form .radios input{width:18px;height:18px;accent-color:var(--navy)}
+.form .chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted)}
+.form .chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy);flex:none}
+.form .chk u{color:var(--navy);text-decoration-color:var(--green2)}
+.form .err{display:none;color:#c8463f;font-size:13px;margin-top:6px}
+.form .f.bad .err{display:block}
+.form .f.bad input,.form .f.bad textarea,.form .f.bad select{border-color:#c8463f}
+.result{display:none;background:#eef7f1;border:1px solid var(--green2);border-radius:14px;padding:18px;margin-top:18px}
+.result.show{display:block}
+.result b{display:block;color:var(--green3);margin-bottom:6px;font-size:15px}
+.result dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px}
+.result dt{color:var(--muted)}
+.result dd{word-break:break-all}
+.side{display:grid;gap:14px}
+.sbox{background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.sbox h3{font-size:16px;margin-bottom:6px}
+.sbox .big{font-size:28px;font-weight:800;letter-spacing:.02em;line-height:1.1;color:#fff}
+.sbox p{font-size:13px;color:#c7d0de}
+.sbox-l{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.sbox-l h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+.sbox-l li{font-size:14px;color:var(--muted);padding:6px 0 6px 22px;position:relative}
+.sbox-l li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:7px;border-left:2.5px solid var(--green3);border-bottom:2.5px solid var(--green3);transform:rotate(-45deg)}
+.tiny{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* フッター */
+.footer{background:var(--navy2);color:#c7d0de;padding:40px 0 100px;font-size:13px}
+.footer .wrap{display:grid;gap:18px}
+.footer .logo{color:#fff}
+.footer .logo small{color:#aeb9ca}
+.footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.footer .links a{color:#c7d0de}
+.footer .links a:hover{color:#fff}
+.footer .copy{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;font-size:12px;color:#8e9bb0}
+
+/* スマホ固定ボタン */
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy2);padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid rgba(255,255,255,.14)}
+.fixbar .btn{min-height:48px;font-size:15px;padding:8px 10px}
+
+/* ページ切替（JS があるときだけ） */
+.js .page{display:none}
+.js .page.is-active{display:block}
+.pagehead{background:var(--navy);color:#fff;padding:44px 0 36px}
+.pagehead .crumb{font-size:12px;color:#aeb9ca;margin-bottom:10px}
+.pagehead h1{font-size:30px}
+.pagehead p{color:#c7d0de;margin-top:8px;max-width:620px}
+
+@media (min-width:768px){
+  .sec{padding:88px 0}
+  .sec h2{font-size:36px}
+  .nav{display:flex}
+  .menu-btn{display:none}
+  .head-cta .tel{display:block}
+  .hero{padding:88px 0 72px}
+  .hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+  .hero h1{font-size:44px}
+  .hero .btns{grid-template-columns:auto auto;justify-content:start}
+  .hero .fig svg{width:360px;height:360px}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1 / -1}
+  .entr{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .entr a{grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;padding:24px}
+  .entr .arw{display:none}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .svc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .flow li{padding:64px 18px 18px}
+  .voice{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cta{padding:72px 0}
+  .cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+  .cta h2{font-size:30px}
+  .cta p{margin-bottom:0}
+  .cta .btns{grid-template-columns:auto auto}
+  .rep{grid-template-columns:300px minmax(0,1fr);padding:32px}
+  .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat.rev .pic{order:2}
+  .price-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calc .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .form-wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+  .form{padding:36px}
+  .footer{padding-bottom:40px}
+  .footer .wrap{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .footer .copy{grid-column:1 / -1}
+  .fixbar{display:none}
+  body{padding-bottom:0}
+  .pagehead{padding:64px 0 52px}
+  .pagehead h1{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#17294a"/><circle cx="14.5" cy="14.5" r="5" fill="none" stroke="#cfe8d5" stroke-width="2.4"/><path d="M18.2 18.2 23 23" stroke="#cfe8d5" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>サンプル探偵社<small>AICHI・GIFU・MIE</small></span>
+    </a>
+    <nav class="nav" aria-label="メイン">
+      <a href="#top" data-page="top">トップ</a>
+      <a href="#reasons" data-page="reasons">選ばれる理由</a>
+      <a href="#price" data-page="price">調査料金</a>
+      <a href="#contact" data-page="contact">お問い合わせ</a>
+    </nav>
+    <div class="head-cta">
+      <div class="tel">000-0000-0000<small>24時間受付・相談無料（仮）</small></div>
+      <a class="btn btn-navy btn-sm" href="#contact">無料相談</a>
+      <button class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#top" data-page="top">トップ</a>
+    <a href="#reasons" data-page="reasons">選ばれる理由・代表紹介・機材</a>
+    <a href="#price" data-page="price">調査料金・よくある質問</a>
+    <a href="#contact" data-page="contact">お問い合わせ</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= トップページ ================= -->
+<div class="page is-active" id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="area"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>愛知・岐阜・三重 出張費無料（仮）</span>
+      <h1>調査は、代表が<br><em>最初から最後まで</em><br>直接担当します。</h1>
+      <p class="sub">探偵歴 10 年以上の代表が、相談・調査・報告のすべてに立ちます。受ける依頼は月 8 件まで。一人ひとりに時間をかけるための制限です。</p>
+      <div class="btns">
+        <a class="btn btn-green" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>無料で相談する</a>
+        <a class="btn btn-outline-dark" href="#price">料金を見る</a>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 320 320">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d4a7c"/><stop offset="1" stop-color="#17294a"/></linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(207,232,213,.18)" stroke-width="1.5" stroke-dasharray="4 8"/>
+        <circle cx="160" cy="160" r="118" fill="none" stroke="rgba(207,232,213,.12)" stroke-width="1.5"/>
+        <path d="M160 48 84 78v62c0 52 32 92 76 106 44-14 76-54 76-106V78l-76-30z" fill="url(#g1)" stroke="#cfe8d5" stroke-width="3"/>
+        <circle cx="150" cy="146" r="34" fill="#0f1d36" stroke="#cfe8d5" stroke-width="6"/>
+        <circle cx="150" cy="146" r="16" fill="none" stroke="#5fae86" stroke-width="3"/>
+        <path d="M175 171l30 30" stroke="#cfe8d5" stroke-width="10" stroke-linecap="round"/>
+        <path d="M138 134a14 14 0 0 1 8-8" stroke="#cfe8d5" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <g fill="#5fae86"><circle cx="46" cy="236" r="4"/><circle cx="276" cy="92" r="4"/><circle cx="262" cy="248" r="3"/><circle cx="68" cy="80" r="3"/></g>
+      </svg>
+    </div>
+    <ul class="stats">
+      <li><b>10<small>年以上</small></b><span>代表の探偵歴</span></li>
+      <li><b>月 8<small>件</small></b><span>受ける依頼の上限</span></li>
+      <li><b>自社開発</b><span>現場発の調査機材</span></li>
+      <li><b>バイク</b><span>東海では珍しい追跡手段</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec bg-grey" id="entrance">
+  <div class="wrap">
+    <span class="eyebrow">ENTRANCE</span>
+    <h2>ご相談の入口は 3 つです</h2>
+    <p class="lead">お立場に合わせてページを分けています。どこからでも 1 タップでお問い合わせに進めます。</p>
+    <div class="entr">
+      <a href="#contact">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <span><b>個人のお客様</b><span>浮気・素行・行方・嫌がらせのご相談</span></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#contact">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></span>
+        <span><b>法人のお客様</b><span>採用前調査・社内不正・取引先の信用調査</span></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#contact">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span><b>同業探偵社の方</b><span>東海エリアの業務委託・協力調査のご依頼</span></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <span class="eyebrow">WHY US</span>
+    <h2>他社と違う 4 つのこと</h2>
+    <p class="lead">大手のように人数で勝負はしません。一人の調査員が責任を持って最後まで担当する、小さな事務所の強みです。</p>
+    <div class="cards four">
+      <div class="card">
+        <span class="num">01</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-3.5L6 21l1.5-7L2 9.5 9 9z"/></svg></span>
+        <h3>代表が直接担当</h3>
+        <p>相談の電話から報告書の説明まで、担当が途中で変わりません。</p>
+        <div class="fact">探偵歴 10 年以上</div>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/><path d="M12 8v4l3 2"/></svg></span>
+        <h3>受ける件数を制限</h3>
+        <p>同時に抱える依頼を絞り、一件ごとに十分な時間を確保します。</p>
+        <div class="fact">月 8 件まで</div>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></span>
+        <h3>自社開発の調査機材</h3>
+        <p>市販品で足りない部分を、現場の経験から自分たちで作りました。</p>
+        <div class="fact">夜間・長時間に強い</div>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l3-7h5l2 4h3M13.5 10l-2-4h3"/></svg></span>
+        <h3>バイクで追う</h3>
+        <p>渋滞も狭い道も見失わない。東海地方では珍しい調査手段です。</p>
+        <div class="fact">車との 2 台態勢も可</div>
+      </div>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn-outline" href="#reasons">選ばれる理由をくわしく見る</a></p>
+  </div>
+</section>
+
+<section class="sec bg-grey" id="services">
+  <div class="wrap">
+    <span class="eyebrow">SERVICES</span>
+    <h2>調査の種類</h2>
+    <p class="lead">どの調査も、最初の相談は無料です。「調べるべきかどうか」の段階からお話しください。</p>
+    <ul class="svc">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span><b>浮気・不倫調査</b><span>裁判でも使える報告書を作ります</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>素行調査</b><span>ご家族・婚約者・従業員の行動確認</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span><span><b>所在・行方調査</b><span>家出人・音信不通の親族・旧友</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span><b>ストーカー・嫌がらせ対策</b><span>証拠の確保と警察への相談支援</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><span><b>企業・信用調査<span class="tag">法人</span></b><span>取引先・採用候補者・社内不正</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span><b>業務委託・協力調査<span class="tag">同業</span></b><span>東海 3 県での現場対応を受けます</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="flow">
+  <div class="wrap">
+    <span class="eyebrow">FLOW</span>
+    <h2>ご相談から報告までの流れ</h2>
+    <p class="lead">契約前に費用が発生することはありません。見積もりに納得いただいてから調査を始めます。</p>
+    <ol class="flow">
+      <li><b>無料相談</b><span>電話・フォーム・面談。匿名でも可</span></li>
+      <li><b>面談・お見積もり</b><span>調査の方法と費用を書面で提示</span></li>
+      <li><b>ご契約</b><span>探偵業法に基づく書面を交付</span></li>
+      <li><b>調査</b><span>代表が現場を担当。進捗は毎日連絡</span></li>
+      <li><b>報告書のお渡し</b><span>写真・時刻入り。その後の相談も無料</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec bg-grey" id="voice">
+  <div class="wrap">
+    <span class="eyebrow">VOICE</span>
+    <h2>ご依頼者の声</h2>
+    <p class="lead">掲載はご本人の許可を得たもののみ。内容は仮の文章です。</p>
+    <ul class="voice">
+      <li>
+        <div class="who"><span class="av">A</span><span><b>40 代・女性・名古屋市</b><span>浮気調査（3 日間）</span></span></div>
+        <p>最初の電話から同じ方が担当してくれたので、何度も同じ話をしなくて済みました。報告書は弁護士さんにもそのまま使えると言われました。</p>
+      </li>
+      <li>
+        <div class="who"><span class="av">B</span><span><b>50 代・男性・岐阜市</b><span>所在調査</span></span></div>
+        <p>他社で「難しい」と言われた案件でした。2 週間で居場所がわかり、費用も見積もりの範囲内で収まりました。</p>
+      </li>
+      <li>
+        <div class="who"><span class="av">C</span><span><b>製造業・総務部</b><span>社内不正の調査（法人）</span></span></div>
+        <p>社内に知られずに進めたかったので、少人数で動ける事務所を探していました。報告は要点がまとまっていて、役員会でそのまま使えました。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>まず、お話を聞かせてください。</h2>
+      <p>相談は無料・匿名でも結構です。調査が必要ないと判断したときは、はっきりそうお伝えします。</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-green" href="#contact">無料で相談する</a>
+      <a class="btn btn-outline-dark" href="#price">料金を見る</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /top -->
+
+<!-- ================= 選ばれる理由 ================= -->
+<div class="page" id="reasons">
+
+<section class="pagehead">
+  <div class="wrap">
+    <div class="crumb">トップ ＞ 選ばれる理由</div>
+    <h1>選ばれる理由</h1>
+    <p>人数でも広告でもなく、「一人の調査員がどこまで責任を持つか」で選ばれてきました。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow">REPRESENTATIVE</span>
+    <h2>代表紹介</h2>
+    <p class="lead">ここに代表者の写真を大きく置きます。顔が見えることが、この業種では一番の安心材料です。</p>
+    <div class="rep">
+      <div class="photo">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          代表者の写真<br>（いただいた写真に差し替えます）
+        </div>
+      </div>
+      <div>
+        <h3>サンプル 太郎</h3>
+        <div class="role">代表 ／ 探偵歴 10 年以上</div>
+        <p>大手調査会社で 10 年以上、浮気調査・所在調査・企業調査の現場を担当。1 人の調査員が多くの案件を同時に抱える体制に疑問を持ち、独立しました。</p>
+        <p>「受ける件数を減らして、一件ずつ最後まで自分で見る」。この方針で、愛知・岐阜・三重のご依頼に対応しています。</p>
+        <ul>
+          <li>愛知県公安委員会 探偵業届出 第 00000000 号（仮）</li>
+          <li>調査・報告書作成・アフター相談のすべてを本人が担当</li>
+          <li>調査中は毎日 1 回、進捗をご連絡</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">EQUIPMENT</span>
+    <h2>自社開発の調査機材</h2>
+    <p class="lead">市販の機材では「暗い」「長く撮れない」「目立つ」が常でした。現場の不満をそのまま形にしています。</p>
+    <div class="feat">
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 360 240">
+          <rect x="60" y="70" width="240" height="120" rx="16" fill="#223a66" stroke="#cfe8d5" stroke-width="3"/>
+          <circle cx="150" cy="130" r="44" fill="#0f1d36" stroke="#cfe8d5" stroke-width="4"/>
+          <circle cx="150" cy="130" r="26" fill="#17294a" stroke="#5fae86" stroke-width="3"/>
+          <circle cx="150" cy="130" r="10" fill="#5fae86"/>
+          <circle cx="140" cy="118" r="4" fill="#fff" opacity=".7"/>
+          <rect x="220" y="96" width="56" height="34" rx="6" fill="#0f1d36" stroke="#cfe8d5" stroke-width="2"/>
+          <path d="M228 113h40M228 121h26" stroke="#5fae86" stroke-width="3" stroke-linecap="round"/>
+          <rect x="110" y="48" width="60" height="22" rx="6" fill="#cfe8d5"/>
+          <circle cx="248" cy="156" r="6" fill="#5fae86"/>
+          <path d="M150 190v22M126 212h48" stroke="#cfe8d5" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="rgba(207,232,213,.35)" stroke-width="1.5" stroke-dasharray="3 6"><path d="M20 130h30M310 130h30"/></g>
+        </svg>
+      </div>
+      <div>
+        <h3>夜でも、何時間でも、気づかれない。</h3>
+        <p>暗所に強いレンズと、長時間の記録ができる電源部を組み合わせました。写真と時刻が同時に残るため、報告書の証拠能力が上がります。</p>
+        <p>機材の写真は掲載しますが、仕組みの詳細は調査の妨げになるため公開しません。</p>
+        <ul class="spec">
+          <li><b>12 時間</b><span>連続で記録できる時間（仮）</span></li>
+          <li><b>0.1 lx</b><span>撮影できる明るさの目安（仮）</span></li>
+          <li><b>3 種</b><span>場面に合わせた機材の構成</span></li>
+          <li><b>自社</b><span>設計・改良をすべて内製</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow">MOTORCYCLE</span>
+    <h2>バイクを使った調査</h2>
+    <p class="lead">東海地方の探偵事務所で、バイクを調査に使うところはほとんどありません。だから見失いません。</p>
+    <div class="feat rev">
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 360 240">
+          <path d="M20 200h320" stroke="rgba(207,232,213,.25)" stroke-width="2" stroke-dasharray="10 10"/>
+          <circle cx="92" cy="170" r="40" fill="#0f1d36" stroke="#cfe8d5" stroke-width="5"/>
+          <circle cx="92" cy="170" r="14" fill="#17294a" stroke="#5fae86" stroke-width="3"/>
+          <circle cx="272" cy="170" r="40" fill="#0f1d36" stroke="#cfe8d5" stroke-width="5"/>
+          <circle cx="272" cy="170" r="14" fill="#17294a" stroke="#5fae86" stroke-width="3"/>
+          <path d="M92 170l48-62h66l30 34 36 28" fill="none" stroke="#cfe8d5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M140 108l-20-26h-28" fill="none" stroke="#cfe8d5" stroke-width="7" stroke-linecap="round"/>
+          <path d="M206 108l40-40" stroke="#cfe8d5" stroke-width="7" stroke-linecap="round"/>
+          <path d="M150 108h60l-14 30h-40z" fill="#5fae86"/>
+          <path d="M236 142l24-10" stroke="#5fae86" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#5fae86" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M30 120h30M20 140h40M34 160h22"/></g>
+        </svg>
+      </div>
+      <div>
+        <h3>渋滞も、一方通行も、追いきる。</h3>
+        <p>名古屋市内の夕方の渋滞、住宅街の狭い道、駅前のロータリー。車では対象を見失う場面を、バイクなら追い続けられます。</p>
+        <p>重要な調査では車とバイクの 2 台で動き、対象の乗り換えにも対応します。</p>
+        <ul class="spec">
+          <li><b>2 台</b><span>車 + バイクの連携態勢</span></li>
+          <li><b>3 県</b><span>愛知・岐阜・三重を自走で対応</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>調査が本当に必要か、一緒に考えます。</h2>
+      <p>相談は無料です。他社で断られた案件もお聞かせください。</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-green" href="#contact">無料で相談する</a>
+      <a class="btn btn-outline-dark" href="#price">料金を見る</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /reasons -->
+
+<!-- ================= 調査料金 ================= -->
+<div class="page" id="price">
+
+<section class="pagehead">
+  <div class="wrap">
+    <div class="crumb">トップ ＞ 調査料金</div>
+    <h1>調査料金</h1>
+    <p>見積もりの金額以外は請求しません。追加が必要になったときは、必ず先にご相談します。金額はすべて仮です。</p>
+  </div>
+</section>
+
+<section class="sec bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">PLANS</span>
+    <h2>3 つの料金の決め方</h2>
+    <p class="lead">調査の見通しが立つかどうかで、向いている決め方が変わります。面談でどれが合うかお伝えします。</p>
+    <div class="price-tabs">
+      <div class="pt">
+        <div class="ph"><b>時間料金制</b><span>短時間・日程が決まっている調査に</span></div>
+        <div class="pb">
+          <div class="amt">8,000<small>円</small></div>
+          <div class="per">調査員 1 名 ／ 1 時間（税別・仮）</div>
+          <ul>
+            <li>最低 3 時間から</li>
+            <li>車両・機材費を含む</li>
+            <li>報告書作成費 20,000 円（仮）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt hot">
+        <div class="ph"><span class="badge">いちばん多い</span><b>パック料金</b><span>複数日にわたる浮気・素行調査に</span></div>
+        <div class="pb">
+          <div class="amt">150,000<small>円</small></div>
+          <div class="per">20 時間パック ／ 調査員 2 名（税別・仮）</div>
+          <ul>
+            <li>10 時間 85,000 円 ／ 30 時間 210,000 円（仮）</li>
+            <li>余った時間は次回に繰り越し可</li>
+            <li>報告書作成費を含む</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt">
+        <div class="ph"><b>成功報酬制</b><span>所在調査など、結果がはっきりする調査に</span></div>
+        <div class="pb">
+          <div class="amt">着手金 50,000<small>円</small></div>
+          <div class="per">成功時 150,000 円〜（税別・仮）</div>
+          <ul>
+            <li>「成功」の定義を契約書に明記</li>
+            <li>判明しなければ成功報酬は不要</li>
+            <li>調査期間の目安 2〜4 週間</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc" id="calc">
+      <h3>料金の目安を計算する</h3>
+      <p class="note">面談前のおおまかな目安です。実際の見積もりは状況を聞いてから書面でお出しします。</p>
+      <form class="row" onsubmit="return false">
+        <label>料金の決め方
+          <select id="cPlan">
+            <option value="hour">時間料金制</option>
+            <option value="pack" selected>パック料金</option>
+          </select>
+        </label>
+        <label>調査員の人数
+          <select id="cStaff">
+            <option value="1">1 名</option>
+            <option value="2" selected>2 名</option>
+            <option value="3">3 名</option>
+          </select>
+        </label>
+        <label>調査時間の合計
+          <input type="number" id="cHours" min="3" max="100" step="1" value="20" inputmode="numeric">
+        </label>
+      </form>
+      <div class="out" aria-live="polite">
+        <span class="lbl" id="cLabel">パック料金・調査員 2 名・20 時間の目安</span>
+        <b id="cTotal">150,000 円</b><span id="cSub">税別・報告書作成費を含む</span>
+        <span class="in-notice" id="cNote">JavaScript が動かない環境では、上の表の金額をご覧ください。</span>
+      </div>
+    </div>
+
+    <table class="tbl">
+      <tr><th>相談・見積もり</th><td>無料。面談は事務所・ご指定の場所・オンラインから選べます</td></tr>
+      <tr><th>出張費</th><td>愛知・岐阜・三重は無料（仮）。その他の地域は実費</td></tr>
+      <tr><th>キャンセル</th><td>調査開始の 48 時間前まで無料。以降は該当日の 50%（仮）</td></tr>
+      <tr><th>お支払い</th><td>銀行振込・クレジットカード。分割のご相談も可</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <p class="lead">相談の電話で特に多い質問をまとめました。ここにない質問も遠慮なくお聞きください。</p>
+    <div class="faq">
+      <details open>
+        <summary>相談したことが家族や会社に知られることはありますか</summary>
+        <div class="a">ありません。ご連絡は指定の方法・時間帯だけに限り、郵便物も送りません。相談は匿名でも受けています。</div>
+      </details>
+      <details>
+        <summary>見積もり以上の金額を請求されることはありますか</summary>
+        <div class="a">ありません。調査の途中で追加が必要と判断したときは、必ず先にご説明し、同意をいただいてから進めます。</div>
+      </details>
+      <details>
+        <summary>報告書は裁判や調停で使えますか</summary>
+        <div class="a">使えます。日時・場所・写真を時系列で記載し、これまで弁護士の方からの修正依頼はありません（仮）。必要なら弁護士のご紹介もします。</div>
+      </details>
+      <details>
+        <summary>調査が失敗したときの費用はどうなりますか</summary>
+        <div class="a">時間料金制・パック料金は、調査を実施した分の費用がかかります。成功報酬制は着手金のみで、成功報酬は不要です。契約前にどちらが合うかをご説明します。</div>
+      </details>
+      <details>
+        <summary>月 8 件の上限を超えていたら、相談できませんか</summary>
+        <div class="a">相談は受けます。開始時期をご相談のうえ、急ぎの場合は信頼できる協力事務所をご紹介することもあります。</div>
+      </details>
+      <details>
+        <summary>土日や夜間も相談できますか</summary>
+        <div class="a">電話は 24 時間受けています（仮）。面談は土日・夜間も対応しますので、ご希望の時間をお知らせください。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>見積もりは無料・書面でお出しします。</h2>
+      <p>金額を見てから、依頼するかどうかを決めていただけます。</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-green" href="#contact">無料で見積もりを依頼する</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /price -->
+
+<!-- ================= お問い合わせ ================= -->
+<div class="page" id="contact">
+
+<section class="pagehead">
+  <div class="wrap">
+    <div class="crumb">トップ ＞ お問い合わせ</div>
+    <h1>お問い合わせ</h1>
+    <p>相談は無料です。匿名・仮名でも結構です。ご指定の方法・時間帯以外にこちらから連絡することはありません。</p>
+  </div>
+</section>
+
+<section class="sec bg-grey">
+  <div class="wrap form-wrap">
+    <form class="form" id="contactForm" novalidate>
+      <div class="f">
+        <label class="t">ご相談の立場 <span class="req">必須</span></label>
+        <div class="radios">
+          <label><input type="radio" name="kind" value="個人のお客様" checked>個人のお客様</label>
+          <label><input type="radio" name="kind" value="法人のお客様">法人のお客様</label>
+          <label><input type="radio" name="kind" value="同業探偵社">同業探偵社</label>
+        </div>
+      </div>
+      <div class="f" data-field>
+        <label class="t" for="fName">お名前（仮名でも可） <span class="req">必須</span></label>
+        <input type="text" id="fName" name="name" autocomplete="name" placeholder="例）山田 または イニシャル">
+        <div class="err">お名前（仮名でも結構です）を入力してください。</div>
+      </div>
+      <div class="f">
+        <label class="t">ご希望の連絡方法 <span class="req">必須</span></label>
+        <div class="radios">
+          <label><input type="radio" name="how" value="電話" checked>電話</label>
+          <label><input type="radio" name="how" value="メール">メール</label>
+        </div>
+      </div>
+      <div class="f" data-field>
+        <label class="t" for="fTel">電話番号またはメールアドレス <span class="req">必須</span></label>
+        <input type="text" id="fTel" name="contact" autocomplete="tel" inputmode="email" placeholder="例）090-0000-0000 ／ sample@example.com">
+        <div class="err">連絡先を入力してください。</div>
+      </div>
+      <div class="f">
+        <label class="t" for="fTime">連絡してよい時間帯 <span class="opt">任意</span></label>
+        <select id="fTime" name="time">
+          <option>いつでも可</option>
+          <option>平日の日中（9〜18 時）</option>
+          <option>平日の夜（18〜21 時）</option>
+          <option>土日のみ</option>
+          <option>メールのみ希望（電話は不可）</option>
+        </select>
+      </div>
+      <div class="f">
+        <label class="t" for="fType">ご相談の種類 <span class="opt">任意</span></label>
+        <select id="fType" name="type">
+          <option>まだ決めていない・相談したい</option>
+          <option>浮気・不倫調査</option>
+          <option>素行調査</option>
+          <option>所在・行方調査</option>
+          <option>ストーカー・嫌がらせ対策</option>
+          <option>企業・信用調査（法人）</option>
+          <option>業務委託・協力調査（同業）</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="f" data-field>
+        <label class="t" for="fMsg">ご相談内容 <span class="req">必須</span></label>
+        <textarea id="fMsg" name="message" placeholder="わかる範囲で結構です。例）夫の帰りが遅い日が週 2 回ある。来月中に状況を知りたい。"></textarea>
+        <div class="err">ご相談内容を入力してください。短くて構いません。</div>
+      </div>
+      <div class="f" data-field>
+        <label class="chk"><input type="checkbox" id="fAgree" name="agree"><span><u>個人情報の取り扱い</u>に同意します。ご相談の内容は調査の目的以外に使いません。</span></label>
+        <div class="err">同意にチェックを入れてください。</div>
+      </div>
+      <button type="submit" class="btn btn-navy btn-block">この内容で相談する（無料）</button>
+      <p class="tiny">送信後、ご指定の方法で 1 営業日以内にご連絡します。本番では WordPress のフォームから担当者のメールに届く形にします。</p>
+      <div class="result" id="result" role="status">
+        <b>送信の動作見本です。本番では次の内容が担当者に届きます。</b>
+        <dl id="resultList"></dl>
+      </div>
+    </form>
+
+    <aside class="side">
+      <div class="sbox">
+        <h3>お急ぎの方はお電話で</h3>
+        <div class="big">000-0000-0000</div>
+        <p>24 時間受付・相談無料（仮）。非通知でもつながります。</p>
+      </div>
+      <div class="sbox-l">
+        <h3>ご相談の前に</h3>
+        <ul>
+          <li>無理に契約を勧めることはありません</li>
+          <li>調査が不要と判断したときは、そうお伝えします</li>
+          <li>ご相談の内容は、ご本人以外に話しません</li>
+          <li>法令に反する調査（差別につながる調査など）はお受けしません</li>
+        </ul>
+      </div>
+      <div class="sbox-l">
+        <h3>事務所</h3>
+        <ul>
+          <li>愛知県名古屋市○○区○○ 1-2-3（仮）</li>
+          <li>面談は事務所・ご指定の場所・オンライン</li>
+          <li>愛知県公安委員会 探偵業届出 第 00000000 号（仮）</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</div><!-- /contact -->
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#cfe8d5"/><circle cx="14.5" cy="14.5" r="5" fill="none" stroke="#17294a" stroke-width="2.4"/><path d="M18.2 18.2 23 23" stroke="#17294a" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>サンプル探偵社<small>AICHI・GIFU・MIE</small></span>
+    </a>
+    <nav class="links" aria-label="フッター">
+      <a href="#top" data-page="top">トップ</a>
+      <a href="#reasons" data-page="reasons">選ばれる理由</a>
+      <a href="#price" data-page="price">調査料金</a>
+      <a href="#faq" data-page="price">よくある質問</a>
+      <a href="#contact" data-page="contact">お問い合わせ</a>
+      <a href="#contact" data-page="contact">法人向けサービス</a>
+      <a href="#contact" data-page="contact">同業探偵社の方へ</a>
+      <a href="#contact" data-page="contact">プライバシーポリシー</a>
+    </nav>
+    <div class="copy">愛知県公安委員会 探偵業届出 第 00000000 号（仮）　© サンプル探偵社　※ 本ページは第一版の見本です。本番は 12 ページ構成の WordPress サイトとして構築します。</div>
+  </div>
+</footer>
+
+<div class="fixbar">
+  <a class="btn btn-outline-dark" href="#contact" aria-label="電話で相談（見本）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg>電話する</a>
+  <a class="btn btn-green" href="#contact">無料相談</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var pages=['top','reasons','price','contact'];
+  var sectionToPage={entrance:'top',why:'top',services:'top',flow:'top',voice:'top',faq:'price',calc:'price'};
+
+  function show(hash){
+    var id=(hash||'#top').replace('#','');
+    var page=pages.indexOf(id)>-1?id:(sectionToPage[id]||'top');
+    for(var i=0;i<pages.length;i++){
+      var el=document.getElementById(pages[i]);
+      if(el) el.classList.toggle('is-active',pages[i]===page);
+    }
+    var links=document.querySelectorAll('[data-page]');
+    for(var j=0;j<links.length;j++){
+      links[j].classList.toggle('is-active',links[j].getAttribute('data-page')===page&&links[j].getAttribute('href')==='#'+page);
+    }
+    var drawer=document.getElementById('drawer');
+    if(drawer){drawer.classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');}
+    if(id===page){
+      window.scrollTo({top:0,behavior:'auto'});
+    }else{
+      var target=document.getElementById(id);
+      if(target){
+        var top=target.getBoundingClientRect().top+window.pageYOffset-70;
+        window.scrollTo({top:top,behavior:'auto'});
+      }
+    }
+  }
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  show(location.hash);
+
+  /* 同じハッシュを再度押したときも先頭に戻す */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a) return;
+    if(a.getAttribute('href')===location.hash){e.preventDefault();show(location.hash);}
+  });
+
+  /* メニュー */
+  var btn=document.getElementById('menuBtn'),drawer=document.getElementById('drawer');
+  if(btn&&drawer){
+    btn.addEventListener('click',function(){
+      var open=drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  }
+
+  /* 料金の目安 */
+  var cPlan=document.getElementById('cPlan'),cStaff=document.getElementById('cStaff'),cHours=document.getElementById('cHours');
+  var cTotal=document.getElementById('cTotal'),cLabel=document.getElementById('cLabel'),cSub=document.getElementById('cSub'),cNote=document.getElementById('cNote');
+  function yen(n){return n.toLocaleString('ja-JP')+' 円';}
+  function calc(){
+    if(!cPlan) return;
+    var plan=cPlan.value,staff=parseInt(cStaff.value,10)||1,h=parseInt(cHours.value,10);
+    if(isNaN(h)||h<3) h=3; if(h>100) h=100;
+    var total,sub;
+    if(plan==='hour'){
+      total=8000*staff*h+20000;
+      sub='税別・報告書作成費 20,000 円を含む';
+    }else{
+      var base;
+      if(h<=10) base=85000; else if(h<=20) base=150000; else if(h<=30) base=210000; else base=210000+Math.ceil((h-30)/10)*65000;
+      var ratio=staff===1?0.6:(staff===2?1:1.4);
+      total=Math.round(base*ratio/1000)*1000;
+      sub='税別・報告書作成費を含む';
+    }
+    cTotal.textContent=yen(total);
+    cSub.textContent=sub;
+    cLabel.textContent=(plan==='hour'?'時間料金制':'パック料金')+'・調査員 '+staff+' 名・'+h+' 時間の目安';
+    cNote.textContent='金額はすべて仮です。本番では実際の料金表に合わせて計算式を入れます。';
+  }
+  if(cPlan){[cPlan,cStaff,cHours].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});calc();}
+
+  /* お問い合わせフォーム（送信の動作見本） */
+  var form=document.getElementById('contactForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var ok=true,first=null;
+      var fields=form.querySelectorAll('[data-field]');
+      for(var i=0;i<fields.length;i++){
+        var f=fields[i],input=f.querySelector('input,textarea,select'),bad=false;
+        if(input.type==='checkbox') bad=!input.checked; else bad=!input.value.trim();
+        f.classList.toggle('bad',bad);
+        if(bad){ok=false;if(!first) first=input;}
+      }
+      var result=document.getElementById('result');
+      if(!ok){result.classList.remove('show');first.focus();return;}
+      var get=function(n){var el=form.querySelector('[name="'+n+'"]:checked')||form.querySelector('[name="'+n+'"]');return el?el.value:'';};
+      var rows=[
+        ['ご相談の立場',get('kind')],
+        ['お名前',get('name')],
+        ['連絡方法',get('how')],
+        ['連絡先',get('contact')],
+        ['連絡可能な時間',get('time')],
+        ['相談の種類',get('type')],
+        ['ご相談内容',get('message')]
+      ];
+      var dl=document.getElementById('resultList');
+      dl.innerHTML='';
+      rows.forEach(function(r){
+        var dt=document.createElement('dt'),dd=document.createElement('dd');
+        dt.textContent=r[0];dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);
+      });
+      result.classList.add('show');
+      result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    form.addEventListener('input',function(e){
+      var f=e.target.closest('[data-field]');
+      if(f) f.classList.remove('bad');
+    });
+  }
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-84944d1c5b?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>

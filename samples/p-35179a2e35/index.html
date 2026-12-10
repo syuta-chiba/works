@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>りんごフィット｜運動ゼロから始める、会社員のためのパーソナルジム（第一版）</title>
+<meta name="description" content="運動の習慣がない20〜40代の会社員のためのパーソナルジム。朝6時〜夜22時営業、LINEで毎日の食事アドバイス。まずは60分の体験トレーニングから。">
+<style>
+:root{
+  --ink:#172a24;
+  --base:#1f4a3c;
+  --base-deep:#163629;
+  --bg:#f7f6f1;
+  --card:#ffffff;
+  --accent:#d64531;
+  --accent-deep:#b8371f;
+  --accent-soft:#fbe9e5;
+  --green-soft:#e4efe9;
+  --muted:#5d6b66;
+  --line:#e3e5df;
+  --radius:16px;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","Meiryo",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+h1,h2,h3{line-height:1.3;margin:0;font-weight:800;letter-spacing:.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.sec{padding:64px 0}
+.sec-h{margin-bottom:32px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+.sec-h h2{font-size:28px}
+.sec-h p{margin-top:12px;color:var(--muted);font-size:15px}
+.dark{background:var(--base);color:#fff}
+.dark .eyebrow{color:#ffb3a7}
+.dark .sec-h p{color:#cfe0d8}
+
+/* notice band */
+.notice{background:#fff7d6;color:#5a4a00;font-size:12px;line-height:1.5;padding:7px 14px;text-align:center;border-bottom:1px solid #f0e3a8}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(247,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:.02em;margin-right:auto}
+.logo svg{width:30px;height:30px}
+.pcnav{display:none;gap:22px;font-size:14px;font-weight:600}
+.pcnav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:999px;padding:0 20px;height:48px;font-size:15px;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-a{background:var(--accent);color:#fff}
+.btn-a:hover{background:var(--accent-deep)}
+.btn-o{background:#fff;border-color:var(--ink);color:var(--ink)}
+.btn-o:hover{background:var(--ink);color:#fff}
+.btn-g{background:var(--green-soft);color:var(--base)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+.hd .btn-price{display:none}
+.hd .btn-trial{display:none}
+.menu{position:relative}
+.menu summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;font-weight:700;height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.menu summary::-webkit-details-marker{display:none}
+.menu ul{position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.12);min-width:220px;padding:8px;z-index:60}
+.menu li a{display:block;padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px}
+.menu li a:hover{background:var(--green-soft)}
+.menu li.hl a{background:var(--accent-soft);color:var(--accent-deep)}
+
+/* hero */
+.hero{padding:44px 0 56px;background:
+  radial-gradient(600px 300px at 90% 0%,#e9f1ec 0,rgba(233,241,236,0) 70%),
+  var(--bg)}
+.hero h1{font-size:36px;margin:8px 0 18px;letter-spacing:-.01em}
+.hero h1 .ac{color:var(--accent)}
+.lead{font-size:16px;color:#33443e;max-width:34em}
+.cta{display:flex;flex-direction:column;gap:12px;margin:26px 0 22px}
+.btn-lg{height:60px;font-size:17px;border-radius:16px;padding:0 24px;flex-direction:column;gap:0;line-height:1.2}
+.btn-lg small{font-size:12px;font-weight:600;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--base)}
+.chips svg{width:16px;height:16px}
+.hero-card{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(23,42,36,.08)}
+.hero-card h3{font-size:16px;margin-bottom:6px}
+.hero-card p{font-size:13px;color:var(--muted)}
+.hero-card svg{width:100%;height:auto;display:block;margin-top:10px}
+
+/* who */
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+.card .num{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.08em;margin-bottom:6px}
+
+/* training */
+.flow{display:grid;gap:12px;margin-bottom:28px}
+.step{display:grid;grid-template-columns:72px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .min{background:var(--base);color:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.1;padding:10px 0}
+.step .min b{font-size:24px}
+.step .min span{font-size:11px;opacity:.85;font-weight:600}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+.pts{display:grid;gap:12px}
+.pt{background:var(--green-soft);border-radius:var(--radius);padding:18px 18px 18px 20px;border-left:5px solid var(--base)}
+.pt h3{font-size:16px;margin-bottom:4px}
+.pt p{font-size:14px;color:#3e524a}
+
+/* meal */
+.meal-grid{display:grid;gap:28px}
+.meal-pts li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.meal-pts li:last-child{border-bottom:0}
+.meal-pts svg{flex:0 0 24px;width:24px;height:24px;margin-top:3px}
+.meal-pts b{display:block;font-size:16px}
+.meal-pts span{font-size:14px;color:#cfe0d8}
+.phone{background:#fff;color:var(--ink);border-radius:28px;padding:12px;max-width:360px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.25);border:6px solid #0f261d}
+.chat-h{background:#2b8a5c;color:#fff;border-radius:18px 18px 0 0;padding:12px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.chat-h i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9cf0c0}
+.chat{background:#eef3ef;padding:14px 12px;display:flex;flex-direction:column;gap:10px;border-radius:0 0 18px 18px}
+.bb{max-width:82%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.55}
+.bb.me{align-self:flex-end;background:#c8f0d2;border-bottom-right-radius:4px}
+.bb.tr{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.bb .t{display:block;font-size:10px;color:#7c8a84;margin-top:4px}
+.photo{align-self:flex-end;width:170px;height:110px;border-radius:14px;background:linear-gradient(135deg,#f3c7a0,#d9975c 60%,#8c5a2d);position:relative;overflow:hidden;border-bottom-right-radius:4px}
+.photo::after{content:"昼：牛丼（並）";position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+.note{font-size:12px;opacity:.85;margin-top:10px;text-align:center}
+.dark .note{color:#cfe0d8}
+
+/* price */
+.plans{display:grid;gap:14px}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:24px;position:relative}
+.plan.rec{border-color:var(--accent);box-shadow:0 16px 40px rgba(214,69,49,.12)}
+.plan .tag{position:absolute;top:-13px;left:20px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px}
+.plan h3{font-size:18px}
+.plan .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.plan .pr{margin:14px 0 6px;font-weight:800;font-size:36px;letter-spacing:-.02em;line-height:1}
+.plan .pr small{font-size:14px;font-weight:700;margin-left:4px;color:var(--muted)}
+.plan .per{font-size:12px;color:var(--muted)}
+.plan ul{margin:16px 0 18px;display:grid;gap:8px}
+.plan li{display:flex;gap:8px;font-size:14px;align-items:flex-start}
+.plan li svg{flex:0 0 18px;width:18px;height:18px;margin-top:4px}
+.plan .btn{width:100%}
+.price-note{margin-top:20px;background:#fff;border:1px dashed #c9cdc5;border-radius:var(--radius);padding:16px 18px;font-size:13px;color:var(--muted);display:grid;gap:6px}
+.price-note b{color:var(--ink)}
+
+/* trainer */
+.trainer{display:grid;gap:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.avatar{width:100%;aspect-ratio:4/3;border-radius:18px;background:linear-gradient(160deg,#e4efe9,#c7dccf);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.avatar svg{width:70%;height:auto;display:block}
+.trainer h3{font-size:22px}
+.trainer .role{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.trainer p{font-size:15px;color:#33443e;margin-top:12px}
+.quals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quals li{background:var(--green-soft);color:var(--base);font-size:12px;font-weight:700;border-radius:8px;padding:5px 10px}
+
+/* access */
+.access{display:grid;gap:24px}
+.map{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.map svg{width:100%;height:auto;display:block}
+.info{display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.info div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border-bottom:0}
+.info dt{font-weight:700;color:var(--muted)}
+.info dd{margin:0}
+.hours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.hours span{background:var(--green-soft);color:var(--base);font-size:11px;font-weight:700;text-align:center;border-radius:6px;padding:5px 0;line-height:1.2}
+.hours span small{display:block;font-size:10px;font-weight:600;color:#4f6b60}
+
+/* faq */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:700;font-size:15px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:22px;color:var(--accent);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 18px 16px;font-size:14px;color:var(--muted)}
+
+/* form */
+.form-wrap{display:grid;gap:24px}
+.form-side h2{font-size:28px}
+.form-side .lead{margin-top:14px;font-size:15px}
+.form-side ul{margin-top:18px;display:grid;gap:10px}
+.form-side li{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.form-side li svg{flex:0 0 20px;width:20px;height:20px;margin-top:3px}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-size:13px;font-weight:700}
+.f label .req{color:var(--accent);font-size:11px;margin-left:6px;border:1px solid var(--accent);border-radius:4px;padding:0 5px}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #cfd4cc;border-radius:12px;padding:12px 14px;background:#fbfbf9;color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--base);background:#fff;box-shadow:0 0 0 3px rgba(31,74,60,.12)}
+.f textarea{min-height:90px;resize:vertical}
+.f .hint{font-size:12px;color:var(--muted)}
+.f2{display:grid;gap:0 12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots label{display:flex;align-items:center;justify-content:center;border:1.5px solid #cfd4cc;border-radius:12px;padding:12px 4px;font-size:14px;font-weight:700;cursor:pointer;background:#fbfbf9}
+.slots input{position:absolute;opacity:0;width:0;height:0}
+.slots input:checked+label{border-color:var(--base);background:var(--green-soft);color:var(--base)}
+.slots>div{position:relative}
+form .btn{width:100%;height:56px;font-size:16px;border-radius:14px}
+.priv{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.done{display:none;background:var(--green-soft);border:1.5px solid var(--base);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.done.show{display:block}
+.done b{display:block;font-size:15px;color:var(--base);margin-bottom:6px}
+.done p{font-size:13px;color:#33443e}
+.done dl{margin:10px 0 0;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.done dt{color:var(--muted)}
+.done dd{margin:0;font-weight:600}
+
+/* footer */
+footer{background:var(--base-deep);color:#cfe0d8;padding:40px 0 32px;font-size:14px}
+footer .logo{color:#fff;margin-bottom:14px}
+.fnav{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:18px 0 22px}
+.fnav a{color:#e6efe9}
+.fnav .soon{display:inline-flex;align-items:center;gap:6px}
+.fnav .soon i{font-style:normal;font-size:10px;border:1px solid #7fa894;color:#9fc8b3;border-radius:4px;padding:0 5px}
+.copy{font-size:12px;opacity:.7;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;margin-top:8px}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.bar .btn{height:52px;border-radius:14px;font-size:15px;padding:0 12px}
+
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .sec{padding:96px 0}
+  .sec-h h2{font-size:36px}
+  .pcnav{display:flex}
+  .hd .btn-price,.hd .btn-trial{display:inline-flex}
+  .menu{display:none}
+  .hero{padding:72px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-size:54px}
+  .lead{font-size:18px}
+  .cta{flex-direction:row}
+  .hero-card{margin-top:0;padding:28px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .pts{grid-template-columns:repeat(3,1fr)}
+  .meal-grid{grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+  .plans{grid-template-columns:repeat(3,1fr);align-items:start}
+  .plan.rec{transform:translateY(-10px)}
+  .trainer{grid-template-columns:420px 1fr;padding:32px;gap:40px}
+  .access{grid-template-columns:1.2fr 1fr}
+  .form-wrap{grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+  .f2{grid-template-columns:1fr 1fr}
+  .fnav{grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="notice">ご依頼をもとに先に作った第一版です。社名・数字・文章・人物は仮のもので、いただく素材とご要望に合わせて直します。</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="りんごフィット トップ">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-4.6-2.6-10 .6-10 6.4C6 21 9.2 27 12.4 27c1.3 0 2-.7 3.6-.7s2.3.7 3.6.7C22.8 27 26 21 26 15.4c0-5.8-5.4-9-10-6.4z" fill="#d64531"/><path d="M16.5 8.5c.2-3 2.2-4.6 4.8-5-.1 2.8-2 4.7-4.8 5z" fill="#1f4a3c"/><path d="M16 9c-1.2-.9-1.8-2-2-3.2" stroke="#1f4a3c" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+      りんごフィット
+    </a>
+    <nav class="pcnav" aria-label="メインメニュー">
+      <a href="#training">トレーニング</a>
+      <a href="#meal">食事指導</a>
+      <a href="#price">料金</a>
+      <a href="#trainer">トレーナー</a>
+      <a href="#access">アクセス</a>
+    </nav>
+    <a class="btn btn-g btn-sm btn-price" href="#price">料金を見る</a>
+    <a class="btn btn-a btn-sm btn-trial" href="#trial">60分体験に申し込む</a>
+    <details class="menu">
+      <summary aria-label="メニューを開く">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        メニュー
+      </summary>
+      <ul>
+        <li class="hl"><a href="#price">料金</a></li>
+        <li><a href="#training">トレーニング内容</a></li>
+        <li><a href="#meal">食事指導</a></li>
+        <li><a href="#trainer">トレーナー紹介</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#trial">60分体験に申し込む</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ファーストビュー -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">運動ゼロから始める、会社員のためのパーソナルジム</span>
+      <h1>何から始めればいいか<br>分からなくて、<span class="ac">大丈夫。</span></h1>
+      <p class="lead">りんごフィットは、運動の習慣がない20〜40代の会社員のためのパーソナルジムです。週1回60分のトレーニングと、LINEでの毎日の食事アドバイスで、最初の1歩から並んで歩きます。</p>
+      <div class="cta">
+        <a class="btn btn-a btn-lg" href="#trial">60分体験に申し込む<small>体験 3,300円（税込）・手ぶらでOK</small></a>
+        <a class="btn btn-o btn-lg" href="#price">料金を見る</a>
+      </div>
+      <ul class="chips">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#1f4a3c" stroke-width="1.6"/><path d="M8 4.5V8l2.5 1.5" stroke="#1f4a3c" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>朝6:00〜夜22:00</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5" fill="#1f4a3c"/><circle cx="11.5" cy="6" r="2" fill="#1f4a3c"/><path d="M1.5 13c.3-2.6 2.2-4 4.5-4s4.2 1.4 4.5 4z" fill="#1f4a3c"/><path d="M10 9.4c.5-.2 1-.3 1.5-.3 1.7 0 3 1 3.2 2.9h-3.4" fill="#1f4a3c"/></svg>完全予約制・1対1</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2C4.4 2 1.5 4.4 1.5 7.4c0 1.7.9 3.2 2.4 4.2L3.3 14l2.9-1.4c.6.1 1.2.2 1.8.2 3.6 0 6.5-2.4 6.5-5.4S11.6 2 8 2z" fill="#1f4a3c"/></svg>LINEで毎日の食事アドバイス</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <h3>朝6時から夜22時まで。あなたの空く60分に。</h3>
+      <p>出社前・昼休み・仕事帰り。週1回、都合のよい時間を予約するだけです。</p>
+      <svg viewBox="0 0 340 150" role="img" aria-label="営業時間 朝6時から夜22時まで。出社前、昼休み、仕事帰りに通える">
+        <rect x="20" y="78" width="300" height="14" rx="7" fill="#e4efe9"/>
+        <rect x="20" y="78" width="300" height="14" rx="7" fill="#1f4a3c"/>
+        <text x="20" y="120" font-size="12" font-weight="700" fill="#172a24">6:00</text>
+        <text x="320" y="120" font-size="12" font-weight="700" fill="#172a24" text-anchor="end">22:00</text>
+        <text x="170" y="138" font-size="11" fill="#5d6b66" text-anchor="middle">営業中は 16 時間、すべてご予約いただけます</text>
+        <g>
+          <line x1="48" y1="52" x2="48" y2="78" stroke="#d64531" stroke-width="2"/>
+          <circle cx="48" cy="85" r="7" fill="#fff" stroke="#d64531" stroke-width="3"/>
+          <rect x="18" y="22" width="60" height="30" rx="8" fill="#fbe9e5"/>
+          <text x="48" y="36" font-size="10" fill="#b8371f" text-anchor="middle" font-weight="700">出社前</text>
+          <text x="48" y="47" font-size="9" fill="#b8371f" text-anchor="middle">7:00〜</text>
+        </g>
+        <g>
+          <line x1="133" y1="52" x2="133" y2="78" stroke="#d64531" stroke-width="2"/>
+          <circle cx="133" cy="85" r="7" fill="#fff" stroke="#d64531" stroke-width="3"/>
+          <rect x="103" y="22" width="60" height="30" rx="8" fill="#fbe9e5"/>
+          <text x="133" y="36" font-size="10" fill="#b8371f" text-anchor="middle" font-weight="700">昼休み</text>
+          <text x="133" y="47" font-size="9" fill="#b8371f" text-anchor="middle">12:00〜</text>
+        </g>
+        <g>
+          <line x1="265" y1="52" x2="265" y2="78" stroke="#d64531" stroke-width="2"/>
+          <circle cx="265" cy="85" r="7" fill="#fff" stroke="#d64531" stroke-width="3"/>
+          <rect x="235" y="22" width="60" height="30" rx="8" fill="#fbe9e5"/>
+          <text x="265" y="36" font-size="10" fill="#b8371f" text-anchor="middle" font-weight="700">仕事帰り</text>
+          <text x="265" y="47" font-size="9" fill="#b8371f" text-anchor="middle">19:00〜</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- こんな方へ -->
+<section class="sec" id="who">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">こんな方のためのジムです</span>
+      <h2>「運動しなきゃ」と思って、<br>3年たった方へ。</h2>
+      <p>かっこいい体を目指す場所ではありません。まず「続く」ことを一番に考えたジムです。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="3" width="18" height="20" rx="3" fill="none" stroke="#1f4a3c" stroke-width="2"/><path d="M8 10h10M8 14h10M8 18h6" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="7" r="4" fill="#d64531"/></svg></div>
+        <div class="num">CASE 01</div>
+        <h3>健康診断で「要注意」が出た</h3>
+        <p>体重・血圧・中性脂肪。数字は気になるけれど、何を変えればいいか分からない。そんな方に、食事と運動の優先順位を最初の60分でお伝えします。</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 20l5-5 4 3 7-9" fill="none" stroke="#1f4a3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9h4v4" fill="none" stroke="#1f4a3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="20" r="2" fill="#d64531"/></svg></div>
+        <div class="num">CASE 02</div>
+        <h3>ジムに入っても、3回で行かなくなった</h3>
+        <p>マシンの使い方が分からない、ひとりだと続かない。予約した日に来るだけ、メニューは全部こちらで用意します。</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9.5" fill="none" stroke="#1f4a3c" stroke-width="2"/><path d="M13 7.5V13l3.5 2.5" stroke="#1f4a3c" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="20" cy="6" r="3" fill="#d64531"/></svg></div>
+        <div class="num">CASE 03</div>
+        <h3>忙しくて、通える時間がない</h3>
+        <p>朝6時から夜22時まで営業。出社前の7時、昼休み、残業後の21時でも大丈夫。週1回60分で組み立てます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- トレーニング内容 -->
+<section class="sec" id="training" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">トレーニング内容</span>
+      <h2>60分は、こう進みます。</h2>
+      <p>初回も、入会後も、流れは同じです。何をするか分かっていると、通うのが怖くなくなります。</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="min"><b>10</b><span>分</span></div>
+        <div><h3>体の状態と、今日の調子を聞く</h3><p>睡眠・食事・肩こりや腰の張り。その日の体に合わせてメニューを調整し、ストレッチから始めます。</p></div>
+      </div>
+      <div class="step">
+        <div class="min"><b>40</b><span>分</span></div>
+        <div><h3>自分の体重を使った基本の動き</h3><p>しゃがむ・押す・引く。重いバーベルは使いません。正しい姿勢で動ける体をつくるのが最初の3か月の目標です。</p></div>
+      </div>
+      <div class="step">
+        <div class="min"><b>10</b><span>分</span></div>
+        <div><h3>クールダウンと、次回までの「宿題」</h3><p>宿題は1日5分でできること1つだけ。次回の予約もここで決めるので、先延ばしになりません。</p></div>
+      </div>
+    </div>
+    <div class="pts">
+      <div class="pt"><h3>翌日の仕事に響かない強度</h3><p>筋肉痛で階段がつらい、は続かない原因です。初月は「少し物足りない」くらいに抑えます。</p></div>
+      <div class="pt"><h3>着替えは不要、手ぶらで来られる</h3><p>ウェア・シューズ・タオル・水を無料で貸し出します。仕事帰りに荷物を増やしません。</p></div>
+      <div class="pt"><h3>完全個室・1対1</h3><p>ほかの会員と顔を合わせません。鏡の前で動くのが恥ずかしい、という方も安心です。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 食事指導 -->
+<section class="sec dark" id="meal">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">食事指導</span>
+      <h2>セッションのない日も、<br>毎日LINEで食事を見ます。</h2>
+      <p>体が変わる要因の7割は食事です。週1回の運動だけでは足りない部分を、毎日のやり取りで埋めます。</p>
+    </div>
+    <div class="meal-grid">
+      <div class="phone" aria-label="LINEでの食事アドバイスの例">
+        <div class="chat-h"><i></i>りんごフィット 食事サポート</div>
+        <div class="chat">
+          <div class="photo" role="img" aria-label="昼食の写真（牛丼）"></div>
+          <div class="bb me">今日の昼です。時間なくて牛丼になりました…<span class="t">12:41 既読</span></div>
+          <div class="bb tr">牛丼、全然OKです！忙しい日はこれで十分。<br>次は<b>卵かサラダを1品足して、ごはん少なめ</b>にすると、午後の眠気も減りますよ。<span class="t">12:58</span></div>
+          <div class="bb me">了解です。夜は飲み会なんですが何か気をつけることありますか</div>
+          <div class="bb tr">最初の1杯のあとは<b>ハイボールかお茶</b>、おつまみは枝豆・焼き鳥（塩）・刺身がおすすめ。楽しんできてください🍻<span class="t">13:02</span></div>
+        </div>
+      </div>
+      <ul class="meal-pts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="#ffb3a7" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#ffb3a7" stroke-width="2"/></svg><div><b>食べたものを、写真で送るだけ</b><span>カロリー計算も記録アプリも不要です。撮って送る、それだけ続けてください。</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#ffb3a7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>「禁止」ではなく「次はこうしよう」</b><span>コンビニ・外食・飲み会が前提の会社員の生活に合わせて、実行できる一手だけをお伝えします。</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#ffb3a7" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="#ffb3a7" stroke-width="2" stroke-linecap="round" fill="none"/></svg><div><b>返信は原則その日のうちに</b><span>営業時間内（6:00〜22:00）にいただいたメッセージには、当日中にお返事します。</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9l7-5 7 5v10z" fill="none" stroke="#ffb3a7" stroke-width="2" stroke-linejoin="round"/><path d="M9 19v-6h6v6" fill="none" stroke="#ffb3a7" stroke-width="2"/></svg><div><b>月1回、体組成を測って振り返り</b><span>体重だけでなく筋肉量・体脂肪率を記録し、翌月の食事の方針を一緒に決めます。</span></div></li>
+      </ul>
+    </div>
+    <p class="note">※ 画面の文面は例です。本番ではLINE公式アカウントとつなぎ、ご入会時に友だち追加していただく流れにします。</p>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">料金（すべて税込）</span>
+      <h2>まず60分の体験から。<br>入会は、体験のあとで決めてください。</h2>
+      <p>すべてのコースにLINEの食事指導が毎日ついています。追加料金はありません。</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>60分体験トレーニング</h3>
+        <p class="sub">初めての方・1回限り</p>
+        <div class="pr">3,300<small>円</small></div>
+        <p class="per">カウンセリング＋トレーニング＋食事の方針づくり</p>
+        <ul>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ウェア・シューズ・タオル無料貸出</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>体組成測定つき</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>当日入会で入会金 22,000円 → 0円</li>
+        </ul>
+        <a class="btn btn-a" href="#trial">体験に申し込む</a>
+      </article>
+      <article class="plan rec">
+        <span class="tag">いちばん選ばれています</span>
+        <h3>月4回コース</h3>
+        <p class="sub">週1回・60分</p>
+        <div class="pr">33,000<small>円/月</small></div>
+        <p class="per">1回あたり 8,250円</p>
+        <ul>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>LINE食事指導 毎日</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>月1回の体組成測定と振り返り</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>予約の変更は前日21時まで無料</li>
+        </ul>
+        <a class="btn btn-a" href="#trial">まず体験から</a>
+      </article>
+      <article class="plan">
+        <h3>月8回コース</h3>
+        <p class="sub">週2回・60分</p>
+        <div class="pr">60,500<small>円/月</small></div>
+        <p class="per">1回あたり 7,563円</p>
+        <ul>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>月4回コースの内容すべて</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>3か月で結果を出したい方向け</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#e4efe9"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>自宅トレーニング用の動画つき</li>
+        </ul>
+        <a class="btn btn-o" href="#trial">まず体験から</a>
+      </article>
+    </div>
+    <div class="price-note">
+      <div><b>入会金</b> 22,000円（体験当日のご入会で 0円）</div>
+      <div><b>お支払い</b> クレジットカード（月額自動決済）・銀行振込。本番では決済サービスとつなぎ、サイト上でお申し込みから決済まで完結できる形にします。</div>
+      <div><b>解約</b> 2か月目以降、前月15日までのご連絡でいつでも解約できます。縛りはありません。</div>
+      <div style="color:#9a3a2c">※ 金額はすべて仮です。ご要望の金額に差し替えます。</div>
+    </div>
+  </div>
+</section>
+
+<!-- トレーナー -->
+<section class="sec" id="trainer" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">トレーナー紹介</span>
+      <h2>怖くない、を大事にしています。</h2>
+    </div>
+    <div class="trainer">
+      <div class="avatar" role="img" aria-label="トレーナーの写真が入ります">
+        <svg viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="100" cy="58" r="34" fill="#1f4a3c"/>
+          <path d="M30 150c4-36 32-56 70-56s66 20 70 56z" fill="#1f4a3c"/>
+          <path d="M70 110l30 20 30-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="100" y="146" text-anchor="middle" font-size="9" fill="#e4efe9">写真はいただいた素材に差し替えます</text>
+        </svg>
+      </div>
+      <div>
+        <p class="role">代表トレーナー</p>
+        <h3>サンプル 太郎 <span style="font-size:13px;font-weight:600;color:var(--muted)">（お名前は差し替え）</span></h3>
+        <p>元・運動が苦手な会社員です。28歳の健康診断で引っかかり、ジムに通ってはやめるを3回繰り返しました。続けられたのは「できることだけをやる」トレーナーに出会ってからです。</p>
+        <p>りんごフィットでは、できないことを責めません。腕立てが1回もできなくても、階段で息が切れても、そこがスタートです。これまで担当した会員の7割が運動未経験、平均の継続期間は14か月です。</p>
+        <ul class="quals">
+          <li>NSCA-CPT（仮）</li>
+          <li>健康運動指導士（仮）</li>
+          <li>食生活アドバイザー（仮）</li>
+          <li>指導歴 8年（仮）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- アクセス -->
+<section class="sec" id="access">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">アクセス</span>
+      <h2>サンプル駅 東口から、徒歩3分。</h2>
+      <p>会社帰りに寄れる場所です。本番では Google マップを埋め込みます。</p>
+    </div>
+    <div class="access">
+      <div class="map">
+        <svg viewBox="0 0 600 380" role="img" aria-label="サンプル駅東口から徒歩3分の略図">
+          <rect width="600" height="380" fill="#eef2ee"/>
+          <path d="M0 250h600" stroke="#fff" stroke-width="34"/>
+          <path d="M0 250h600" stroke="#d8dfd8" stroke-width="2" stroke-dasharray="14 10"/>
+          <path d="M380 0v380" stroke="#fff" stroke-width="26"/>
+          <path d="M140 0v380" stroke="#fff" stroke-width="18"/>
+          <path d="M0 110h600" stroke="#fff" stroke-width="16"/>
+          <rect x="40" y="280" width="260" height="70" rx="8" fill="#cfd9cf"/>
+          <text x="170" y="320" text-anchor="middle" font-size="18" font-weight="700" fill="#4a5a52">サンプル駅</text>
+          <rect x="300" y="300" width="70" height="30" rx="4" fill="#4a5a52"/>
+          <text x="335" y="320" text-anchor="middle" font-size="12" fill="#fff">東口</text>
+          <path d="M335 300 L335 268 L470 268 L470 190" fill="none" stroke="#d64531" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+          <rect x="430" y="130" width="90" height="60" rx="8" fill="#1f4a3c"/>
+          <text x="475" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">サンプルビル</text>
+          <text x="475" y="172" text-anchor="middle" font-size="12" fill="#cfe0d8">2F</text>
+          <g>
+            <path d="M475 128c-16 0-28-12-28-27 0-18 28-45 28-45s28 27 28 45c0 15-12 27-28 27z" fill="#d64531"/>
+            <circle cx="475" cy="99" r="10" fill="#fff"/>
+          </g>
+          <rect x="400" y="212" width="120" height="30" rx="15" fill="#fff" stroke="#d64531" stroke-width="2"/>
+          <text x="460" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#b8371f">徒歩 3分（約 240m）</text>
+          <text x="60" y="95" font-size="12" fill="#7c8a84">コンビニ</text>
+          <rect x="60" y="130" width="60" height="40" rx="4" fill="#dfe6df"/>
+          <text x="200" y="95" font-size="12" fill="#7c8a84">郵便局</text>
+          <rect x="200" y="130" width="60" height="40" rx="4" fill="#dfe6df"/>
+        </svg>
+      </div>
+      <dl class="info">
+        <div><dt>住所</dt><dd>東京都サンプル区サンプル町 1-2-3<br>サンプルビル 2F（1階はコンビニ）</dd></div>
+        <div><dt>最寄り駅</dt><dd>サンプル線「サンプル駅」東口 徒歩3分</dd></div>
+        <div><dt>営業時間</dt><dd>6:00〜22:00（最終受付 21:00）
+          <div class="hours">
+            <span>月<small>6-22</small></span><span>火<small>6-22</small></span><span>水<small>6-22</small></span><span>木<small>6-22</small></span><span>金<small>6-22</small></span><span>土<small>6-22</small></span><span>日<small>6-22</small></span>
+          </div></dd></div>
+        <div><dt>定休日</dt><dd>不定休（月2回）・年末年始</dd></div>
+        <div><dt>設備</dt><dd>完全個室1室・シャワー・更衣室・無料貸出ウェア</dd></div>
+        <div><dt>お問い合わせ</dt><dd>下の体験申込フォーム、またはLINE公式アカウント（本番でつなぎます）</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:#fff;padding-top:56px;padding-bottom:56px">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">よくある質問</span>
+      <h2>申し込む前の、不安に答えます。</h2>
+    </div>
+    <div class="faq">
+      <details><summary>体力がまったくありません。本当に大丈夫ですか？</summary><div class="a">大丈夫です。会員の7割が運動未経験から始めています。初回はストレッチと「しゃがむ・立つ」の動きだけで終わる方もいます。</div></details>
+      <details><summary>体験のあと、入会をすすめられますか？</summary><div class="a">コースの説明はしますが、その場での返事は求めません。帰ってから考えてLINEでお返事いただければ十分です。体験当日のご入会で入会金が0円になる特典は、体験から7日間有効です。</div></details>
+      <details><summary>仕事の都合で予約を変えたいときは？</summary><div class="a">前日21時までならLINEから無料で変更できます。当日のキャンセルは1回分の消化になりますが、月1回までは振替できます。</div></details>
+      <details><summary>食事指導は厳しいですか？お酒はやめないといけませんか？</summary><div class="a">やめなくて大丈夫です。飲み会・外食・コンビニが前提の生活の中で「次はこうしよう」を1つだけお伝えします。禁止は作りません。</div></details>
+      <details><summary>月の途中からでも始められますか？</summary><div class="a">はい。初月は日割りで計算します。入会日からちょうど1か月ごとの更新です。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 体験申込 -->
+<section class="sec" id="trial">
+  <div class="wrap">
+    <div class="form-wrap">
+      <div class="form-side">
+        <span class="eyebrow">60分体験トレーニング 3,300円（税込）</span>
+        <h2>まず60分、<br>話を聞きに来てください。</h2>
+        <p class="lead">体験は、体を動かす時間が半分、話を聞く時間が半分です。目標・生活リズム・苦手なことを伺い、あなたに合う始め方をお伝えします。</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e4efe9"/><path d="M6 10l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>手ぶらでOK。ウェア・シューズ・タオル・水を用意しています</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e4efe9"/><path d="M6 10l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>申込後、24時間以内に日時確定のご連絡をします</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e4efe9"/><path d="M6 10l3 3 5-6" fill="none" stroke="#1f4a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>その場での入会のお願いはしません</li>
+        </ul>
+      </div>
+      <form id="trialForm" novalidate>
+        <div class="done" id="done" role="status" aria-live="polite">
+          <b>送信の動作見本です（実際には送信していません）</b>
+          <p>本番では、入力内容がジムのメールとLINEに届き、お客様には自動返信メールが送られます。</p>
+          <dl id="doneList"></dl>
+        </div>
+        <div class="f2">
+          <div class="f"><label for="name">お名前<span class="req">必須</span></label><input id="name" name="name" type="text" autocomplete="name" placeholder="山田 太郎" required></div>
+          <div class="f"><label for="tel">電話番号<span class="req">必須</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="090-1234-5678" required></div>
+        </div>
+        <div class="f"><label for="email">メールアドレス<span class="req">必須</span></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="example@example.com" required></div>
+        <div class="f">
+          <label>希望の時間帯<span class="req">必須</span></label>
+          <div class="slots">
+            <div><input type="radio" id="s1" name="slot" value="朝（6:00〜9:00）" required><label for="s1">朝<br><small style="font-weight:600;font-size:11px">6:00〜9:00</small></label></div>
+            <div><input type="radio" id="s2" name="slot" value="昼（11:00〜15:00）"><label for="s2">昼<br><small style="font-weight:600;font-size:11px">11:00〜15:00</small></label></div>
+            <div><input type="radio" id="s3" name="slot" value="夜（18:00〜22:00）"><label for="s3">夜<br><small style="font-weight:600;font-size:11px">18:00〜22:00</small></label></div>
+          </div>
+        </div>
+        <div class="f2">
+          <div class="f"><label for="date">第1希望日</label><input id="date" name="date" type="date"></div>
+          <div class="f"><label for="goal">一番の目標</label>
+            <select id="goal" name="goal">
+              <option value="">選んでください</option>
+              <option>健康診断の数値を良くしたい</option>
+              <option>体重を落としたい</option>
+              <option>運動の習慣をつけたい</option>
+              <option>肩こり・腰痛をなくしたい</option>
+              <option>まだ決めていない</option>
+            </select>
+          </div>
+        </div>
+        <div class="f"><label for="msg">気になること・質問（任意）</label><textarea id="msg" name="msg" placeholder="例：運動は学生のとき以来です。膝が少し痛いことがあります。"></textarea><span class="hint">体の不安や持病があれば、ここに書いていただくと当日の内容を調整できます。</span></div>
+        <button type="submit" class="btn btn-a">この内容で体験を申し込む</button>
+        <p class="priv">送信ボタンを押しても営業の電話はしません。ご連絡は日時確定の1回だけです。</p>
+        <p class="priv" id="errMsg" style="color:#b8371f;display:none">必須の項目が未入力です。赤い枠の項目をご確認ください。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-4.6-2.6-10 .6-10 6.4C6 21 9.2 27 12.4 27c1.3 0 2-.7 3.6-.7s2.3.7 3.6.7C22.8 27 26 21 26 15.4c0-5.8-5.4-9-10-6.4z" fill="#ff8a78"/><path d="M16.5 8.5c.2-3 2.2-4.6 4.8-5-.1 2.8-2 4.7-4.8 5z" fill="#9fc8b3"/></svg>
+      りんごフィット
+    </a>
+    <p>運動ゼロから始める、会社員のためのパーソナルジム。朝6時〜夜22時営業・完全予約制。</p>
+    <ul class="fnav">
+      <li><a href="#training">トレーニング内容</a></li>
+      <li><a href="#meal">食事指導</a></li>
+      <li><a href="#price">料金</a></li>
+      <li><a href="#trainer">トレーナー紹介</a></li>
+      <li><a href="#access">アクセス</a></li>
+      <li><a href="#trial">60分体験に申し込む</a></li>
+      <li><a href="#top" class="soon">オンラインショップ <i>準備中</i></a></li>
+    </ul>
+    <p style="font-size:12px;opacity:.75">「オンラインショップ」はオリジナルウェア販売のための枠です。公開時は非表示にし、販売開始の際にメニューへ追加するだけで使えるようにしておきます。</p>
+    <p class="copy">© 2026 りんごフィット（仮）. 本ページは制作の第一版で、社名・金額・人物・住所は仮のものです。</p>
+  </div>
+</footer>
+
+<div class="bar" aria-label="料金と体験申込へのショートカット">
+  <a class="btn btn-g" href="#price">料金を見る</a>
+  <a class="btn btn-a" href="#trial">60分体験に申し込む</a>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('trialForm');
+  if(!form)return;
+  var done=document.getElementById('done');
+  var list=document.getElementById('doneList');
+  var err=document.getElementById('errMsg');
+  var fields=['name','tel','email'];
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    fields.forEach(function(id){
+      var el=document.getElementById(id);
+      var valid=el.value.trim()!=='' && (el.type!=='email' || /.+@.+\..+/.test(el.value));
+      el.style.borderColor=valid?'':'#d64531';
+      if(!valid)ok=false;
+    });
+    var slot=form.querySelector('input[name="slot"]:checked');
+    var slotWrap=form.querySelector('.slots');
+    slotWrap.style.outline=slot?'':'2px solid #d64531';
+    slotWrap.style.borderRadius='12px';
+    if(!slot)ok=false;
+    if(!ok){err.style.display='block';done.classList.remove('show');return;}
+    err.style.display='none';
+    var rows=[
+      ['お名前',document.getElementById('name').value],
+      ['電話番号',document.getElementById('tel').value],
+      ['メール',document.getElementById('email').value],
+      ['時間帯',slot.value],
+      ['第1希望日',document.getElementById('date').value||'未指定'],
+      ['目標',document.getElementById('goal').value||'未選択']
+    ];
+    list.innerHTML='';
+    rows.forEach(function(r){
+      var dt=document.createElement('dt');dt.textContent=r[0];
+      var dd=document.createElement('dd');dd.textContent=r[1];
+      list.appendChild(dt);list.appendChild(dd);
+    });
+    done.classList.add('show');
+    done.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  var menu=document.querySelector('.menu');
+  if(menu){
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.removeAttribute('open');});});
+    document.addEventListener('click',function(e){if(!menu.contains(e.target))menu.removeAttribute('open');});
+  }
+})();
+</script>
+<script>
+// このページが開かれたことだけを記録する（時刻と端末の種類。名前やアドレスは取らない）。?me=1 を付けて開いた端末は、以後「自分」として数えない
+(function(){try{var q=location.search,me=/[?&]me=1/.test(q);if(me)localStorage.setItem('me','1');me=me||localStorage.getItem('me')==='1';
+new Image().src='https://160-251-215-139.sslip.io/work/t/p-35179a2e35?'+(me?'me=1&':'')+'t='+Date.now();}catch(e){}})();
+</script>
+</body>
+</html>
